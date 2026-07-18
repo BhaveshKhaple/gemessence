@@ -63,13 +63,33 @@ function showToast(msg, ms = 2500) {
   setTimeout(() => t.classList.remove('show'), ms);
 }
 
-/* ─── STARFIELD ────────────────────────────────────────────── */
+/* ─── STARFIELD (perf-optimized) ────────────────────────────
+   - Uses devicePixelRatio-clamped canvas (crisp but not oversized)
+   - Star count auto-adjusts to viewport area
+   - Pauses when tab hidden, when hero scrolls off-screen, or reduced-motion
+------------------------------------------------------------ */
 function initStarfield() {
   const cv  = $('starfield');
-  const ctx = cv.getContext('2d');
-  let W, H, stars = [];
+  const ctx = cv.getContext('2d', { alpha: true });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TAU = Math.PI * 2;
+  let W, H, DPR, stars = [], rafId = null, paused = false, visible = true;
 
-  function resize() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  function resize() {
+    DPR = Math.min(devicePixelRatio || 1, 2);         /* cap DPR to 2 */
+    W = innerWidth;  H = innerHeight;
+    cv.width  = W * DPR;
+    cv.height = H * DPR;
+    cv.style.width  = W + 'px';
+    cv.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  /* Star count scales with area, clamped */
+  function starCount() {
+    const target = Math.round((W * H) / 14000);
+    return Math.max(60, Math.min(reduced ? 60 : 160, target));
+  }
 
   class Star {
     constructor(init) {
@@ -78,24 +98,27 @@ function initStarfield() {
       this.r  = Math.random() * 1.4 + .3;
       this.op = Math.random() * .7 + .1;
       this.ts = Math.random() * .018 + .004;
-      this.to = Math.random() * Math.PI * 2;
+      this.to = Math.random() * TAU;
       this.dx = (Math.random() - .5) * .035;
       this.dy = (Math.random() - .5) * .035;
     }
     draw(t) {
       const a = this.op * (.5 + .5 * Math.sin(t * this.ts + this.to));
       ctx.beginPath();
-      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.arc(this.x, this.y, this.r, 0, TAU);
       ctx.fillStyle = `rgba(255,255,255,${a})`;
       ctx.fill();
       this.x += this.dx; this.y += this.dy;
-      if (this.x < -5 || this.x > W + 5 || this.y < -5 || this.y > H + 5) { this.x = Math.random() * W; this.y = Math.random() * H; }
+      if (this.x < -5 || this.x > W + 5 || this.y < -5 || this.y > H + 5) {
+        this.x = Math.random() * W; this.y = Math.random() * H;
+      }
     }
   }
 
-  /* Shooting star state */
+  /* Shooting star */
   let shoot = null, sT = 0;
   function maybeShoot(t) {
+    if (reduced) return;
     if (!shoot && Math.random() < .0015) { shoot = { x: Math.random() * W * .6, y: Math.random() * H * .3 }; sT = t; }
     if (!shoot) return;
     const age = t - sT, op = Math.max(0, 1 - age / 55);
@@ -110,26 +133,82 @@ function initStarfield() {
   }
 
   let t = 0;
-  function loop() { ctx.clearRect(0, 0, W, H); stars.forEach(s => s.draw(t)); maybeShoot(t); t++; requestAnimationFrame(loop); }
+  function loop() {
+    if (paused || !visible) { rafId = requestAnimationFrame(loop); return; }
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0, l = stars.length; i < l; i++) stars[i].draw(t);
+    maybeShoot(t);
+    t++;
+    rafId = requestAnimationFrame(loop);
+  }
 
-  resize();
-  stars = Array.from({length: 160}, (_, i) => new Star(true));
+  function rebuild() { resize(); stars = Array.from({length: starCount()}, () => new Star(true)); }
+  rebuild();
   loop();
-  addEventListener('resize', resize);
+
+  /* Debounced resize */
+  let rz;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(rebuild, 200); }, { passive: true });
+
+  /* Pause when tab hidden */
+  document.addEventListener('visibilitychange', () => { paused = document.hidden; });
+
+  /* Pause when hero scrolls off-screen — starfield is fixed but invisible under content */
+  const hero = $('hero');
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting || scrollY < innerHeight * 2; }, { threshold: 0 }).observe(hero);
+    /* Track scroll to keep starfield visible in first 2 viewports (fade-out zone) */
+    let st;
+    addEventListener('scroll', () => {
+      clearTimeout(st);
+      st = setTimeout(() => { visible = scrollY < innerHeight * 2; }, 100);
+    }, { passive: true });
+  }
 }
 
-/* ─── LENIS ────────────────────────────────────────────────── */
+/* ─── LENIS SMOOTH SCROLL ──────────────────────────────────── */
+let lenis = null;
 function initLenis() {
   if (typeof Lenis === 'undefined') return;
-  const lenis = new Lenis({ lerp: .08, smooth: true });
+
+  /* Duration-based easing catches up per-frame — wheel deltas can't stack. */
+  lenis = new Lenis({
+    duration: 1.15,
+    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    touchMultiplier: 1.6,
+    normalizeWheel: true,
+    infinite: false
+  });
+  window.lenis = lenis;
+
+  /* Anchor links → route through Lenis (fixes fixed-nav offset + no native fight) */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    lenis.scrollTo(target, { offset: -70, duration: 1.2 });
+  });
+
+  /* Drive Lenis via GSAP ticker if present, else own rAF */
   if (window.gsap && window.ScrollTrigger) {
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
     lenis.on('scroll', ScrollTrigger.update);
   } else {
-    function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
   }
+
+  /* Pause Lenis when tab hidden — no wasted CPU / no queued deltas */
+  document.addEventListener('visibilitychange', () => {
+    document.hidden ? lenis.stop() : lenis.start();
+  });
 }
 
 /* ─── RENDER PRODUCTS ──────────────────────────────────────── */
@@ -252,8 +331,18 @@ function updateCartUI() {
   waBtn.href = waLink(`Hello Gem Essence! 🙏\n\nI'd like to order:\n\n${list}\n\nPlease share price and availability. Interested in COD. Thank you!`);
 }
 
-function openCart()  { $('cartSidebar').classList.add('open'); $('cartOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
-function closeCart() { $('cartSidebar').classList.remove('open'); $('cartOverlay').classList.remove('open'); document.body.style.overflow=''; }
+function openCart()  {
+  $('cartSidebar').classList.add('open');
+  $('cartOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  lenis?.stop();
+}
+function closeCart() {
+  $('cartSidebar').classList.remove('open');
+  $('cartOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  lenis?.start();
+}
 
 /* ─── QUICK WA ORDER ───────────────────────────────────────── */
 function quickWA(id) {
@@ -277,6 +366,7 @@ function closeMobileMenu() {
   $('hamburger').classList.remove('open');
   $('hamburger').setAttribute('aria-expanded','false');
   document.body.style.overflow = '';
+  lenis?.start();
 }
 function initMobileMenu() {
   $('hamburger').addEventListener('click', () => {
@@ -284,19 +374,37 @@ function initMobileMenu() {
     $('hamburger').classList.toggle('open', open);
     $('hamburger').setAttribute('aria-expanded', open);
     document.body.style.overflow = open ? 'hidden' : '';
+    open ? lenis?.stop() : lenis?.start();
   });
 }
 
-/* ─── NAV + SCROLL PROGRESS ────────────────────────────────── */
+/* ─── NAV + SCROLL PROGRESS (rAF-batched) ──────────────────── */
 function initNavScroll() {
   const nav = $('nav'), top = $('scrollTopBtn'), bar = $('progress-bar');
-  addEventListener('scroll', () => {
-    const sy = scrollY, total = document.body.scrollHeight - innerHeight;
-    nav.classList.toggle('scrolled', sy > 60);
-    top.classList.toggle('visible', sy > 400);
+  let ticking = false, lastScrolled = false, lastTop = false;
+
+  const update = () => {
+    const sy = scrollY;
+    const total = document.body.scrollHeight - innerHeight;
+
+    /* Only touch DOM when class actually changes — fewer style recalcs */
+    const scrolled = sy > 60;
+    if (scrolled !== lastScrolled) { nav.classList.toggle('scrolled', scrolled); lastScrolled = scrolled; }
+    const topVis = sy > 400;
+    if (topVis !== lastTop) { top.classList.toggle('visible', topVis); lastTop = topVis; }
+
     bar.style.width = (total > 0 ? sy / total * 100 : 0) + '%';
+    ticking = false;
+  };
+
+  addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
   }, { passive: true });
-  top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+  top.addEventListener('click', () => {
+    if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+    else scrollTo({ top: 0, behavior: 'smooth' });
+  });
 }
 
 /* ─── GSAP ANIMATIONS ──────────────────────────────────────── */

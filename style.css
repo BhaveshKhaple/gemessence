@@ -34,7 +34,13 @@
 
 /* 2. RESET & BASE */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+
+/* Lenis handles smooth scroll — native must stay off so wheel deltas don't stack. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
 body {
   background: var(--bg); color: var(--text);
   font-family: 'Jost', system-ui, sans-serif;
@@ -607,6 +613,23 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--divider); p
   transition: all var(--tr-base);
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* 20b. PERFORMANCE HINTS */
+.product-card { will-change: transform; contain: layout paint; }
+.zodiac-card, .pillar { contain: layout paint; }
+.marquee-track { will-change: transform; }
+.hero-img-inner img, .about-img-inner img { will-change: transform; }
+#nav { will-change: background, padding; }
+
+/* Skip painting expensive off-screen sections until near viewport */
+.zodiac-section, .pillars-section, .about-section, .order-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 1200px;
+}
+
+/* Prevent CLS on product/hero images */
+.card-img-wrap { background: var(--bg-elevated); }
+img { background-color: rgba(255,255,255,.02); }
 
 /* 21. REDUCED MOTION — accessibility */
 @media (prefers-reduced-motion: reduce) {

@@ -10,10 +10,26 @@
   <meta property="og:description" content="Purify Your Aura. Handcrafted genuine gemstone bracelets matched to your zodiac.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/059800a734b026ebac02c270f384e5cb.jpg">
+  <!-- Perf: preconnect to remote origins BEFORE first request -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://gemessencebracelet.my.canva.site" crossorigin>
+  <link rel="dns-prefetch" href="https://instagram.fbom19-5.fna.fbcdn.net">
+  <link rel="dns-prefetch" href="https://instagram.fbom19-1.fna.fbcdn.net">
+  <link rel="dns-prefetch" href="https://instagram.fbom19-3.fna.fbcdn.net">
+  <link rel="dns-prefetch" href="https://instagram.fbom19-4.fna.fbcdn.net">
+  <link rel="dns-prefetch" href="https://instagram.fbom19-6.fna.fbcdn.net">
+  <link rel="dns-prefetch" href="https://picsum.photos">
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="dns-prefetch" href="https://unpkg.com">
+
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <!-- Preload the LCP hero image so it starts fetching immediately -->
+  <link rel="preload" as="image"
+        href="https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/059800a734b026ebac02c270f384e5cb.jpg"
+        fetchpriority="high">
 </head>
 <body>
 
@@ -108,7 +124,9 @@
         <div class="hero-img-wrap">
           <div class="hero-img-inner">
             <img src="https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/059800a734b026ebac02c270f384e5cb.jpg"
-                 alt="Amethyst Serenity gemstone bracelet" loading="eager">
+                 alt="Amethyst Serenity gemstone bracelet"
+                 loading="eager" fetchpriority="high" decoding="async"
+                 width="460" height="613">
           </div>
           <div class="hero-img-decor"></div>
           <div class="hero-float hf-1">
@@ -210,7 +228,9 @@
         <div class="about-img-wrap">
           <div class="about-img-inner">
             <img src="https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/0cdad7a5f424a6cb6698ace4fd7d7698.jpg"
-                 alt="Handcrafted gemstone bracelets" loading="lazy">
+                 alt="Handcrafted gemstone bracelets"
+                 loading="lazy" decoding="async"
+                 width="480" height="640">
           </div>
           <div class="about-img-decor" aria-hidden="true"></div>
           <div class="about-badge">
@@ -305,7 +325,7 @@
       <h3>Your Selection</h3>
       <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
     </div>
-    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-items" id="cartItems" data-lenis-prevent></div>
     <div class="cart-footer">
       <p class="cart-note">We'll confirm price via WhatsApp. COD available in Chh. Sambhaji Nagar.</p>
       <a class="btn-wa-order" id="waOrderBtn" href="#" target="_blank" rel="noopener" aria-label="Send order via WhatsApp">
@@ -331,11 +351,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- SCRIPTS -->
-  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-  <script src="app.js"></script>
+  <!-- SCRIPTS — defer preserves execution order + doesn't block parsing -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
