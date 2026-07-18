@@ -1,344 +1,411 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const productGrid = document.getElementById('product-grid');
-  const cartToggle = document.getElementById('cart-toggle');
-  const closeCart = document.getElementById('close-cart');
-  const cartSidebar = document.getElementById('cart-sidebar');
-  const cartOverlay = document.getElementById('cart-overlay');
-  const cartItemsContainer = document.getElementById('cart-items');
-  const cartTotalEl = document.getElementById('cart-total');
-  const cartCountEl = document.getElementById('cart-count');
+/* ============================================================
+   GEM ESSENCE — app.js
+   UI/UX Pro Max | motion=8 | density=2 | variance=4
+   Stack: HTML + CSS + Vanilla JS
+   Libs: Lenis · GSAP + ScrollTrigger · Anime.js
+   ============================================================ */
 
-  let products = [];
-  let cart = JSON.parse(localStorage.getItem('gemessence_cart')) || [];
+/* ─── PRODUCT DATA (25 stones) ─────────────────────────────── */
+const PRODUCTS = [
+  { id:'B01', name:'Amethyst Serenity',    stone:'Amethyst',        type:'Purple Quartz',      chakra:'Third Eye',       tags:['spiritual','healing','protection'], kw:'Calm · Sleep · Protection · Third Eye',        img:'https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/c013a85e49b1747db4e54045b28010ed.jpg', fb:'https://picsum.photos/seed/amethyst-gem/600/600',         desc:'Enhances spiritual awareness and intuition. Promotes calmness, improved sleep, and protection from negative energies.' },
+  { id:'B02', name:'Carnelian Vitality',   stone:'Carnelian',       type:'Chalcedony',         chakra:'Sacral Chakra',   tags:['energy','healing'],                 kw:'Energy · Courage · Motivation · Fire',         img:'https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/b0d2c275e1f5827f8d1f1332ab18c784.jpg', fb:'https://picsum.photos/seed/carnelian-gem/600/600',        desc:'Bold stone igniting inner fire. Boosts energy, motivation, and connects you to your chakras.' },
+  { id:'B03', name:'Rose Quartz Love',     stone:'Rose Quartz',     type:'Pink Crystal',       chakra:'Heart Chakra',    tags:['love','healing'],                   kw:'Love · Compassion · Peace · Self-Care',        img:'https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/d5e02261d0194f826815a230c05885aa.jpg', fb:'https://picsum.photos/seed/rosequartz-gem/600/600',       desc:'Promotes love, emotional healing, and self-confidence. A timeless symbol of compassion.' },
+  { id:'B04', name:'Lapis Lazuli Insight', stone:'Lapis Lazuli',    type:'Metamorphic Rock',   chakra:'Third Eye',       tags:['spiritual','healing'],              kw:'Intuition · Wisdom · Creativity · Honesty',   img:'https://instagram.fbom19-5.fna.fbcdn.net/v/t51.82787-15/655316345_18132068500526556_6563945440933641172_n.jpg', fb:'https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/e6851fb0cfd98c41fb236e52170cb2cf.jpg', desc:'Third eye chakra activation. Enhances intuition, inner wisdom, and fosters creativity.' },
+  { id:'B05', name:"Tiger's Eye Courage",  stone:"Tiger's Eye",     type:'Quartz',             chakra:'Solar Plexus',    tags:['energy','protection'],              kw:"Courage · Focus · Vitality · Strength",        img:'https://picsum.photos/seed/tigers-eye-gem/600/600',         fb:'https://picsum.photos/seed/tigers-eye-gem2/600/600',      desc:"A powerful stone of courage and motivation. Enhances focus, vitality, and personal power." },
+  { id:'B06', name:'Obsidian Shield',      stone:'Obsidian',        type:'Volcanic Glass',     chakra:'Root Chakra',     tags:['protection','healing'],             kw:'Protection · Grounding · Stress Relief',       img:'https://picsum.photos/seed/obsidian-black-gem/600/600',    fb:'https://picsum.photos/seed/obsidian-black-gem2/600/600',  desc:'Forms a shield against negativity. Grounds your energy and draws out mental tension.' },
+  { id:'B07', name:'Citrine Abundance',    stone:'Citrine',         type:'Yellow Quartz',      chakra:'Solar Plexus',    tags:['energy','spiritual'],               kw:'Wealth · Prosperity · Joy · Success',          img:'https://picsum.photos/seed/citrine-yellow-gem/600/600',    fb:'https://picsum.photos/seed/citrine-yellow-gem2/600/600',  desc:"The merchant's stone. Brings wealth, prosperity, joy, and enthusiasm." },
+  { id:'B08', name:'Moonstone Intuition',  stone:'Moonstone',       type:'Feldspar',           chakra:'Crown Chakra',    tags:['spiritual','healing'],              kw:'New Beginnings · Intuition · Lunar Energy',    img:'https://picsum.photos/seed/moonstone-white-gem/600/600',   fb:'https://picsum.photos/seed/moonstone-gem2/600/600',       desc:'Stone of new beginnings. Promotes inner growth and soothes emotional instability.' },
+  { id:'B09', name:'Jade Harmony',         stone:'Jade',            type:'Jadeite / Nephrite', chakra:'Heart Chakra',    tags:['love','healing'],                   kw:'Serenity · Wisdom · Luck · Love',              img:'https://picsum.photos/seed/jade-green-gem/600/600',        fb:'https://picsum.photos/seed/jade-green-gem2/600/600',      desc:'Symbol of serenity and purity. Signifies wisdom and increases love and luck.' },
+  { id:'B10', name:'Clear Quartz Master',  stone:'Clear Quartz',    type:'Silicon Dioxide',    chakra:'All Chakras',     tags:['healing','spiritual'],              kw:'Amplification · Clarity · Master Healer',      img:'https://picsum.photos/seed/clearquartz-gem/600/600',       fb:'https://picsum.photos/seed/clearquartz-gem2/600/600',     desc:'The master healer. Amplifies energy and thought, absorbs and regulates all energy.' },
+  { id:'B11', name:'Black Tourmaline',     stone:'Black Tourmaline',type:'Cyclosilicate',      chakra:'Root Chakra',     tags:['protection','healing'],             kw:'Grounding · EMF Shield · Calm · Stability',    img:'https://picsum.photos/seed/blacktourmaline-gem/600/600',   fb:'https://picsum.photos/seed/blacktourmaline-gem2/600/600', desc:'Strong protection against negative energy and EMF. Promotes grounding and calm.' },
+  { id:'B12', name:'Amazonite Truth',      stone:'Amazonite',       type:'Feldspar Mineral',   chakra:'Heart / Throat',  tags:['love','healing'],                   kw:'Truth · Soothing · Confidence · Communication',img:'https://instagram.fbom19-5.fna.fbcdn.net/v/t51.82787-15/656087048_18115678750730871_8561607227653695335_n.jpg', fb:'https://picsum.photos/seed/amazonite-gem/600/600',        desc:'Boosts confidence and self-esteem. Stone of successful love — attracts prosperity.' },
+  { id:'B13', name:'Sodalite Logic',       stone:'Sodalite',        type:'Tectosilicate',      chakra:'Third Eye',       tags:['spiritual','healing'],              kw:'Decision Making · Harmony · Intuition',        img:'https://instagram.fbom19-5.fna.fbcdn.net/v/t51.82787-15/652698858_17922123756275968_1279768044900191079_n.jpg', fb:'https://picsum.photos/seed/sodalite-gem/600/600',         desc:'Encourages rational thought and truth. Enhances decision-making and intuition.' },
+  { id:'B14', name:'Malachite Transform',  stone:'Malachite',       type:'Carbonate',          chakra:'Heart Chakra',    tags:['protection','healing'],             kw:'Transformation · Protection · Growth',         img:'https://picsum.photos/seed/malachite-green-gem/600/600',   fb:'https://picsum.photos/seed/malachite-gem2/600/600',       desc:'Absorbs negative energies. A powerful transformation stone for growth.' },
+  { id:'B15', name:'Garnet Passion',       stone:'Garnet',          type:'Nesosilicate',       chakra:'Root Chakra',     tags:['love','energy'],                    kw:'Passion · Vitality · Devotion · Grounding',    img:'https://picsum.photos/seed/garnet-red-gem/600/600',        fb:'https://picsum.photos/seed/garnet-red-gem2/600/600',      desc:'Revitalizes, purifies, and balances energy. Brings serenity or passion as needed.' },
+  { id:'B16', name:'Labradorite Magic',    stone:'Labradorite',     type:'Feldspar',           chakra:'Crown / Third Eye',tags:['spiritual','protection'],           kw:'Magic · Transformation · Aura Protection',     img:'https://picsum.photos/seed/labradorite-gem/600/600',       fb:'https://picsum.photos/seed/labradorite-gem2/600/600',     desc:'Stone of transformation and magic. Clears, balances, and protects your aura.' },
+  { id:'B17', name:'Aventurine Luck',      stone:'Aventurine',      type:'Quartz',             chakra:'Heart Chakra',    tags:['love','energy'],                    kw:'Luck · Opportunity · Creativity · Prosperity', img:'https://picsum.photos/seed/aventurine-green-gem/600/600',  fb:'https://picsum.photos/seed/aventurine-gem2/600/600',      desc:'The Stone of Opportunity — luckiest of all crystals. Attracts abundance.' },
+  { id:'B18', name:'Aquamarine Serenity',  stone:'Aquamarine',      type:'Beryl',              chakra:'Throat Chakra',   tags:['healing','spiritual'],              kw:'Courage · Calm · Communication · Flow',        img:'https://picsum.photos/seed/aquamarine-blue-gem/600/600',   fb:'https://picsum.photos/seed/aquamarine-gem2/600/600',      desc:'Stone of courage with calming energies. Reduces stress and enhances communication.' },
+  { id:'B19', name:'Hematite Focus',       stone:'Hematite',        type:'Iron Oxide',         chakra:'Root Chakra',     tags:['protection','energy'],              kw:'Grounding · Focus · Strength · Memory',        img:'https://picsum.photos/seed/hematite-grey-gem/600/600',     fb:'https://picsum.photos/seed/hematite-gem2/600/600',        desc:'Grounds and protects. Endows courage, strength, endurance, and clarity of thought.' },
+  { id:'B20', name:'Fluorite Clarity',     stone:'Fluorite',        type:'Halide Mineral',     chakra:'Third Eye / Heart',tags:['healing','spiritual'],              kw:'Clarity · Balance · Cleansing · Harmony',      img:'https://picsum.photos/seed/fluorite-purple-gem/600/600',   fb:'https://picsum.photos/seed/fluorite-gem2/600/600',        desc:'Cleanses and stabilizes the aura. Absorbs and neutralizes negative energy.' },
+  { id:'EX01',name:'Howlite Awakening',    stone:'Howlite',         type:'Borate Mineral',     chakra:'Crown Chakra',    tags:['spiritual','healing'],              kw:'Spiritual Awakening · Peace · Patience',       img:'https://instagram.fbom19-5.fna.fbcdn.net/v/t51.82787-15/656377581_18066210728653041_6031055414481888538_n.jpg', fb:'https://picsum.photos/seed/howlite-gem/600/600',          desc:'A spiritually awakening stone. Promotes deep peace, patience, and higher wisdom.' },
+  { id:'EX02',name:'Selenite Purification',stone:'Selenite',        type:'Gypsum Crystal',     chakra:'Crown Chakra',    tags:['spiritual','healing'],              kw:'Purification · Clarity · Higher Self · Light', img:'https://instagram.fbom19-3.fna.fbcdn.net/v/t51.82787-15/656298983_18097044847953031_4104014521976635482_n.jpg', fb:'https://picsum.photos/seed/selenite-gem/600/600',         desc:'Aura purification and connection to the higher self. Brings divine clarity.' },
+  { id:'EX03',name:'Hakik Sulemani Power', stone:'Hakik Sulemani',  type:'Banded Agate',       chakra:'Root / Sacral',   tags:['protection','energy'],              kw:'Confidence · Willpower · Creativity · Wealth', img:'https://instagram.fbom19-1.fna.fbcdn.net/v/t51.82787-15/658365068_18332636677217020_3180000303385330900_n.jpg', fb:'https://picsum.photos/seed/hakik-agate-gem/600/600',      desc:'Boosts confidence, attracts prosperity, and enhances willpower and creative mentality.' },
+  { id:'EX04',name:'Yellow Calcite Joy',   stone:'Yellow Calcite',  type:'Calcium Carbonate',  chakra:'Solar Plexus',    tags:['energy','healing'],                 kw:'Joy · Manifestation · Good Energy · Balance',  img:'https://picsum.photos/seed/yellowcalcite-gem/600/600',     fb:'https://picsum.photos/seed/yellowcalcite-gem2/600/600',   desc:'Brings positive vibes and manifestation energy. Balances mind, body, and soul.' },
+  { id:'EX05',name:'7 Chakra Balance',     stone:'7 Chakras',       type:'Mixed Gemstones',    chakra:'All Chakras',     tags:['spiritual','healing'],              kw:'Full Alignment · Aura Protection · Reiki',     img:'https://instagram.fbom19-6.fna.fbcdn.net/v/t51.82787-15/659489535_18246841396307006_4389394263879829017_n.jpg', fb:'https://picsum.photos/seed/7chakra-gem/600/600',          desc:'Complete chakra alignment in one bracelet — seven genuine stones from root to crown.' }
+];
 
-  // Fetch products
-  fetch('src/data/products.json')
-    .then(res => res.json())
-    .then(data => {
-      products = data;
-      renderProducts();
-      updateCartUI();
-      injectSchema(data); // Phase 7
-    })
-    .catch(err => {
-      console.error('Failed to load products:', err);
-      productGrid.innerHTML = '<div class="col-span-full text-red-500 text-center py-20 font-serif text-2xl">Failed to load product catalog. Please try refreshing.</div>';
-    });
+/* ─── ZODIAC DATA ──────────────────────────────────────────── */
+const ZODIAC = [
+  {sign:'Aries',       sym:'♈', dates:'Mar 21 – Apr 19', stone:'Carnelian',    id:'B02', glow:'rgba(224,112,64,.15)'},
+  {sign:'Taurus',      sym:'♉', dates:'Apr 20 – May 20', stone:'Rose Quartz',  id:'B03', glow:'rgba(217,143,160,.15)'},
+  {sign:'Gemini',      sym:'♊', dates:'May 21 – Jun 20', stone:'Citrine',      id:'B07', glow:'rgba(201,160,32,.15)'},
+  {sign:'Cancer',      sym:'♋', dates:'Jun 21 – Jul 22', stone:'Moonstone',    id:'B08', glow:'rgba(176,184,216,.15)'},
+  {sign:'Leo',         sym:'♌', dates:'Jul 23 – Aug 22', stone:"Tiger's Eye",  id:'B05', glow:'rgba(160,112,48,.15)'},
+  {sign:'Virgo',       sym:'♍', dates:'Aug 23 – Sep 22', stone:'Amazonite',    id:'B12', glow:'rgba(74,144,144,.15)'},
+  {sign:'Libra',       sym:'♎', dates:'Sep 23 – Oct 22', stone:'Lapis Lazuli', id:'B04', glow:'rgba(44,95,138,.15)'},
+  {sign:'Scorpio',     sym:'♏', dates:'Oct 23 – Nov 21', stone:'Obsidian',     id:'B06', glow:'rgba(80,60,100,.15)'},
+  {sign:'Sagittarius', sym:'♐', dates:'Nov 22 – Dec 21', stone:'Sodalite',     id:'B13', glow:'rgba(42,80,128,.15)'},
+  {sign:'Capricorn',   sym:'♑', dates:'Dec 22 – Jan 19', stone:'Garnet',       id:'B15', glow:'rgba(138,32,32,.15)'},
+  {sign:'Aquarius',    sym:'♒', dates:'Jan 20 – Feb 18', stone:'Aquamarine',   id:'B18', glow:'rgba(64,144,160,.15)'},
+  {sign:'Pisces',      sym:'♓', dates:'Feb 19 – Mar 20', stone:'Amethyst',     id:'B01', glow:'rgba(123,94,167,.15)'}
+];
 
-  function renderProducts() {
-    productGrid.innerHTML = '';
-    
-    products.forEach(product => {
-      const card = document.createElement('div');
-      card.className = 'product-card bg-white/70 backdrop-blur-sm border border-white/60 flex flex-col hover-trigger rounded-lg overflow-hidden shadow-sm transition-all duration-300';
-      card.dataset.name = product.name;
-      card.dataset.tags = product.tags.join(',');
-      
-      const tagsHtml = product.tags.slice(0, 3).map(tag => `<span class="text-[10px] uppercase tracking-wider px-2 py-1 bg-brand-cream/80 text-brand-dark/70 rounded-sm">${tag}</span>`).join('');
-      
-      card.innerHTML = `
-        <div class="aspect-square overflow-hidden bg-brand-cream relative group">
-          <img src="${product.imageUrl}" alt="${product.name} - Handmade Gemstone Jewelry featuring ${product.tags.slice(0,5).join(', ')}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" loading="lazy">
-          <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-             <div class="flex flex-wrap gap-1">${tagsHtml}</div>
-          </div>
-        </div>
-        <div class="p-6 flex flex-col flex-1 border border-t-0 border-brand-dark/10">
-          <h4 class="font-serif text-xl font-semibold mb-2 line-clamp-1">${product.name}</h4>
-          <p class="text-sm font-light text-brand-dark/70 mb-4 line-clamp-2 leading-relaxed">${product.description}</p>
-          <div class="flex justify-between items-center mt-auto pt-4 border-t border-brand-dark/10">
-            <span class="font-serif text-xl font-bold">$${product.price.toFixed(2)}</span>
-            <button class="add-to-cart p-2.5 bg-brand-cream border border-brand-dark/20 text-brand-dark hover:bg-brand-dark hover:text-brand-cream transition-colors rounded-full focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2" data-id="${product.id}" aria-label="Add to cart">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            </button>
-          </div>
-        </div>
-      `;
-      productGrid.appendChild(card);
-    });
+/* ─── STATE & HELPERS ──────────────────────────────────────── */
+let cart = [];
+const $ = id => document.getElementById(id);
+const WA = '917249625559';
+const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 
-    document.querySelectorAll('.add-to-cart').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const id = e.currentTarget.dataset.id;
-        addToCart(id);
-        
-        // Visual feedback
-        const originalBg = e.currentTarget.style.backgroundColor;
-        e.currentTarget.style.backgroundColor = '#304254';
-        e.currentTarget.style.color = '#f2efe3';
-        setTimeout(() => {
-          e.currentTarget.style.backgroundColor = originalBg;
-          e.currentTarget.style.color = '';
-        }, 300);
-      });
-    });
-  }
+function showToast(msg, ms = 2500) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), ms);
+}
 
-  function addToCart(id) {
-    const product = products.find(p => p.id === id);
-    if (!product) return;
-    
-    const existing = cart.find(item => item.id === id);
-    if (existing) {
-      existing.quantity += 1;
-    } else {
-      cart.push({ ...product, quantity: 1 });
+/* ─── STARFIELD ────────────────────────────────────────────── */
+function initStarfield() {
+  const cv  = $('starfield');
+  const ctx = cv.getContext('2d');
+  let W, H, stars = [];
+
+  function resize() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+
+  class Star {
+    constructor(init) {
+      this.x  = Math.random() * W;
+      this.y  = init ? Math.random() * H : (Math.random() > .5 ? 0 : H);
+      this.r  = Math.random() * 1.4 + .3;
+      this.op = Math.random() * .7 + .1;
+      this.ts = Math.random() * .018 + .004;
+      this.to = Math.random() * Math.PI * 2;
+      this.dx = (Math.random() - .5) * .035;
+      this.dy = (Math.random() - .5) * .035;
     }
-    
-    saveCart();
-    updateCartUI();
-    openCart();
-  }
-
-  function removeFromCart(id) {
-    const el = document.querySelector(`.cart-item[data-id="${id}"]`);
-    if (el) {
-      el.style.opacity = '0';
-      el.style.transform = 'translateX(20px)';
-      setTimeout(() => {
-        cart = cart.filter(item => item.id !== id);
-        saveCart();
-        updateCartUI();
-      }, 300);
-    } else {
-      cart = cart.filter(item => item.id !== id);
-      saveCart();
-      updateCartUI();
+    draw(t) {
+      const a = this.op * (.5 + .5 * Math.sin(t * this.ts + this.to));
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${a})`;
+      ctx.fill();
+      this.x += this.dx; this.y += this.dy;
+      if (this.x < -5 || this.x > W + 5 || this.y < -5 || this.y > H + 5) { this.x = Math.random() * W; this.y = Math.random() * H; }
     }
   }
 
-  function updateQuantity(id, delta) {
-    const item = cart.find(i => i.id === id);
-    if (item) {
-      item.quantity += delta;
-      if (item.quantity <= 0) {
-        removeFromCart(id);
+  /* Shooting star state */
+  let shoot = null, sT = 0;
+  function maybeShoot(t) {
+    if (!shoot && Math.random() < .0015) { shoot = { x: Math.random() * W * .6, y: Math.random() * H * .3 }; sT = t; }
+    if (!shoot) return;
+    const age = t - sT, op = Math.max(0, 1 - age / 55);
+    const len = 100 + age * 3;
+    const x2 = shoot.x + len * .707, y2 = shoot.y + len * .4;
+    const g = ctx.createLinearGradient(shoot.x, shoot.y, x2, y2);
+    g.addColorStop(0, 'rgba(255,255,255,0)');
+    g.addColorStop(1, `rgba(255,255,255,${op})`);
+    ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(x2, y2);
+    ctx.strokeStyle = g; ctx.lineWidth = 1.5; ctx.stroke();
+    if (op <= 0) shoot = null;
+  }
+
+  let t = 0;
+  function loop() { ctx.clearRect(0, 0, W, H); stars.forEach(s => s.draw(t)); maybeShoot(t); t++; requestAnimationFrame(loop); }
+
+  resize();
+  stars = Array.from({length: 160}, (_, i) => new Star(true));
+  loop();
+  addEventListener('resize', resize);
+}
+
+/* ─── LENIS ────────────────────────────────────────────────── */
+function initLenis() {
+  if (typeof Lenis === 'undefined') return;
+  const lenis = new Lenis({ lerp: .08, smooth: true });
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    lenis.on('scroll', ScrollTrigger.update);
+  } else {
+    function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+  }
+}
+
+/* ─── RENDER PRODUCTS ──────────────────────────────────────── */
+function renderProducts() {
+  $('productsGrid').innerHTML = PRODUCTS.map(p => `
+    <article class="product-card" data-id="${p.id}" data-tags="${p.tags.join(',')}" role="listitem">
+      <div class="card-img-wrap">
+        <img src="${p.img}" alt="${p.name} — ${p.stone} gemstone bracelet" loading="lazy" onerror="this.onerror=null;this.src='${p.fb}'">
+        <div class="card-overlay" aria-hidden="true"></div>
+        <span class="card-chakra">${p.chakra}</span>
+        <button class="card-wa-btn" onclick="quickWA('${p.id}')" aria-label="Order ${p.name} via WhatsApp">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="fill:#fff;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.523 5.853L0 24l6.335-1.523A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.376l-.36-.214-3.727.977.994-3.637-.234-.373A9.818 9.818 0 1 1 12 21.818z"/></svg>
+          Order via WhatsApp
+        </button>
+      </div>
+      <div class="card-body">
+        <div class="card-stone-lbl">${p.stone} · ${p.type}</div>
+        <h3 class="card-name">${p.name}</h3>
+        <p class="card-kw">${p.kw}</p>
+        <div class="card-footer">
+          <span class="card-price-info">DM for Price</span>
+          <button class="card-cta" onclick="addToCart('${p.id}')" aria-label="Add ${p.name} to selection">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+/* ─── RENDER ZODIAC ────────────────────────────────────────── */
+function renderZodiac() {
+  $('zodiacGrid').innerHTML = ZODIAC.map(z => `
+    <div class="zodiac-card" role="listitem" style="--stone-glow:${z.glow}"
+         tabindex="0" aria-label="${z.sign} — recommended stone: ${z.stone}"
+         onclick="scrollToStone('${z.id}')">
+      <span class="z-sym" aria-hidden="true">${z.sym}</span>
+      <div class="z-sign">${z.sign}</div>
+      <div class="z-dates">${z.dates}</div>
+      <div class="z-stone">✦ ${z.stone}</div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.zodiac-card').forEach(c => {
+    c.addEventListener('keypress', e => { if (e.key==='Enter'||e.key===' ') c.click(); });
+  });
+}
+
+/* ─── MARQUEE ──────────────────────────────────────────────── */
+function buildMarquee() {
+  const stones = PRODUCTS.map(p => p.stone);
+  const track  = $('marqueeTrack');
+  track.innerHTML = [...stones, ...stones].map(s =>
+    `<div class="marquee-item"><div class="marquee-gem" aria-hidden="true"></div>${s}</div>`
+  ).join('');
+}
+
+/* ─── FILTER ───────────────────────────────────────────────── */
+function initFilters() {
+  const tabs  = document.querySelectorAll('.filter-tab');
+  const cards = () => document.querySelectorAll('.product-card');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const f = tab.dataset.filter;
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed','false'); });
+      tab.classList.add('active'); tab.setAttribute('aria-pressed','true');
+
+      if (typeof anime !== 'undefined') {
+        anime({ targets: '.product-card', opacity: 0, translateY: 8, duration: 150, easing: 'easeOutQuad',
+          complete() {
+            cards().forEach(c => c.classList.toggle('hidden', f !== 'all' && !c.dataset.tags.includes(f)));
+            anime({ targets: '.product-card:not(.hidden)', opacity: [0,1], translateY: [14,0],
+              duration: 280, delay: anime.stagger(35), easing: 'easeOutQuad' });
+          }
+        });
       } else {
-        saveCart();
-        updateCartUI();
+        cards().forEach(c => c.classList.toggle('hidden', f !== 'all' && !c.dataset.tags.includes(f)));
       }
+    });
+  });
+}
+
+/* ─── CART ─────────────────────────────────────────────────── */
+function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  if (cart.find(x => x.id === id)) { showToast(`${p.stone} already in selection`); return; }
+  cart.push(p);
+  updateCartUI();
+  showToast(`✦ ${p.name} added`);
+  if (typeof anime !== 'undefined')
+    anime({ targets:'#cartBadge', scale:[1,1.45,1], duration:380, easing:'easeOutElastic(1,.4)' });
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const badge = $('cartBadge'), items = $('cartItems'), waBtn = $('waOrderBtn');
+  badge.textContent = cart.length;
+  badge.classList.toggle('visible', cart.length > 0);
+
+  if (!cart.length) {
+    items.innerHTML = '<div class="cart-empty"><span>💎</span>Your selection is empty.<br>Browse our collection and add your stones.</div>';
+    waBtn.href = '#';
+    return;
+  }
+  items.innerHTML = cart.map(p => `
+    <div class="cart-item">
+      <img class="ci-img" src="${p.img}" alt="${p.name}" onerror="this.src='${p.fb}'">
+      <div class="ci-info">
+        <div class="ci-stone">${p.stone}</div>
+        <div class="ci-name">${p.name}</div>
+      </div>
+      <button class="ci-remove" onclick="removeFromCart('${p.id}')" aria-label="Remove ${p.name}">✕</button>
+    </div>
+  `).join('');
+
+  const list = cart.map(p => `• ${p.name} (${p.stone})`).join('\n');
+  waBtn.href = waLink(`Hello Gem Essence! 🙏\n\nI'd like to order:\n\n${list}\n\nPlease share price and availability. Interested in COD. Thank you!`);
+}
+
+function openCart()  { $('cartSidebar').classList.add('open'); $('cartOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeCart() { $('cartSidebar').classList.remove('open'); $('cartOverlay').classList.remove('open'); document.body.style.overflow=''; }
+
+/* ─── QUICK WA ORDER ───────────────────────────────────────── */
+function quickWA(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  window.open(waLink(`Hello Gem Essence! 🙏\n\nI'm interested in the *${p.name}* (${p.stone}).\n\nPlease share price and availability. Thank you!`), '_blank', 'noopener');
+}
+
+/* ─── ZODIAC SCROLL ────────────────────────────────────────── */
+function scrollToStone(id) {
+  document.querySelector('[data-filter="all"]')?.click();
+  setTimeout(() => {
+    const card = document.querySelector(`[data-id="${id}"]`);
+    card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 420);
+}
+
+/* ─── MOBILE MENU ──────────────────────────────────────────── */
+function closeMobileMenu() {
+  $('mobileMenu').classList.remove('open');
+  $('hamburger').classList.remove('open');
+  $('hamburger').setAttribute('aria-expanded','false');
+  document.body.style.overflow = '';
+}
+function initMobileMenu() {
+  $('hamburger').addEventListener('click', () => {
+    const open = $('mobileMenu').classList.toggle('open');
+    $('hamburger').classList.toggle('open', open);
+    $('hamburger').setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+}
+
+/* ─── NAV + SCROLL PROGRESS ────────────────────────────────── */
+function initNavScroll() {
+  const nav = $('nav'), top = $('scrollTopBtn'), bar = $('progress-bar');
+  addEventListener('scroll', () => {
+    const sy = scrollY, total = document.body.scrollHeight - innerHeight;
+    nav.classList.toggle('scrolled', sy > 60);
+    top.classList.toggle('visible', sy > 400);
+    bar.style.width = (total > 0 ? sy / total * 100 : 0) + '%';
+  }, { passive: true });
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+/* ─── GSAP ANIMATIONS ──────────────────────────────────────── */
+function initGSAP() {
+  if (typeof gsap === 'undefined') return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Hero entrance */
+  gsap.set(['.hero-eyebrow','.hero-title','.hero-sub','.hero-ctas','.hero-stats','.hero-right'], { opacity:0, y:32 });
+  gsap.timeline({ delay: .05 })
+    .to('.hero-eyebrow',{ opacity:1, y:0, duration:.7,  ease:'power2.out' })
+    .to('.hero-title',  { opacity:1, y:0, duration:1,   ease:'power2.out' }, '-=.3')
+    .to('.hero-sub',    { opacity:1, y:0, duration:.7,  ease:'power2.out' }, '-=.5')
+    .to('.hero-ctas',   { opacity:1, y:0, duration:.6,  ease:'power2.out' }, '-=.4')
+    .to('.hero-stats',  { opacity:1, y:0, duration:.5,  ease:'power2.out' }, '-=.3')
+    .to('.hero-right',  { opacity:1, y:0, duration:.85, ease:'power2.out' }, '-=.55');
+
+  gsap.set(['.hf-1','.hf-2'], { opacity:0, x:-24 });
+  gsap.to('.hf-1', { opacity:1, x:0, duration:.8, delay:1.5, ease:'power2.out' });
+  gsap.to('.hf-2', { opacity:1, x:0, duration:.8, delay:1.8, ease:'power2.out' });
+
+  /* Section headers */
+  gsap.utils.toArray('.section-header').forEach(el =>
+    gsap.from(el, { opacity:0, y:36, duration:.9, ease:'power2.out', scrollTrigger:{ trigger:el, start:'top 85%' } })
+  );
+
+  /* Product cards */
+  ScrollTrigger.create({ trigger:'#productsGrid', start:'top 82%', once:true,
+    onEnter() {
+      gsap.from('.product-card', { opacity:0, y:44, scale:.97, duration:.7, stagger:.055, ease:'power2.out' });
     }
-  }
+  });
 
-  function saveCart() {
-    localStorage.setItem('gemessence_cart', JSON.stringify(cart));
-  }
+  /* Zodiac */
+  ScrollTrigger.create({ trigger:'#zodiacGrid', start:'top 85%', once:true,
+    onEnter() { gsap.from('.zodiac-card', { opacity:0, y:28, duration:.6, stagger:.04, ease:'power2.out' }); }
+  });
 
-  function updateCartUI() {
-    cartItemsContainer.innerHTML = '';
-    
-    let total = 0;
-    let count = 0;
+  /* Pillars */
+  ScrollTrigger.create({ trigger:'.pillars-section', start:'top 85%', once:true,
+    onEnter() { gsap.from('.pillar', { opacity:0, y:28, duration:.7, stagger:.12, ease:'power2.out' }); }
+  });
 
-    if (cart.length === 0) {
-      cartItemsContainer.innerHTML = `
-        <div class="flex flex-col items-center justify-center h-full text-center text-brand-dark/50 space-y-4">
-          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="opacity-50"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-          <p class="font-serif text-lg tracking-wide">Your cart is empty.</p>
-          <button class="mt-4 border-b border-brand-dark text-brand-dark hover:text-brand-accent pb-1 transition-colors" onclick="document.getElementById('close-cart').click()">Continue Shopping</button>
-        </div>
-      `;
-    } else {
-      cart.forEach(item => {
-        total += item.price * item.quantity;
-        count += item.quantity;
-        
-        const el = document.createElement('div');
-        el.className = 'cart-item flex gap-4 items-center bg-white p-4 border border-brand-dark/10 shadow-sm transition-all duration-300 rounded-sm';
-        el.dataset.id = item.id;
-        el.innerHTML = `
-          <img src="${item.imageUrl}" alt="${item.name}" class="w-20 h-20 object-cover bg-brand-cream rounded-sm">
-          <div class="flex-1 flex flex-col h-20 justify-between">
-            <div class="flex justify-between items-start">
-              <h5 class="font-serif text-sm font-semibold line-clamp-2 pr-2">${item.name}</h5>
-              <button class="remove-item text-brand-dark/40 hover:text-red-500 transition-colors focus:outline-none" data-id="${item.id}" aria-label="Remove item">
-                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-              </button>
-            </div>
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <button class="w-6 h-6 flex items-center justify-center border border-brand-dark/20 decrease-qty hover:bg-brand-cream hover:text-brand-accent transition-colors rounded-sm focus:outline-none" data-id="${item.id}">-</button>
-                <span class="text-sm font-light w-4 text-center">${item.quantity}</span>
-                <button class="w-6 h-6 flex items-center justify-center border border-brand-dark/20 increase-qty hover:bg-brand-cream hover:text-brand-accent transition-colors rounded-sm focus:outline-none" data-id="${item.id}">+</button>
-              </div>
-              <div class="text-brand-accent font-semibold">$${(item.price * item.quantity).toFixed(2)}</div>
-            </div>
-          </div>
-        `;
-        cartItemsContainer.appendChild(el);
+  /* About */
+  ScrollTrigger.create({ trigger:'.about-section', start:'top 80%', once:true,
+    onEnter() {
+      gsap.from('.about-text',     { opacity:0, x:-40, duration:.9, ease:'power2.out' });
+      gsap.from('.about-img-wrap', { opacity:0, x: 40, duration:.9, ease:'power2.out', delay:.15 });
+    }
+  });
+
+  /* Order CTA */
+  ScrollTrigger.create({ trigger:'.order-section', start:'top 85%', once:true,
+    onEnter() { gsap.from('.order-section .section-title,.order-sub,.order-options,.cod-badge', { opacity:0, y:22, duration:.7, stagger:.1, ease:'power2.out' }); }
+  });
+
+  /* Parallax hero image */
+  gsap.to('.hero-img-inner img', { yPercent:10, ease:'none',
+    scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:1.5 }
+  });
+
+  /* Gold divider gem spin via GSAP */
+  gsap.to('.gd-gem', { rotate:360, duration:5, repeat:-1, ease:'none' });
+}
+
+/* ─── ANIME.JS ──────────────────────────────────────────────── */
+function initAnime() {
+  if (typeof anime === 'undefined') return;
+
+  /* Counter for "25+" stat */
+  const counterEl = document.querySelector('[data-count]');
+  if (counterEl) {
+    const obs = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; obs.disconnect();
+      anime({ targets:{v:0}, v:parseInt(counterEl.dataset.count), round:1,
+        duration:1800, easing:'easeOutExpo',
+        update(a) { counterEl.textContent = Math.round(a.animations[0].currentValue) + '+'; }
       });
-    }
-
-    cartTotalEl.textContent = `$${total.toFixed(2)}`;
-    cartCountEl.textContent = count;
-    
-    if (count === 0) {
-      cartCountEl.classList.add('hidden');
-    } else {
-      cartCountEl.classList.remove('hidden');
-      // small pop animation
-      cartCountEl.classList.add('scale-125');
-      setTimeout(() => cartCountEl.classList.remove('scale-125'), 150);
-    }
-
-    document.querySelectorAll('.increase-qty').forEach(btn => {
-      btn.addEventListener('click', e => updateQuantity(e.currentTarget.dataset.id, 1));
-    });
-    document.querySelectorAll('.decrease-qty').forEach(btn => {
-      btn.addEventListener('click', e => updateQuantity(e.currentTarget.dataset.id, -1));
-    });
-    document.querySelectorAll('.remove-item').forEach(btn => {
-      btn.addEventListener('click', e => removeFromCart(e.currentTarget.dataset.id));
-    });
+    }, { threshold:.5 });
+    obs.observe(counterEl);
   }
+}
 
-  // Cart Toggle Logic
-  function openCart() {
-    cartOverlay.classList.remove('hidden');
-    // slight delay to ensure display:block applies before opacity
-    requestAnimationFrame(() => {
-      cartOverlay.classList.remove('opacity-0');
-      cartSidebar.classList.remove('translate-x-full');
-    });
-    document.body.classList.add('cart-open');
-  }
+/* ─── LOADER ────────────────────────────────────────────────── */
+function hideLoader() {
+  const loader = $('loader');
+  const go = () => { setTimeout(() => { loader.classList.add('hidden'); initGSAP(); initAnime(); }, 550); };
+  document.readyState === 'complete' ? go() : addEventListener('load', go);
+}
 
-  function closeCartPanel() {
-    cartSidebar.classList.add('translate-x-full');
-    cartOverlay.classList.add('opacity-0');
-    setTimeout(() => {
-      cartOverlay.classList.add('hidden');
-      document.body.classList.remove('cart-open');
-    }, 300); // match transition duration
-  }
+/* ─── CART EVENT LISTENERS ─────────────────────────────────── */
+function initCart() {
+  $('cartBtn').addEventListener('click', openCart);
+  $('cartClose').addEventListener('click', closeCart);
+  $('cartOverlay').addEventListener('click', closeCart);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCart(); closeMobileMenu(); } });
+  updateCartUI();
+}
 
-  cartToggle.addEventListener('click', openCart);
-  closeCart.addEventListener('click', closeCartPanel);
-  cartOverlay.addEventListener('click', closeCartPanel);
-
-  // Phase 7: JSON-LD Product Schema
-  function injectSchema(data) {
-    const schema = {
-      "@context": "https://schema.org/",
-      "@type": "ItemList",
-      "itemListElement": data.map((p, index) => ({
-        "@type": "ListItem",
-        "position": index + 1,
-        "item": {
-          "@type": "Product",
-          "name": p.name,
-          "description": p.description,
-          "image": p.imageUrlHD || p.imageUrl,
-          "offers": { "@type": "Offer", "priceCurrency": "USD", "price": p.price, "availability": "https://schema.org/InStock" }
-        }
-      }))
-    };
-    const s = document.createElement('script');
-    s.type = 'application/ld+json';
-    s.text = JSON.stringify(schema);
-    document.head.appendChild(s);
-  }
-
-  // Phase 10: Fuzzy Smart Product Search (Levenshtein Distance)
-  function levenshtein(a, b) {
-    const m = a.length, n = b.length;
-    const dp = Array.from({length: m + 1}, () => Array(n + 1).fill(0));
-    for (let i = 0; i <= m; i++) dp[i][0] = i;
-    for (let j = 0; j <= n; j++) dp[0][j] = j;
-    for (let i = 1; i <= m; i++) {
-      for (let j = 1; j <= n; j++) {
-        dp[i][j] = Math.min(
-          dp[i-1][j] + 1,
-          dp[i][j-1] + 1,
-          dp[i-1][j-1] + (a[i-1] !== b[j-1] ? 1 : 0)
-        );
-      }
-    }
-    return dp[m][n];
-  }
-
-  function fuzzyMatch(term, text, threshold) {
-    if (!term) return true;
-    if (text.includes(term)) return true;
-    // Check each word in the text against the search term
-    const words = text.split(/[\s,]+/);
-    for (const word of words) {
-      if (word.length > 2 && levenshtein(term, word) <= threshold) return true;
-      // Also check if the term is a substring with tolerance
-      if (word.includes(term) || term.includes(word)) return true;
-    }
-    return false;
-  }
-
-  const searchInput = document.getElementById('product-search');
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      const term = e.target.value.toLowerCase().trim();
-      if (!term) {
-        document.querySelectorAll('.product-card').forEach(card => card.style.display = 'flex');
-        return;
-      }
-      document.querySelectorAll('.product-card').forEach(card => {
-        const name = card.dataset.name.toLowerCase();
-        const tags = card.dataset.tags.toLowerCase();
-        const threshold = term.length <= 4 ? 1 : 2; // tighter threshold for short words
-        if (fuzzyMatch(term, name, threshold) || fuzzyMatch(term, tags, threshold)) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  }
-
-  // Phase 8: Exit-Intent Marketing Logic (Replaced Timer)
-  let popupTriggered = false;
-  document.addEventListener('mouseleave', (e) => {
-    // Trigger if mouse leaves window at the top (exit intent)
-    if (e.clientY < 20 && !popupTriggered && !localStorage.getItem('gemessence_subscribed')) {
-      popupTriggered = true;
-      document.getElementById('marketing-popup').classList.remove('hidden');
-      setTimeout(() => document.getElementById('marketing-popup').classList.remove('opacity-0'), 50);
-    }
-  });
-
-  document.getElementById('close-popup').addEventListener('click', () => {
-    document.getElementById('marketing-popup').classList.add('opacity-0');
-    setTimeout(() => document.getElementById('marketing-popup').classList.add('hidden'), 300);
-  });
-
-  document.getElementById('subscribe-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const btn = e.target.querySelector('button[type="submit"]');
-    const originalText = btn.innerText;
-    btn.innerText = 'Sending...';
-    btn.disabled = true;
-
-    const email = document.getElementById('subscriber-email').value;
-    
-    // Phase 9: EmailJS Integration
-    const templateParams = {
-        to_email: email,
-        discount_code: 'GEM10'
-    };
-
-    try {
-      emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
-        .then(() => console.log('Welcome Email Dispatched via EmailJS!'))
-        .catch(err => console.warn('EmailJS not configured yet, capturing lead locally...', err));
-    } catch(err) {}
-
-    let subs = JSON.parse(localStorage.getItem('gemessence_subscribers')) || [];
-    subs.push(email);
-    localStorage.setItem('gemessence_subscribers', JSON.stringify(subs));
-    localStorage.setItem('gemessence_subscribed', 'true');
-    document.getElementById('subscribe-success').classList.remove('hidden');
-    e.target.reset();
-    
-    setTimeout(() => {
-      btn.innerText = originalText;
-      btn.disabled = false;
-      document.getElementById('close-popup').click();
-    }, 2500);
-  });
+/* ─── INIT ──────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  initStarfield();
+  initLenis();
+  renderProducts();
+  renderZodiac();
+  buildMarquee();
+  initFilters();
+  initMobileMenu();
+  initNavScroll();
+  initCart();
+  hideLoader();
 });

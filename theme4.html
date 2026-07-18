@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme 4 — Mystic Gradient | Gemessence</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0d0820;
+    --card-bg:#120f28;
+    --purple:#7b5cf0;
+    --violet:#a78bfa;
+    --pink:#ec4899;
+    --gold:#fbbf24;
+    --text:#f1f0ff;
+    --muted:#9d97d4;
+  }
+  body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+
+  /* Animated mesh gradient background */
+  .mesh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .mesh-blob{position:absolute;border-radius:50%;filter:blur(80px);animation:meshAnim var(--dur,15s) ease-in-out infinite alternate}
+  .mb1{width:600px;height:600px;background:radial-gradient(circle,rgba(123,92,240,0.3),transparent);top:-100px;left:-100px;--dur:12s}
+  .mb2{width:500px;height:500px;background:radial-gradient(circle,rgba(236,72,153,0.2),transparent);top:50%;right:-150px;--dur:18s}
+  .mb3{width:700px;height:700px;background:radial-gradient(circle,rgba(80,40,160,0.25),transparent);bottom:-200px;left:30%;--dur:14s}
+  @keyframes meshAnim{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.1)}}
+
+  nav{position:fixed;top:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 4rem;background:rgba(13,8,32,0.7);backdrop-filter:blur(24px);border-bottom:1px solid rgba(123,92,240,0.2)}
+  .logo{font-family:'Instrument Serif',serif;font-size:1.5rem;font-style:italic;background:linear-gradient(135deg,var(--violet),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .nav-links{display:flex;gap:2.5rem;list-style:none}
+  .nav-links a{color:var(--muted);font-size:0.75rem;letter-spacing:0.1em;text-decoration:none;transition:color 0.3s;font-weight:300}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;font-size:0.72rem;letter-spacing:0.1em;padding:0.6rem 1.4rem;border:none;cursor:pointer;border-radius:2px;font-family:'Space Grotesk',sans-serif}
+
+  /* Hero */
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 4rem;position:relative;z-index:1}
+  .hero-inner{max-width:900px}
+  .hero-chip{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(123,92,240,0.15);border:1px solid rgba(123,92,240,0.4);color:var(--violet);font-size:0.7rem;letter-spacing:0.15em;padding:0.4rem 1rem;border-radius:100px;margin-bottom:2rem;opacity:0}
+  .hero-chip span{width:6px;height:6px;background:var(--violet);border-radius:50%;display:inline-block}
+  .hero-title{font-family:'Instrument Serif',serif;font-size:clamp(3.5rem,8vw,7.5rem);line-height:1;opacity:0;margin-bottom:1.5rem}
+  .hero-title .grad{background:linear-gradient(135deg,var(--violet) 0%,var(--pink) 50%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hero-sub{font-size:1rem;color:var(--muted);max-width:520px;margin:0 auto 3rem;line-height:1.7;opacity:0;font-weight:300}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;opacity:0}
+  .btn-grad{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;padding:0.9rem 2.5rem;font-size:0.8rem;letter-spacing:0.1em;border:none;cursor:pointer;border-radius:2px;font-family:'Space Grotesk',sans-serif;transition:opacity 0.3s}
+  .btn-grad:hover{opacity:0.85}
+  .btn-ghost{background:transparent;border:1px solid rgba(123,92,240,0.5);color:var(--violet);padding:0.9rem 2.5rem;font-size:0.8rem;letter-spacing:0.1em;cursor:pointer;border-radius:2px;font-family:'Space Grotesk',sans-serif;transition:all 0.3s}
+  .btn-ghost:hover{border-color:var(--violet);background:rgba(123,92,240,0.1)}
+
+  /* Ticker */
+  .ticker{background:linear-gradient(90deg,var(--purple),var(--pink));padding:0.7rem 0;overflow:hidden;position:relative;z-index:1}
+  .ticker-track{display:flex;gap:4rem;animation:tick 20s linear infinite;white-space:nowrap}
+  .ticker-item{font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.9);display:flex;align-items:center;gap:1rem}
+  .ticker-dot{width:4px;height:4px;background:#fff;border-radius:50%;opacity:0.6}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* Products — large feature layout */
+  .section{position:relative;z-index:1;padding:6rem 4rem}
+  .section-header{text-align:center;margin-bottom:4rem}
+  .section-pill{display:inline-block;background:rgba(123,92,240,0.15);border:1px solid rgba(123,92,240,0.3);color:var(--violet);font-size:0.65rem;letter-spacing:0.2em;padding:0.35rem 0.9rem;border-radius:100px;margin-bottom:1rem;text-transform:uppercase}
+  .section-title{font-family:'Instrument Serif',serif;font-size:clamp(2rem,4vw,3.5rem)}
+  .section-title em{font-style:italic;background:linear-gradient(135deg,var(--violet),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+  .products{display:grid;grid-template-columns:repeat(2,1fr) 1fr 1fr;grid-template-rows:auto auto;gap:1.5rem}
+  .card{background:var(--card-bg);border:1px solid rgba(123,92,240,0.15);overflow:hidden;cursor:pointer;position:relative;transition:border-color 0.4s,transform 0.4s}
+  .card:hover{border-color:rgba(123,92,240,0.5);transform:translateY(-4px)}
+  .card.featured{grid-row:1/3;display:flex;flex-direction:column}
+  .card.featured .card-img{flex:1}
+  .card-img{overflow:hidden;position:relative}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s;min-height:220px}
+  .card.featured .card-img img{min-height:400px}
+  .card:hover .card-img img{transform:scale(1.06)}
+  .card-glow{position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(to top,rgba(13,8,32,0.95),transparent)}
+  .card-badge{position:absolute;top:1rem;left:1rem;background:rgba(123,92,240,0.25);border:1px solid rgba(123,92,240,0.5);color:var(--violet);font-size:0.6rem;letter-spacing:0.15em;padding:0.3rem 0.7rem;text-transform:uppercase;border-radius:2px}
+  .card-body{padding:1.2rem 1.5rem 1.5rem}
+  .card-stone{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem}
+  .card-name{font-family:'Instrument Serif',serif;font-size:1.3rem;margin-bottom:0.3rem}
+  .card.featured .card-name{font-size:1.7rem}
+  .card-benefit{font-size:0.75rem;color:var(--muted);line-height:1.5;margin-bottom:1rem}
+  .card-footer{display:flex;align-items:center;justify-content:space-between}
+  .card-price{font-family:'Instrument Serif',serif;font-size:1.2rem;background:linear-gradient(135deg,var(--gold),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .card-btn{font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;background:rgba(123,92,240,0.15);border:1px solid rgba(123,92,240,0.4);color:var(--violet);padding:0.45rem 1rem;cursor:pointer;transition:all 0.3s;border-radius:2px}
+  .card-btn:hover{background:rgba(123,92,240,0.35)}
+
+  /* Zodiac strip */
+  .zodiac{position:relative;z-index:1;padding:4rem;background:rgba(123,92,240,0.05);border-top:1px solid rgba(123,92,240,0.15);border-bottom:1px solid rgba(123,92,240,0.15)}
+  .zodiac h3{font-family:'Instrument Serif',serif;font-size:1.8rem;text-align:center;margin-bottom:2.5rem;font-style:italic}
+  .zodiac-signs{display:flex;gap:0;justify-content:center;flex-wrap:wrap}
+  .sign{flex:0 0 calc(100%/12);text-align:center;padding:1.2rem 0.5rem;cursor:pointer;transition:background 0.3s;border-right:1px solid rgba(123,92,240,0.1)}
+  .sign:hover{background:rgba(123,92,240,0.1)}
+  .sign-sym{font-size:1.5rem;display:block;margin-bottom:0.3rem}
+  .sign-name{font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="mesh">
+  <div class="mesh-blob mb1"></div>
+  <div class="mesh-blob mb2"></div>
+  <div class="mesh-blob mb3"></div>
+</div>
+
+<nav>
+  <div class="logo">Gemessence</div>
+  <ul class="nav-links">
+    <li><a href="#">Collection</a></li>
+    <li><a href="#">Zodiac Match</a></li>
+    <li><a href="#">Healing Guide</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <button class="nav-cta">Shop Stones</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-chip" id="hc"><span></span>Authentic · Astrological · Handcrafted</div>
+    <h1 class="hero-title" id="hh">
+      <span class="grad">Cosmic Energy</span><br>
+      On Your Wrist
+    </h1>
+    <p class="hero-sub" id="hs">Real gemstones. Real energy. Each bracelet carries the astrological power of its stone — chosen for your sign, crafted with intention.</p>
+    <div class="hero-btns" id="hb">
+      <button class="btn-grad">Explore Collection</button>
+      <button class="btn-ghost">Find Your Stone</button>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker">
+    <div class="ticker-item">Amethyst <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Rose Quartz <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Carnelian <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Lapis Lazuli <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Tiger's Eye <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Moonstone <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Obsidian <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Citrine <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Jade <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Labradorite <span class="ticker-dot"></span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item">Amethyst <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Rose Quartz <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Carnelian <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Lapis Lazuli <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Tiger's Eye <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Moonstone <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Obsidian <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Citrine <span class="ticker-dot"></span></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-pill">Sacred Collection</div>
+    <h2 class="section-title">Shop by <em>Stone Energy</em></h2>
+  </div>
+  <div class="products">
+    <div class="card featured">
+      <div class="card-img">
+        <img src="https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/059800a734b026ebac02c270f384e5cb.jpg" alt="Amethyst">
+        <div class="card-glow"></div>
+        <div class="card-badge">★ Bestseller</div>
+      </div>
+      <div class="card-body">
+        <div class="card-stone">Amethyst · Purple Quartz</div>
+        <div class="card-name">Serenity Bracelet</div>
+        <div class="card-benefit">Third Eye activation · Promotes calm, clarity, and protection from negative energy. Your nightly reset stone.</div>
+        <div class="card-footer"><span class="card-price">$34.99</span><button class="card-btn">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="card featured" style="background:linear-gradient(160deg,rgba(18,15,40,1),rgba(30,15,35,1))">
+      <div class="card-img">
+        <img src="https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/d5e02261d0194f826815a230c05885aa.jpg" alt="Rose Quartz">
+        <div class="card-glow"></div>
+        <div class="card-badge" style="border-color:rgba(236,72,153,0.5);color:#ec4899;background:rgba(236,72,153,0.15)">♥ Love Stone</div>
+      </div>
+      <div class="card-body">
+        <div class="card-stone">Rose Quartz · Pink Crystal</div>
+        <div class="card-name">Love Bracelet</div>
+        <div class="card-benefit">Heart Chakra opener · Attracts love, heals emotional wounds, radiates compassion outward.</div>
+        <div class="card-footer"><span class="card-price">$32.99</span><button class="card-btn">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img"><img src="https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/b0d2c275e1f5827f8d1f1332ab18c784.jpg" alt="Carnelian">
+        <div class="card-glow"></div></div>
+      <div class="card-body">
+        <div class="card-stone">Carnelian</div>
+        <div class="card-name">Vitality</div>
+        <div class="card-benefit">Energy · Courage</div>
+        <div class="card-footer"><span class="card-price">$29.99</span><button class="card-btn">Add</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img"><img src="https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/e6851fb0cfd98c41fb236e52170cb2cf.jpg" alt="Lapis">
+        <div class="card-glow"></div></div>
+      <div class="card-body">
+        <div class="card-stone">Lapis Lazuli</div>
+        <div class="card-name">Insight</div>
+        <div class="card-benefit">Wisdom · Intuition</div>
+        <div class="card-footer"><span class="card-price">$39.99</span><button class="card-btn">Add</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img"><img src="https://picsum.photos/seed/gembracelet3/400/300" alt="Moonstone">
+        <div class="card-glow"></div></div>
+      <div class="card-body">
+        <div class="card-stone">Moonstone</div>
+        <div class="card-name">Intuition</div>
+        <div class="card-benefit">New Beginnings</div>
+        <div class="card-footer"><span class="card-price">$42.01</span><button class="card-btn">Add</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img"><img src="https://picsum.photos/seed/gembracelet2/400/300" alt="Citrine">
+        <div class="card-glow"></div></div>
+      <div class="card-body">
+        <div class="card-stone">Citrine</div>
+        <div class="card-name">Abundance</div>
+        <div class="card-benefit">Wealth · Prosperity</div>
+        <div class="card-footer"><span class="card-price">$26.06</span><button class="card-btn">Add</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZODIAC -->
+<div class="zodiac">
+  <h3>Find Your Stone by Sign</h3>
+  <div class="zodiac-signs">
+    <div class="sign"><span class="sign-sym">♈</span><div class="sign-name">Aries</div></div>
+    <div class="sign"><span class="sign-sym">♉</span><div class="sign-name">Taurus</div></div>
+    <div class="sign"><span class="sign-sym">♊</span><div class="sign-name">Gemini</div></div>
+    <div class="sign"><span class="sign-sym">♋</span><div class="sign-name">Cancer</div></div>
+    <div class="sign"><span class="sign-sym">♌</span><div class="sign-name">Leo</div></div>
+    <div class="sign"><span class="sign-sym">♍</span><div class="sign-name">Virgo</div></div>
+    <div class="sign"><span class="sign-sym">♎</span><div class="sign-name">Libra</div></div>
+    <div class="sign"><span class="sign-sym">♏</span><div class="sign-name">Scorpio</div></div>
+    <div class="sign"><span class="sign-sym">♐</span><div class="sign-name">Sagittarius</div></div>
+    <div class="sign"><span class="sign-sym">♑</span><div class="sign-name">Capricorn</div></div>
+    <div class="sign"><span class="sign-sym">♒</span><div class="sign-name">Aquarius</div></div>
+    <div class="sign"><span class="sign-sym">♓</span><div class="sign-name">Pisces</div></div>
+  </div>
+</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+gsap.set(['#hc','#hh','#hs','#hb'],{opacity:0,y:30});
+gsap.timeline({delay:0.3})
+  .to('#hc',{opacity:1,y:0,duration:0.6,ease:'power2.out'})
+  .to('#hh',{opacity:1,y:0,duration:1,ease:'power2.out'},'-=0.2')
+  .to('#hs',{opacity:1,y:0,duration:0.7,ease:'power2.out'},'-=0.4')
+  .to('#hb',{opacity:1,y:0,duration:0.6,ease:'power2.out'},'-=0.3');
+
+gsap.utils.toArray('.card').forEach((el,i)=>{
+  gsap.from(el,{opacity:0,y:40,scale:0.97,duration:0.7,delay:i*0.08,ease:'power2.out',
+    scrollTrigger:{trigger:'.products',start:'top 85%'}});
+});
+anime({targets:'.sign',opacity:[0,1],translateY:[15,0],delay:anime.stagger(50,{start:200}),
+  scrollTrigger:{trigger:'.zodiac-signs',start:'top 90%'},easing:'easeOutQuad',duration:500});
+</script>
+</body>
+</html>
