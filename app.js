@@ -56,6 +56,18 @@ const $ = id => document.getElementById(id);
 const WA = '917249625559';
 const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 
+/* Device detection — used to scale down animations + starfield */
+const isTouch   = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+const isMobile  = isTouch && matchMedia('(max-width: 768px)').matches;
+const isLowEnd  = (navigator.hardwareConcurrency || 8) <= 4; /* estimate low-end CPU */
+
+/* iOS dynamic viewport height fix.
+   iOS Safari adds/removes browser bar changing innerHeight by ~75px.
+   We set --vh so elements using calc(var(--vh,1vh)*100) stay correct. */
+function setVH() {
+  document.documentElement.style.setProperty('--vh', (innerHeight * .01) + 'px');
+}
+
 function showToast(msg, ms = 2500) {
   const t = $('toast');
   t.textContent = msg;
@@ -76,7 +88,8 @@ function initStarfield() {
   let W, H, DPR, stars = [], rafId = null, paused = false, visible = true;
 
   function resize() {
-    DPR = Math.min(devicePixelRatio || 1, 2);         /* cap DPR to 2 */
+    /* Mobile: cap DPR at 1.5 to halve canvas pixel count */
+    DPR = Math.min(devicePixelRatio || 1, isMobile ? 1.5 : 2);
     W = innerWidth;  H = innerHeight;
     cv.width  = W * DPR;
     cv.height = H * DPR;
@@ -85,10 +98,11 @@ function initStarfield() {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
 
-  /* Star count scales with area, clamped */
+  /* Star count: area-scaled, reduced on mobile + low-end devices */
   function starCount() {
     const target = Math.round((W * H) / 14000);
-    return Math.max(60, Math.min(reduced ? 60 : 160, target));
+    const cap    = reduced ? 30 : isMobile ? 50 : isLowEnd ? 80 : 160;
+    return Math.max(20, Math.min(cap, target));
   }
 
   class Star {
@@ -173,11 +187,13 @@ function initLenis() {
 
   /* Duration-based easing catches up per-frame — wheel deltas can't stack. */
   lenis = new Lenis({
-    duration: 1.15,
+    duration: isMobile ? .9 : 1.15,
     easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
-    wheelMultiplier: 1,
-    touchMultiplier: 1.6,
+    /* Lower wheelMultiplier prevents over-scroll on trackpads */
+    wheelMultiplier: isMobile ? .8 : 1,
+    /* Higher touchMultiplier on mobile = more natural feel */
+    touchMultiplier: isMobile ? 2.2 : 1.6,
     normalizeWheel: true,
     infinite: false
   });
@@ -274,17 +290,24 @@ function initFilters() {
       tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed','false'); });
       tab.classList.add('active'); tab.setAttribute('aria-pressed','true');
 
-      if (typeof anime !== 'undefined') {
-        anime({ targets: '.product-card', opacity: 0, translateY: 8, duration: 150, easing: 'easeOutQuad',
-          complete() {
-            cards().forEach(c => c.classList.toggle('hidden', f !== 'all' && !c.dataset.tags.includes(f)));
-            anime({ targets: '.product-card:not(.hidden)', opacity: [0,1], translateY: [14,0],
-              duration: 280, delay: anime.stagger(35), easing: 'easeOutQuad' });
-          }
-        });
-      } else {
-        cards().forEach(c => c.classList.toggle('hidden', f !== 'all' && !c.dataset.tags.includes(f)));
+      /* Scroll active tab into view on mobile (tabs are horizontally scrollable) */
+      if (isMobile) {
+        tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
+
+      /* On mobile skip Anime.js transition — instant switch is faster on low-end */
+      if (isMobile || typeof anime === 'undefined') {
+        cards().forEach(c => c.classList.toggle('hidden', f !== 'all' && !c.dataset.tags.includes(f)));
+        return;
+      }
+
+      anime({ targets: '.product-card', opacity: 0, translateY: 8, duration: 150, easing: 'easeOutQuad',
+        complete() {
+          cards().forEach(c => c.classList.toggle('hidden', f !== 'all' && !c.dataset.tags.includes(f)));
+          anime({ targets: '.product-card:not(.hidden)', opacity: [0,1], translateY: [14,0],
+            duration: 280, delay: anime.stagger(35), easing: 'easeOutQuad' });
+        }
+      });
     });
   });
 }
@@ -412,62 +435,100 @@ function initGSAP() {
   if (typeof gsap === 'undefined') return;
   gsap.registerPlugin(ScrollTrigger);
 
-  /* Hero entrance */
-  gsap.set(['.hero-eyebrow','.hero-title','.hero-sub','.hero-ctas','.hero-stats','.hero-right'], { opacity:0, y:32 });
-  gsap.timeline({ delay: .05 })
-    .to('.hero-eyebrow',{ opacity:1, y:0, duration:.7,  ease:'power2.out' })
-    .to('.hero-title',  { opacity:1, y:0, duration:1,   ease:'power2.out' }, '-=.3')
-    .to('.hero-sub',    { opacity:1, y:0, duration:.7,  ease:'power2.out' }, '-=.5')
-    .to('.hero-ctas',   { opacity:1, y:0, duration:.6,  ease:'power2.out' }, '-=.4')
-    .to('.hero-stats',  { opacity:1, y:0, duration:.5,  ease:'power2.out' }, '-=.3')
-    .to('.hero-right',  { opacity:1, y:0, duration:.85, ease:'power2.out' }, '-=.55');
+  /* On mobile: collapse hero animation to a single fast fade-up
+     (individual stagger on 6 elements is janky on low-end phones) */
+  if (isMobile) {
+    gsap.from(['.hero-eyebrow','.hero-title','.hero-sub','.hero-ctas','.hero-stats'],
+      { opacity:0, y:20, duration:.7, stagger:.08, ease:'power2.out', delay:.1 });
+  } else {
+    gsap.set(['.hero-eyebrow','.hero-title','.hero-sub','.hero-ctas','.hero-stats','.hero-right'], { opacity:0, y:32 });
+    gsap.timeline({ delay:.05 })
+      .to('.hero-eyebrow',{ opacity:1, y:0, duration:.7,  ease:'power2.out' })
+      .to('.hero-title',  { opacity:1, y:0, duration:1,   ease:'power2.out' }, '-=.3')
+      .to('.hero-sub',    { opacity:1, y:0, duration:.7,  ease:'power2.out' }, '-=.5')
+      .to('.hero-ctas',   { opacity:1, y:0, duration:.6,  ease:'power2.out' }, '-=.4')
+      .to('.hero-stats',  { opacity:1, y:0, duration:.5,  ease:'power2.out' }, '-=.3')
+      .to('.hero-right',  { opacity:1, y:0, duration:.85, ease:'power2.out' }, '-=.55');
 
-  gsap.set(['.hf-1','.hf-2'], { opacity:0, x:-24 });
-  gsap.to('.hf-1', { opacity:1, x:0, duration:.8, delay:1.5, ease:'power2.out' });
-  gsap.to('.hf-2', { opacity:1, x:0, duration:.8, delay:1.8, ease:'power2.out' });
+    gsap.set(['.hf-1','.hf-2'], { opacity:0, x:-24 });
+    gsap.to('.hf-1', { opacity:1, x:0, duration:.8, delay:1.5, ease:'power2.out' });
+    gsap.to('.hf-2', { opacity:1, x:0, duration:.8, delay:1.8, ease:'power2.out' });
+  }
 
-  /* Section headers */
+  /* Section headers — lighter on mobile */
   gsap.utils.toArray('.section-header').forEach(el =>
-    gsap.from(el, { opacity:0, y:36, duration:.9, ease:'power2.out', scrollTrigger:{ trigger:el, start:'top 85%' } })
+    gsap.from(el, {
+      opacity:0, y: isMobile ? 20 : 36,
+      duration: isMobile ? .6 : .9, ease:'power2.out',
+      scrollTrigger:{ trigger:el, start:'top 88%' }
+    })
   );
 
-  /* Product cards */
-  ScrollTrigger.create({ trigger:'#productsGrid', start:'top 82%', once:true,
+  /* Product cards — reduce stagger depth on mobile (cards load faster) */
+  ScrollTrigger.create({ trigger:'#productsGrid', start:'top 88%', once:true,
     onEnter() {
-      gsap.from('.product-card', { opacity:0, y:44, scale:.97, duration:.7, stagger:.055, ease:'power2.out' });
+      gsap.from('.product-card', {
+        opacity:0, y: isMobile ? 20 : 44, scale: isMobile ? 1 : .97,
+        duration: isMobile ? .45 : .7,
+        stagger: isMobile ? .03 : .055,
+        ease:'power2.out'
+      });
     }
   });
 
   /* Zodiac */
-  ScrollTrigger.create({ trigger:'#zodiacGrid', start:'top 85%', once:true,
-    onEnter() { gsap.from('.zodiac-card', { opacity:0, y:28, duration:.6, stagger:.04, ease:'power2.out' }); }
+  ScrollTrigger.create({ trigger:'#zodiacGrid', start:'top 88%', once:true,
+    onEnter() {
+      gsap.from('.zodiac-card', {
+        opacity:0, y: isMobile ? 14 : 28,
+        duration: isMobile ? .4 : .6,
+        stagger: isMobile ? .02 : .04,
+        ease:'power2.out'
+      });
+    }
   });
 
   /* Pillars */
-  ScrollTrigger.create({ trigger:'.pillars-section', start:'top 85%', once:true,
-    onEnter() { gsap.from('.pillar', { opacity:0, y:28, duration:.7, stagger:.12, ease:'power2.out' }); }
+  ScrollTrigger.create({ trigger:'.pillars-section', start:'top 88%', once:true,
+    onEnter() {
+      gsap.from('.pillar', {
+        opacity:0, y: isMobile ? 14 : 28,
+        duration: isMobile ? .45 : .7,
+        stagger: isMobile ? .08 : .12,
+        ease:'power2.out'
+      });
+    }
   });
 
-  /* About */
-  ScrollTrigger.create({ trigger:'.about-section', start:'top 80%', once:true,
+  /* About — no horizontal slide on mobile (causes layout jank) */
+  ScrollTrigger.create({ trigger:'.about-section', start:'top 85%', once:true,
     onEnter() {
-      gsap.from('.about-text',     { opacity:0, x:-40, duration:.9, ease:'power2.out' });
-      gsap.from('.about-img-wrap', { opacity:0, x: 40, duration:.9, ease:'power2.out', delay:.15 });
+      if (isMobile) {
+        gsap.from(['.about-text', '.about-img-wrap'], { opacity:0, y:24, duration:.7, stagger:.12, ease:'power2.out' });
+      } else {
+        gsap.from('.about-text',     { opacity:0, x:-40, duration:.9, ease:'power2.out' });
+        gsap.from('.about-img-wrap', { opacity:0, x: 40, duration:.9, ease:'power2.out', delay:.15 });
+      }
     }
   });
 
   /* Order CTA */
-  ScrollTrigger.create({ trigger:'.order-section', start:'top 85%', once:true,
-    onEnter() { gsap.from('.order-section .section-title,.order-sub,.order-options,.cod-badge', { opacity:0, y:22, duration:.7, stagger:.1, ease:'power2.out' }); }
+  ScrollTrigger.create({ trigger:'.order-section', start:'top 88%', once:true,
+    onEnter() {
+      gsap.from('.order-section .section-title,.order-sub,.order-options,.cod-badge',
+        { opacity:0, y: isMobile ? 14 : 22, duration: isMobile ? .5 : .7, stagger:.1, ease:'power2.out' });
+    }
   });
 
-  /* Parallax hero image */
-  gsap.to('.hero-img-inner img', { yPercent:10, ease:'none',
-    scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:1.5 }
-  });
+  /* Parallax on hero image — disable on mobile (causes jitter + wasted GPU) */
+  if (!isMobile) {
+    gsap.to('.hero-img-inner img', { yPercent:10, ease:'none',
+      scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:1.5 }
+    });
+  }
 
-  /* Gold divider gem spin via GSAP */
-  gsap.to('.gd-gem', { rotate:360, duration:5, repeat:-1, ease:'none' });
+  /* Gold divider gem spin */
+  gsap.to('.gd-gem', { rotate:360, duration: isMobile ? 8 : 5, repeat:-1, ease:'none' });
 }
 
 /* ─── ANIME.JS ──────────────────────────────────────────────── */
@@ -506,6 +567,10 @@ function initCart() {
 
 /* ─── INIT ──────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
+  /* VH fix must run before anything measures viewport */
+  setVH();
+  addEventListener('resize', setVH, { passive: true });
+
   initStarfield();
   initLenis();
   renderProducts();

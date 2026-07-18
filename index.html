@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- viewport-fit=cover exposes the safe-area CSS vars for notch/home-bar -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Gem Essence | Authentic Gemstone Bracelets — Chh. Sambhaji Nagar</title>
   <meta name="description" content="Handcrafted healing bracelets with genuine gemstones. Each piece carries real astrological energy — matched to your zodiac sign. COD available in Chh. Sambhaji Nagar.">
   <link rel="canonical" href="https://gemessence.com/">
@@ -30,6 +31,13 @@
   <link rel="preload" as="image"
         href="https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/059800a734b026ebac02c270f384e5cb.jpg"
         fetchpriority="high">
+
+  <!-- Mobile browser chrome + PWA hints -->
+  <meta name="theme-color" content="#080a12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
 </head>
 <body>
 
@@ -159,7 +167,10 @@
         <h2 class="section-title">The <em>Sacred</em> Stones</h2>
         <p class="section-sub">Each bracelet is handstrung with a genuine gemstone carrying centuries of healing wisdom. Filter by energy to find yours.</p>
       </div>
-      <div class="filter-tabs" role="group" aria-label="Filter by property">
+      <!-- touch-action:pan-x lets horizontal swipe scroll the tabs
+           without triggering Lenis's vertical scroll handler -->
+      <div class="filter-tabs" role="group" aria-label="Filter by property"
+           style="touch-action: pan-x;" data-lenis-prevent>
         <button class="filter-tab active" data-filter="all"        aria-pressed="true">✦ All Stones</button>
         <button class="filter-tab"        data-filter="love"       aria-pressed="false">♥ Love</button>
         <button class="filter-tab"        data-filter="energy"     aria-pressed="false">⚡ Energy</button>
