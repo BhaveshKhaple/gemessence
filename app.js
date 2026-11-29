@@ -37,13 +37,15 @@ const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function orderMessage(items) {
+  const size = (window.GE_CONFIG && GE_CONFIG.braceletSize) || 'Free size (stretchable)';
+  const cod = (window.GE_CONFIG && GE_CONFIG.codCopy) || 'Cash on delivery available in Chhatrapati Sambhajinagar';
   if (items.length === 1) {
     const p = items[0];
     const aka = p.aka ? ` (${p.aka})` : '';
-    return `Hello Gem Essence!\n\nI would like to order the ${p.name}${aka}.\n\nPlease let me know availability. Cash on delivery in Chh. Sambhaji Nagar if that is possible. Thank you!`;
+    return `Hello Gem Essence!\n\nI would like to order the ${p.name}${aka}.\n\n${size}. Please let me know availability. ${cod}. Thank you!`;
   }
   const list = items.map(p => `• ${p.name}${p.aka ? ` (${p.aka})` : ''}`).join('\n');
-  return `Hello Gem Essence!\n\nI would like to enquire about these bracelets:\n\n${list}\n\nPlease let me know availability. Thank you!`;
+  return `Hello Gem Essence!\n\nI would like to enquire about these bracelets:\n\n${list}\n\n${size}. Please let me know availability. ${cod}. Thank you!`;
 }
 
 /* Device detection — used to scale down animations + starfield */
@@ -232,21 +234,23 @@ function initLenis() {
 /* ─── RENDER PRODUCTS ──────────────────────────────────────── */
 function renderProducts() {
   $('productsGrid').innerHTML = PRODUCTS.map(p => `
-    <article class="product-card" id="product-${esc(p.id)}" data-id="${esc(p.id)}" data-tags="${esc(p.tags.join(','))}" role="listitem">
-      <div class="card-img-wrap">
-        <picture>
-          <source srcset="${esc(srcset(p.image, p.srcWidths, p.imageWidth))}" sizes="${CARD_SIZES}" type="image/webp">
-          <img src="${esc(p.imageJpg)}" srcset="${esc(srcset(p.imageJpg, p.srcWidths, p.imageWidth))}" sizes="${CARD_SIZES}" alt="${esc(p.alt)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async">
-        </picture>
-      </div>
+    <article class="product-card" id="product-${esc(p.id)}" data-id="${esc(p.id)}" data-tags="${esc(p.tags.join(','))}">
+      <a class="card-img-link" href="/bracelets/${esc(p.id)}">
+        <div class="card-img-wrap">
+          <picture>
+            <source srcset="${esc(srcset(p.image, p.srcWidths, p.imageWidth))}" sizes="${CARD_SIZES}" type="image/webp">
+            <img src="${esc(p.imageJpg)}" srcset="${esc(srcset(p.imageJpg, p.srcWidths, p.imageWidth))}" sizes="${CARD_SIZES}" alt="${esc(p.alt)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </a>
       <div class="card-body">
-        <h3 class="card-name">${esc(p.name)}</h3>
+        <h3 class="card-name"><a href="/bracelets/${esc(p.id)}">${esc(p.name)}</a></h3>
         <p class="card-intent">${esc(p.intention)}</p>
         <div class="card-footer">
-          <button class="card-enquire" type="button" data-action="wa" aria-label="Enquire about ${esc(p.name)} on WhatsApp">
+          <a class="card-enquire" data-source="card" data-items="${esc(p.id)}" href="${waLink(orderMessage([p]))}" target="_blank" rel="noopener" aria-label="Enquire about ${esc(p.name)} on WhatsApp">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.523 5.853L0 24l6.335-1.523A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.376l-.36-.214-3.727.977.994-3.637-.234-.373A9.818 9.818 0 1 1 12 21.818z"/></svg>
             Enquire
-          </button>
+          </a>
           <button class="card-cta" type="button" data-action="details">Details</button>
         </div>
       </div>
@@ -308,6 +312,8 @@ function initFilters() {
       }
 
       const hide = c => f !== 'all' && !c.dataset.tags.split(',').includes(f);
+      const results = [...cards()].filter(c => !hide(c)).length;
+      window.GE?.track?.('filter_use', { filter: f, results });
       if (isMobile || typeof anime === 'undefined') {
         cards().forEach(c => c.classList.toggle('hidden', hide(c)));
         return;
@@ -332,6 +338,7 @@ function initFilters() {
   });
 
   $('productsGrid').addEventListener('click', e => {
+    if (e.target.closest('a')) return;
     const card = e.target.closest('.product-card');
     if (!card) return;
     const action = e.target.closest('[data-action]')?.dataset.action;
@@ -350,6 +357,10 @@ function addToCart(id) {
   cart.push(p);
   updateCartUI();
   showToast(`✦ ${p.name} added`);
+  window.GE?.track?.('add_to_wishlist', {
+    items: [{ item_id: p.id, item_name: p.name, item_category: p.intention }],
+    list_size: cart.length
+  });
   if (typeof anime !== 'undefined')
     anime({ targets:'#cartBadge', scale:[1,1.45,1], duration:380, easing:'easeOutElastic(1,.4)' });
 }
@@ -357,12 +368,24 @@ function addToCart(id) {
 function removeFromCart(id) {
   cart = cart.filter(x => x.id !== id);
   updateCartUI();
+  window.GE?.track?.('remove_from_wishlist', { item_id: id });
 }
 
 function updateCartUI() {
   const badge = $('cartBadge'), items = $('cartItems'), waBtn = $('waOrderBtn');
   badge.textContent = cart.length;
   badge.classList.toggle('visible', cart.length > 0);
+  if (window.GEEnquiry) GEEnquiry.save(cart.map(p => p.id));
+  const saved = $('cartSaved');
+  if (saved) {
+    saved.textContent = cart.length
+      ? `Your list (${cart.length}) is saved on this device.`
+      : 'Your list is saved on this device when you add a bracelet.';
+  }
+  if (waBtn) {
+    waBtn.dataset.source = 'list';
+    waBtn.dataset.items = cart.map(p => p.id).join(',');
+  }
 
   if (!cart.length) {
     items.innerHTML = '<div class="cart-empty"><span>✦</span>Your list is empty.<br>Add bracelets, then send one WhatsApp message.</div>';
@@ -438,10 +461,11 @@ function openDetail(id) {
           ${p.benefits.map(b => `<li>${esc(b)}</li>`).join('')}
         </ul>
         <p class="pd-details">${esc(p.details)}</p>
-        <p class="pd-care">Care: cleanse with sunlight or moonlight, or a salt-water bath.</p>
+        <p class="pd-care">${esc(p.care || 'Care: moonlight, incense smoke, or a selenite plate. Keep selenite and pyrite out of water.')}</p>
+        <p class="pd-care"><a href="/bracelets/${esc(p.id)}">Open the ${esc(p.stone)} page</a></p>
         <div class="pd-actions">
-          <a class="btn-wa-order" href="${waLink(orderMessage([p]))}" target="_blank" rel="noopener">Order on WhatsApp</a>
-          <a class="order-btn order-btn-ig" href="${IG}" target="_blank" rel="noopener">DM on Instagram</a>
+          <a class="btn-wa-order" data-source="modal" data-items="${esc(p.id)}" href="${waLink(orderMessage([p]))}" target="_blank" rel="noopener">Order on WhatsApp</a>
+          <a class="order-btn order-btn-ig" data-source="modal" data-items="${esc(p.id)}" href="${IG}" target="_blank" rel="noopener">DM on Instagram</a>
           <button class="card-cta" type="button" data-detail-add="${esc(p.id)}">Add to enquiry list</button>
         </div>
       </div>
@@ -461,6 +485,9 @@ function openDetail(id) {
   }
   if (!dlg.open) dlg.showModal();
   lenis?.stop();
+  const item = { item_id: p.id, item_name: p.name, item_category: p.intention };
+  window.GE?.track?.('view_item', { items: [item] });
+  window.GE?.track?.('product_view', item);
 }
 
 function closeDetail() {
@@ -642,8 +669,11 @@ function initAnime() {
 /* ─── LOADER ────────────────────────────────────────────────── */
 function hideLoader() {
   const loader = $('loader');
-  const go = () => { setTimeout(() => { loader.classList.add('hidden'); initGSAP(); initAnime(); }, 550); };
-  document.readyState === 'complete' ? go() : addEventListener('load', go);
+  setTimeout(() => {
+    loader.classList.add('hidden');
+    initGSAP();
+    initAnime();
+  }, 400);
 }
 
 /* ─── CART EVENT LISTENERS ─────────────────────────────────── */
@@ -654,6 +684,16 @@ function initCart() {
   $('cartItems').addEventListener('click', e => {
     const id = e.target.closest('[data-remove]')?.dataset.remove;
     if (id) removeFromCart(id);
+  });
+  $('shareList')?.addEventListener('click', async () => {
+    const url = window.GEEnquiry ? GEEnquiry.shareUrl() : location.origin + '/';
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Link copied');
+    } catch (err) {
+      showToast(url);
+    }
+    window.GE?.track?.('share_click', { method: 'copy', item_id: cart.map(p => p.id).join(',') });
   });
   const dlg = $('productDialog');
   dlg?.addEventListener('click', e => {
@@ -670,7 +710,6 @@ function initCart() {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeDetail(); closeCart(); closeMobileMenu(); }
   });
-  updateCartUI();
 }
 
 /* ─── INIT ──────────────────────────────────────────────────── */
@@ -678,7 +717,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   setVH();
   addEventListener('resize', setVH, { passive: true });
 
-  initStarfield();
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion && !isLowEnd) {
+    const startStars = () => initStarfield();
+    if ('requestIdleCallback' in window) requestIdleCallback(startStars, { timeout: 1500 });
+    else setTimeout(startStars, 400);
+  }
   initLenis();
   initMobileMenu();
   initNavScroll();
@@ -696,8 +740,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (!PRODUCTS.length) {
     $('productsGrid').innerHTML = '<p class="section-sub">The collection could not be loaded. Please order on WhatsApp.</p>';
   }
+  restoreEnquiry();
   renderIntentions();
   buildMarquee();
   initFilters();
   hideLoader();
 });
+
+function restoreEnquiry() {
+  if (!PRODUCTS.length) return;
+  const ids = window.GEEnquiry ? GEEnquiry.applyListParam() : [];
+  cart = ids.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+  updateCartUI();
+  const params = new URLSearchParams(location.search);
+  if (params.get('openList') === '1' && cart.length) openCart();
+}

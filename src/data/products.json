@@ -9,16 +9,16 @@
       "energy",
       "protection"
     ],
-    "keywords": "Confidence \u00b7 Focus \u00b7 Grounding",
-    "description": "Natural tiger's eye bracelet. Worn to balance the solar plexus and root chakras, and to stay grounded, confident, and motivated.",
+    "keywords": "Confidence · Focus · Grounding",
+    "description": "Natural tiger's eye bracelet with 8mm beads. Traditionally associated with confidence, focus and grounding.",
     "benefits": [
-      "Enhances self-confidence",
-      "Promotes mental focus",
-      "Balances emotions",
-      "Protects against negative energy",
-      "Supports creativity"
+      "Confidence and self-trust",
+      "Mental focus",
+      "A steadier mood",
+      "A sense of protection",
+      "Creativity"
     ],
-    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
+    "details": "Natural stone · 8mm beads · stretchable elastic",
     "image": "images/products/tigers-eye.webp",
     "imageJpg": "images/products/tigers-eye.jpg",
     "alt": "Tiger's Eye bracelet on a copper leaf with red petals",
@@ -59,7 +59,11 @@
         ],
         "alt": "Tiger's Eye bracelet of golden-brown beads on a white background"
       }
-    ]
+    ],
+    "aka_hi": "टाइगर आई",
+    "aka_mr": "टायगर आय",
+    "association": "confidence, focus and grounding",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle ways to cleanse it. Roll it on and off, and take it off before bathing, swimming, the gym, or sleep."
   },
   {
     "id": "pyrite",
@@ -71,16 +75,16 @@
       "wealth",
       "energy"
     ],
-    "keywords": "Abundance \u00b7 Vitality \u00b7 Focus",
-    "description": "Natural pyrite bracelet, also known as Fool's Gold. Worn for money attraction, with a connection to the solar plexus chakra.",
+    "keywords": "Abundance · Vitality · Focus",
+    "description": "Natural pyrite bracelet, also called fool's gold, on a nylon cord. Traditionally associated with abundance and drive.",
     "benefits": [
-      "Promotes abundance and prosperity",
-      "Increases energy and vitality",
-      "Encourages positivity and optimism",
-      "Supports creativity and focus",
-      "Tied to strength, willpower, and confidence"
+      "Abundance and prosperity",
+      "Energy and vitality",
+      "Optimism",
+      "Creativity and focus",
+      "Willpower and confidence"
     ],
-    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable nylon cord",
+    "details": "Natural stone · 8mm beads · stretchable nylon cord",
     "image": "images/products/pyrite.webp",
     "imageJpg": "images/products/pyrite.jpg",
     "alt": "Pyrite bracelet of metallic grey natural stone beads on wood",
@@ -102,7 +106,11 @@
         ],
         "alt": "Pyrite bracelet of metallic grey natural stone beads on wood"
       }
-    ]
+    ],
+    "aka_hi": "पायराइट",
+    "aka_mr": "पायराइट",
+    "association": "abundance and drive",
+    "care": "Never put pyrite in water — it can rust. Keep it dry and wipe with a soft cloth. Moonlight, incense smoke, or sound can be used to cleanse it. This bracelet is strung on a nylon cord. Take it off before the gym or sleep."
   },
   {
     "id": "selenite",
@@ -113,16 +121,15 @@
     "tags": [
       "spiritual"
     ],
-    "keywords": "Cleansing \u00b7 Clarity \u00b7 Calm",
-    "description": "Natural selenite bracelet, worn to clear stagnant energy and bring a sense of clarity.",
+    "keywords": "Cleansing · Clarity · Calm",
+    "description": "Natural selenite bracelet. Traditionally associated with spiritual cleansing and clarity.",
     "benefits": [
-      "Clears stagnant or negative energy",
-      "Purifies the energy field",
-      "Promotes clarity",
-      "Emotional healing and heart-chakra healing",
-      "Supports self-confidence"
+      "Clearing stagnant energy, in traditional belief",
+      "A sense of clarity",
+      "Calm",
+      "Self-confidence"
     ],
-    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
+    "details": "Natural stone · 8mm beads · stretchable elastic",
     "image": "images/products/selenite.webp",
     "imageJpg": "images/products/selenite.jpg",
     "alt": "Selenite bracelet of translucent white beads on a dark hexagonal tile",
@@ -155,7 +162,11 @@
         ],
         "alt": "Two Selenite bracelets on a rough crystal"
       }
-    ]
+    ],
+    "aka_hi": "सेलेनाइट",
+    "aka_mr": "सेलेनाइट",
+    "association": "spiritual cleansing and clarity",
+    "care": "Never put selenite in water — it can dissolve. Use moonlight, incense smoke, or sound, and keep it dry. Take it off before bathing or swimming."
   },
   {
     "id": "howlite",
@@ -167,15 +178,15 @@
       "calm",
       "spiritual"
     ],
-    "keywords": "Calm \u00b7 Awareness \u00b7 Creativity",
-    "description": "Natural howlite bracelet for a calmer mind and spiritual practice. Useful for creativity and awareness. The studio notes it for people working with the Moon or Venus (Shukra) in a birth chart.",
+    "keywords": "Calm · Awareness · Creativity",
+    "description": "Natural howlite bracelet. Traditionally associated with calm, awareness and creativity.",
     "benefits": [
-      "Calms stress",
-      "Positive energy",
-      "Emotional healing",
-      "Confidence and empowerment"
+      "A calmer mind",
+      "Awareness",
+      "Creativity",
+      "Confidence"
     ],
-    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
+    "details": "Natural stone · 8mm beads · stretchable elastic",
     "image": "images/products/howlite.webp",
     "imageJpg": "images/products/howlite.jpg",
     "alt": "Howlite bracelet of white natural stone beads with grey veining",
@@ -197,29 +208,32 @@
         ],
         "alt": "Howlite bracelet of white natural stone beads with grey veining"
       }
-    ]
+    ],
+    "aka_hi": "हाउलाइट",
+    "aka_mr": "हाउलाइट",
+    "association": "calm and a quieter mind",
+    "care": "A wipe with a soft dry cloth is enough. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Roll it on and off, and take it off before bathing, the gym, or sleep."
   },
   {
     "id": "lapis-lazuli",
     "name": "Lapis Lazuli bracelet",
     "stone": "Lapis Lazuli",
-    "aka": "",
-    "intention": "Healing & Intuition",
+    "aka": "Lajward",
+    "intention": "Intuition & Expression",
     "tags": [
       "healing",
       "spiritual"
     ],
-    "keywords": "Intuition \u00b7 Honesty \u00b7 Communication",
-    "description": "Natural lapis lazuli bracelet, a stone of honesty. Worn to support intuition, inner wisdom, and clearer communication.",
+    "keywords": "Intuition · Honesty · Communication",
+    "description": "Natural lapis lazuli bracelet, also called lajward. Traditionally associated with intuition, honesty and expression.",
     "benefits": [
-      "Emotional healing and inner peace",
       "Intuition and inner wisdom",
       "Creativity and self-expression",
       "Honesty",
-      "Clearer spoken and written communication",
-      "Eases anxiety by balancing energy"
+      "Clearer communication",
+      "A calmer mood"
     ],
-    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
+    "details": "Natural stone · 8mm beads · stretchable elastic",
     "image": "images/products/lapis-lazuli.webp",
     "imageJpg": "images/products/lapis-lazuli.jpg",
     "alt": "Lapis Lazuli bracelet of deep blue beads on linen",
@@ -239,7 +253,11 @@
         ],
         "alt": "Lapis Lazuli bracelet of deep blue beads on linen"
       }
-    ]
+    ],
+    "aka_hi": "लाजवर्द",
+    "aka_mr": "लाजवर्द",
+    "association": "intuition and expression",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate suit this stone. Take it off before bathing, the gym, or sleep."
   },
   {
     "id": "black-agate",
@@ -251,16 +269,15 @@
       "protection",
       "wealth"
     ],
-    "keywords": "Protection \u00b7 Willpower \u00b7 Inner peace",
-    "description": "Natural black agate bracelet, also known as Hakik Sulemani. Worn as protection from negative energy and the evil eye.",
+    "keywords": "Protection · Willpower · Inner peace",
+    "description": "Natural black agate bracelet, also known as hakik sulemani. Traditionally associated with protection and willpower.",
     "benefits": [
-      "Shields against negative energy and the evil eye",
+      "Protection, in traditional belief",
       "A sense of safety",
-      "Inner peace and compassion",
-      "Spiritual growth",
-      "Confidence, willpower, and creativity"
+      "Inner calm",
+      "Willpower and creativity"
     ],
-    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
+    "details": "Natural stone · 8mm beads · stretchable elastic",
     "image": "images/products/black-agate.webp",
     "imageJpg": "images/products/black-agate.jpg",
     "alt": "Black Agate bracelet, also called Hakik Sulemani, on purple cloth with dried flowers",
@@ -301,7 +318,11 @@
         ],
         "alt": "Black Agate bracelet of banded beads on a white background"
       }
-    ]
+    ],
+    "aka_hi": "हकीक / सुलेमानी हकीक",
+    "aka_mr": "सुलेमानी हकीक",
+    "association": "protection and willpower",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Take it off before bathing, the gym, or sleep."
   },
   {
     "id": "sodalite",
@@ -313,16 +334,16 @@
       "calm",
       "healing"
     ],
-    "keywords": "Harmony \u00b7 Insight \u00b7 Communication",
-    "description": "Natural sodalite bracelet. A calming stone for self-trust, softer feelings, and clearer communication.",
+    "keywords": "Harmony · Insight · Communication",
+    "description": "Natural sodalite bracelet. Traditionally associated with calm, clear thinking and communication.",
     "benefits": [
-      "Calms the mood and supports self-trust",
-      "Decision-making and rational thinking",
-      "Deeper insight and intellectual growth",
+      "Calm and self-trust",
+      "Clear thinking",
+      "Insight",
       "Harmony and self-expression",
-      "Clearer communication"
+      "Communication"
     ],
-    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
+    "details": "Natural stone · 8mm beads · stretchable elastic",
     "image": "images/products/sodalite.webp",
     "imageJpg": "images/products/sodalite.jpg",
     "alt": "Sodalite bracelet of blue and white natural stone beads",
@@ -344,13 +365,17 @@
         ],
         "alt": "Sodalite bracelet of blue and white natural stone beads"
       }
-    ]
+    ],
+    "aka_hi": "सोडालाइट",
+    "aka_mr": "सोडालाइट",
+    "association": "calm and clear thinking",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Take it off before bathing, the gym, or sleep."
   },
   {
     "id": "amethyst",
     "name": "Amethyst bracelet",
     "stone": "Amethyst",
-    "aka": "",
+    "aka": "Jamunia",
     "intention": "Calm & Peace",
     "tags": [
       "calm",
@@ -358,16 +383,16 @@
       "healing",
       "protection"
     ],
-    "keywords": "Calm \u00b7 Sleep \u00b7 Intuition",
-    "description": "Natural amethyst bracelet for calm, rest, and spiritual awareness.",
+    "keywords": "Calm · Sleep · Intuition",
+    "description": "Natural amethyst bracelet, also called jamunia. Traditionally associated with calm, clearer thinking and restful sleep.",
     "benefits": [
-      "Promotes relaxation and better sleep",
-      "Spiritual awareness and intuition",
-      "Emotional healing and a balanced mind",
-      "Calmness and imagination",
-      "Protection from negative energy"
+      "Calm and rest",
+      "Intuition",
+      "A balanced mood",
+      "Imagination",
+      "Protection, in traditional belief"
     ],
-    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
+    "details": "Natural stone · 8mm beads · stretchable elastic",
     "image": "images/products/amethyst.webp",
     "imageJpg": "images/products/amethyst.jpg",
     "alt": "Amethyst bracelet of purple beads on a dark wooden surface",
@@ -399,7 +424,11 @@
         ],
         "alt": "Amethyst bracelet resting on an open book"
       }
-    ]
+    ],
+    "aka_hi": "अमेथिस्ट / जमुनिया",
+    "aka_mr": "अमेथिस्ट",
+    "association": "calm, clearer thinking and restful sleep",
+    "care": "Go easy on long, direct sun — the colour can fade. A soft dry cloth is enough, and moonlight is a gentle cleanse. Take it off before bathing, the gym, or sleep."
   },
   {
     "id": "amazonite",
@@ -412,16 +441,15 @@
       "healing",
       "calm"
     ],
-    "keywords": "Confidence \u00b7 Abundance \u00b7 Calm",
-    "description": "Natural amazonite bracelet. Called a stone of success and abundance, and a stone of successful love.",
+    "keywords": "Confidence · Abundance · Calm",
+    "description": "Natural amazonite bracelet. Traditionally associated with luck, abundance and calm.",
     "benefits": [
-      "Self-esteem and confidence",
-      "Clears negative thoughts",
-      "Creativity and imagination",
-      "Attracts money and luck",
-      "Calms anxiety and supports well-being"
+      "Confidence",
+      "Creativity",
+      "Luck and abundance, in traditional belief",
+      "A calmer mood"
     ],
-    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
+    "details": "Natural stone · 8mm beads · stretchable elastic",
     "image": "images/products/amazonite.webp",
     "imageJpg": "images/products/amazonite.jpg",
     "alt": "Amazonite bracelet of pale blue-green natural stone beads",
@@ -443,7 +471,11 @@
         ],
         "alt": "Amazonite bracelet of pale blue-green natural stone beads"
       }
-    ]
+    ],
+    "aka_hi": "अमेज़ोनाइट",
+    "aka_mr": "अमेझोनाइट",
+    "association": "luck and abundance",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Take it off before bathing, the gym, or sleep."
   },
   {
     "id": "seven-chakra",
@@ -456,16 +488,15 @@
       "spiritual",
       "energy"
     ],
-    "keywords": "Balance \u00b7 Harmony \u00b7 Energy",
-    "description": "Natural seven-chakra bracelet. The beads are carnelian, citrine, green aventurine, sodalite, hematite, amethyst, lapis lazuli, and red jasper. Inner span is 2.5 inches.",
+    "keywords": "Balance · Harmony · Energy",
+    "description": "Natural seven-chakra bracelet with carnelian, citrine, green aventurine, sodalite, hematite, amethyst, lapis lazuli and red jasper. The inner span is 2.5 inches. Traditionally associated with overall balance.",
     "benefits": [
-      "Boosts energy flow and lifts mood",
-      "Spiritual clarity and a healthy mindset",
-      "Emotional balance and less stress",
-      "Calm, focus, and harmony",
-      "Suited to meditation"
+      "Balance and harmony",
+      "A lifted mood",
+      "Focus",
+      "A companion for meditation"
     ],
-    "details": "Natural stones \u00b7 2.5-inch inner span \u00b7 stretchable elastic",
+    "details": "Natural stones · 2.5-inch inner span · stretchable elastic",
     "image": "images/products/seven-chakra.webp",
     "imageJpg": "images/products/seven-chakra.jpg",
     "alt": "7 Chakra bracelet of multicoloured natural stone beads on white",
@@ -497,7 +528,11 @@
         ],
         "alt": "7 Chakra bracelet showing the coloured beads up close"
       }
-    ]
+    ],
+    "aka_hi": "7 चक्र / सात चक्र ब्रेसलेट",
+    "aka_mr": "७ चक्र ब्रेसलेट",
+    "association": "overall balance",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. The inner span is 2.5 inches and the cord is stretchable. Take it off before bathing, the gym, or sleep."
   },
   {
     "id": "yellow-calcite",
@@ -509,16 +544,15 @@
       "energy",
       "wealth"
     ],
-    "keywords": "Confidence \u00b7 Clarity \u00b7 Optimism",
-    "description": "Natural yellow calcite bracelet for a brighter mood and a clearer mind.",
+    "keywords": "Confidence · Clarity · Optimism",
+    "description": "Natural yellow calcite bracelet. Traditionally associated with energy, optimism and motivation.",
     "benefits": [
-      "Positivity, confidence, and mental clarity",
-      "Eases stress",
-      "Supports energy and well-being",
-      "Linked with the solar plexus",
-      "Optimism, vitality, and a sense of abundance"
+      "Optimism and confidence",
+      "Mental clarity",
+      "Vitality",
+      "A sense of abundance, in traditional belief"
     ],
-    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
+    "details": "Natural stone · 8mm beads · stretchable elastic",
     "image": "images/products/yellow-calcite.webp",
     "imageJpg": "images/products/yellow-calcite.jpg",
     "alt": "Yellow Calcite bracelet of pale golden natural stone beads on driftwood",
@@ -538,27 +572,31 @@
         ],
         "alt": "Yellow Calcite bracelet of pale golden natural stone beads on driftwood"
       }
-    ]
+    ],
+    "aka_hi": "पीला कैल्साइट",
+    "aka_mr": "पिवळा कॅल्साइट",
+    "association": "energy and motivation",
+    "care": "Wipe with a soft dry cloth. Go easy on long, direct sun so the colour stays even. Moonlight, incense smoke, or sound can be used to cleanse it. Take it off before bathing, the gym, or sleep."
   },
   {
     "id": "carnelian",
     "name": "Carnelian bracelet",
     "stone": "Carnelian",
-    "aka": "",
+    "aka": "Aqeeq",
     "intention": "Energy & Confidence",
     "tags": [
       "energy",
       "healing"
     ],
-    "keywords": "Confidence \u00b7 Vitality \u00b7 Creativity",
-    "description": "Natural carnelian bracelet of reddish-orange beads, linked with the sacral chakra.",
+    "keywords": "Confidence · Vitality · Creativity",
+    "description": "Natural carnelian bracelet of reddish-orange beads, also called aqeeq. Traditionally associated with vitality, courage and creativity.",
     "benefits": [
-      "Confidence, energy, and creativity",
-      "Emotional balance",
-      "Motivation and vitality",
-      "Used in healing and spiritual practice"
+      "Confidence and vitality",
+      "Creativity",
+      "Motivation",
+      "Emotional balance, in traditional belief"
     ],
-    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
+    "details": "Natural stone · 8mm beads · stretchable elastic",
     "image": "images/products/carnelian.webp",
     "imageJpg": "images/products/carnelian.jpg",
     "alt": "Carnelian bracelet of reddish-orange beads on orange flowers",
@@ -596,6 +634,10 @@
         "srcWidths": [],
         "alt": "Carnelian bracelet close-up among orange flowers"
       }
-    ]
+    ],
+    "aka_hi": "अकीक",
+    "aka_mr": "अकीक",
+    "association": "vitality, courage and creativity",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Take it off before bathing, the gym, or sleep."
   }
 ]

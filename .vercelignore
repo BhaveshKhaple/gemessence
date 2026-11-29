@@ -1,0 +1,14 @@
+# Keep repo-internal files off the public deployment.
+.planning/
+docs/
+Agentic-SEO-Skill/
+antigravity-gsd-adapter/
+scripts/
+FULL-AUDIT-REPORT.md
+ACTION-PLAN.md
+PRESENTATION_SUMMARY.md
+test-e2e.js
+run-seo.js
+chatbot.js
+.env*
+node_modules/
