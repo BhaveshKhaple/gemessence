@@ -141,9 +141,19 @@ function initStarfield() {
   rebuild();
   loop();
 
-  /* Debounced resize */
-  let rz;
-  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(rebuild, 200); }, { passive: true });
+  /* Debounced resize. Ignore the small height-only change mobile browsers
+     fire when the toolbar shows or hides at the start of a scroll —
+     resetting the canvas there blanks the starfield for a frame. */
+  let rz, sizedW = innerWidth, sizedH = innerHeight;
+  addEventListener('resize', () => {
+    const w = innerWidth, h = innerHeight;
+    const widthChanged = Math.abs(w - sizedW) > 2;
+    const bigHeight = Math.abs(h - sizedH) > 140;
+    if (!widthChanged && !bigHeight) return;
+    sizedW = w; sizedH = h;
+    clearTimeout(rz);
+    rz = setTimeout(rebuild, 200);
+  }, { passive: true });
 
   /* Pause when tab hidden */
   document.addEventListener('visibilitychange', () => { paused = document.hidden; });
@@ -569,10 +579,12 @@ function initGSAP() {
     }
   });
 
-  /* Parallax on hero image — disable on mobile (causes jitter + wasted GPU) */
+  /* Parallax moves the frame, not the photo. The photo keeps its own
+     hover scale; putting both on the same element makes the CSS transform
+     transition fight the scroll tween and the picture stutters. */
   if (!isMobile) {
-    gsap.to('.hero-img-inner img', { yPercent:10, ease:'none',
-      scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:1.5 }
+    gsap.to('.hero-img-inner', { yPercent:8, ease:'none',
+      scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub: true }
     });
   }
 
