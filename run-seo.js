@@ -13,8 +13,8 @@ try {
   const topKeywords = allTags.slice(0, 15).join(', ');
   
   // Phase 5: Dynamic Title & Meta Description
-  const newTitle = `<title>Gemessence | Premium Authentic Gemstone Bracelets & Healing Crystals</title>`;
-  const newDesc = `<meta name="description" content="Discover our exclusive collection of authentic gemstone bracelets. Enhance your aura with ${topKeywords}. Shop premium quality healing crystals today.">`;
+  const newTitle = `<title>Gem Essence | Natural Crystal Bracelets — Chhatrapati Sambhajinagar</title>`;
+  const newDesc = `<meta name="description" content="Purify Your Aura with Gem Essence. Twelve natural crystal bracelets from Chhatrapati Sambhajinagar. ${topKeywords}.">`;
   
   html = html.replace(/<title>.*<\/title>/, newTitle);
   if (html.includes('<meta name="description"')) {
@@ -24,7 +24,7 @@ try {
   }
 
   // Phase 13: Canonical URL Injection
-  const canonicalTag = `<link rel="canonical" href="https://www.gemessence.com/">`;
+  const canonicalTag = `<link rel="canonical" href="https://gemessence.online/">`;
   if (html.includes('rel="canonical"')) {
     html = html.replace(/<link rel="canonical".*?>/, canonicalTag);
   } else {

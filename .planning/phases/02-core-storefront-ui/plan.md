@@ -18,7 +18,7 @@ Build the fundamental layout, hero section, and product grid matching the target
 
 ### Task 2: Product Grid Structure (FRONT-02)
 - Build responsive grid CSS parameters
-- Style reusable product card component (image, title, description, tags, price, add to cart interaction)
+- Style reusable product card component (image, title, description, tags, enquiry interaction)
 
 ### Task 3: Data Integration (DATA-02)
 - Write `app.js` to fetch `src/data/products.json`

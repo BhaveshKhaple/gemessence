@@ -5,61 +5,42 @@
    Libs: Lenis · GSAP + ScrollTrigger · Anime.js
    ============================================================ */
 
-/* ─── PRODUCT DATA (25 stones) ─────────────────────────────── */
-const PRODUCTS = [
-  { id:'B01', name:'Amethyst Serenity',    stone:'Amethyst',        type:'Purple Quartz',      chakra:'Third Eye',       tags:['spiritual','healing','protection'], kw:'Calm · Sleep · Protection · Third Eye',        img:'https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/c013a85e49b1747db4e54045b28010ed.jpg', fb:'https://picsum.photos/seed/amethyst-gem/600/600',         desc:'Enhances spiritual awareness and intuition. Promotes calmness, improved sleep, and protection from negative energies.' },
-  { id:'B02', name:'Carnelian Vitality',   stone:'Carnelian',       type:'Chalcedony',         chakra:'Sacral Chakra',   tags:['energy','healing'],                 kw:'Energy · Courage · Motivation · Fire',         img:'https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/b0d2c275e1f5827f8d1f1332ab18c784.jpg', fb:'https://picsum.photos/seed/carnelian-gem/600/600',        desc:'Bold stone igniting inner fire. Boosts energy, motivation, and connects you to your chakras.' },
-  { id:'B03', name:'Rose Quartz Love',     stone:'Rose Quartz',     type:'Pink Crystal',       chakra:'Heart Chakra',    tags:['love','healing'],                   kw:'Love · Compassion · Peace · Self-Care',        img:'https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/d5e02261d0194f826815a230c05885aa.jpg', fb:'https://picsum.photos/seed/rosequartz-gem/600/600',       desc:'Promotes love, emotional healing, and self-confidence. A timeless symbol of compassion.' },
-  { id:'B04', name:'Lapis Lazuli Insight', stone:'Lapis Lazuli',    type:'Metamorphic Rock',   chakra:'Third Eye',       tags:['spiritual','healing'],              kw:'Intuition · Wisdom · Creativity · Honesty',   img:'https://instagram.fbom19-5.fna.fbcdn.net/v/t51.82787-15/655316345_18132068500526556_6563945440933641172_n.jpg', fb:'https://gemessencebracelet.my.canva.site/gem-essence-bracelet/_assets/media/e6851fb0cfd98c41fb236e52170cb2cf.jpg', desc:'Third eye chakra activation. Enhances intuition, inner wisdom, and fosters creativity.' },
-  { id:'B05', name:"Tiger's Eye Courage",  stone:"Tiger's Eye",     type:'Quartz',             chakra:'Solar Plexus',    tags:['energy','protection'],              kw:"Courage · Focus · Vitality · Strength",        img:'https://picsum.photos/seed/tigers-eye-gem/600/600',         fb:'https://picsum.photos/seed/tigers-eye-gem2/600/600',      desc:"A powerful stone of courage and motivation. Enhances focus, vitality, and personal power." },
-  { id:'B06', name:'Obsidian Shield',      stone:'Obsidian',        type:'Volcanic Glass',     chakra:'Root Chakra',     tags:['protection','healing'],             kw:'Protection · Grounding · Stress Relief',       img:'https://picsum.photos/seed/obsidian-black-gem/600/600',    fb:'https://picsum.photos/seed/obsidian-black-gem2/600/600',  desc:'Forms a shield against negativity. Grounds your energy and draws out mental tension.' },
-  { id:'B07', name:'Citrine Abundance',    stone:'Citrine',         type:'Yellow Quartz',      chakra:'Solar Plexus',    tags:['energy','spiritual'],               kw:'Wealth · Prosperity · Joy · Success',          img:'https://picsum.photos/seed/citrine-yellow-gem/600/600',    fb:'https://picsum.photos/seed/citrine-yellow-gem2/600/600',  desc:"The merchant's stone. Brings wealth, prosperity, joy, and enthusiasm." },
-  { id:'B08', name:'Moonstone Intuition',  stone:'Moonstone',       type:'Feldspar',           chakra:'Crown Chakra',    tags:['spiritual','healing'],              kw:'New Beginnings · Intuition · Lunar Energy',    img:'https://picsum.photos/seed/moonstone-white-gem/600/600',   fb:'https://picsum.photos/seed/moonstone-gem2/600/600',       desc:'Stone of new beginnings. Promotes inner growth and soothes emotional instability.' },
-  { id:'B09', name:'Jade Harmony',         stone:'Jade',            type:'Jadeite / Nephrite', chakra:'Heart Chakra',    tags:['love','healing'],                   kw:'Serenity · Wisdom · Luck · Love',              img:'https://picsum.photos/seed/jade-green-gem/600/600',        fb:'https://picsum.photos/seed/jade-green-gem2/600/600',      desc:'Symbol of serenity and purity. Signifies wisdom and increases love and luck.' },
-  { id:'B10', name:'Clear Quartz Master',  stone:'Clear Quartz',    type:'Silicon Dioxide',    chakra:'All Chakras',     tags:['healing','spiritual'],              kw:'Amplification · Clarity · Master Healer',      img:'https://picsum.photos/seed/clearquartz-gem/600/600',       fb:'https://picsum.photos/seed/clearquartz-gem2/600/600',     desc:'The master healer. Amplifies energy and thought, absorbs and regulates all energy.' },
-  { id:'B11', name:'Black Tourmaline',     stone:'Black Tourmaline',type:'Cyclosilicate',      chakra:'Root Chakra',     tags:['protection','healing'],             kw:'Grounding · EMF Shield · Calm · Stability',    img:'https://picsum.photos/seed/blacktourmaline-gem/600/600',   fb:'https://picsum.photos/seed/blacktourmaline-gem2/600/600', desc:'Strong protection against negative energy and EMF. Promotes grounding and calm.' },
-  { id:'B12', name:'Amazonite Truth',      stone:'Amazonite',       type:'Feldspar Mineral',   chakra:'Heart / Throat',  tags:['love','healing'],                   kw:'Truth · Soothing · Confidence · Communication',img:'https://instagram.fbom19-5.fna.fbcdn.net/v/t51.82787-15/656087048_18115678750730871_8561607227653695335_n.jpg', fb:'https://picsum.photos/seed/amazonite-gem/600/600',        desc:'Boosts confidence and self-esteem. Stone of successful love — attracts prosperity.' },
-  { id:'B13', name:'Sodalite Logic',       stone:'Sodalite',        type:'Tectosilicate',      chakra:'Third Eye',       tags:['spiritual','healing'],              kw:'Decision Making · Harmony · Intuition',        img:'https://instagram.fbom19-5.fna.fbcdn.net/v/t51.82787-15/652698858_17922123756275968_1279768044900191079_n.jpg', fb:'https://picsum.photos/seed/sodalite-gem/600/600',         desc:'Encourages rational thought and truth. Enhances decision-making and intuition.' },
-  { id:'B14', name:'Malachite Transform',  stone:'Malachite',       type:'Carbonate',          chakra:'Heart Chakra',    tags:['protection','healing'],             kw:'Transformation · Protection · Growth',         img:'https://picsum.photos/seed/malachite-green-gem/600/600',   fb:'https://picsum.photos/seed/malachite-gem2/600/600',       desc:'Absorbs negative energies. A powerful transformation stone for growth.' },
-  { id:'B15', name:'Garnet Passion',       stone:'Garnet',          type:'Nesosilicate',       chakra:'Root Chakra',     tags:['love','energy'],                    kw:'Passion · Vitality · Devotion · Grounding',    img:'https://picsum.photos/seed/garnet-red-gem/600/600',        fb:'https://picsum.photos/seed/garnet-red-gem2/600/600',      desc:'Revitalizes, purifies, and balances energy. Brings serenity or passion as needed.' },
-  { id:'B16', name:'Labradorite Magic',    stone:'Labradorite',     type:'Feldspar',           chakra:'Crown / Third Eye',tags:['spiritual','protection'],           kw:'Magic · Transformation · Aura Protection',     img:'https://picsum.photos/seed/labradorite-gem/600/600',       fb:'https://picsum.photos/seed/labradorite-gem2/600/600',     desc:'Stone of transformation and magic. Clears, balances, and protects your aura.' },
-  { id:'B17', name:'Aventurine Luck',      stone:'Aventurine',      type:'Quartz',             chakra:'Heart Chakra',    tags:['love','energy'],                    kw:'Luck · Opportunity · Creativity · Prosperity', img:'https://picsum.photos/seed/aventurine-green-gem/600/600',  fb:'https://picsum.photos/seed/aventurine-gem2/600/600',      desc:'The Stone of Opportunity — luckiest of all crystals. Attracts abundance.' },
-  { id:'B18', name:'Aquamarine Serenity',  stone:'Aquamarine',      type:'Beryl',              chakra:'Throat Chakra',   tags:['healing','spiritual'],              kw:'Courage · Calm · Communication · Flow',        img:'https://picsum.photos/seed/aquamarine-blue-gem/600/600',   fb:'https://picsum.photos/seed/aquamarine-gem2/600/600',      desc:'Stone of courage with calming energies. Reduces stress and enhances communication.' },
-  { id:'B19', name:'Hematite Focus',       stone:'Hematite',        type:'Iron Oxide',         chakra:'Root Chakra',     tags:['protection','energy'],              kw:'Grounding · Focus · Strength · Memory',        img:'https://picsum.photos/seed/hematite-grey-gem/600/600',     fb:'https://picsum.photos/seed/hematite-gem2/600/600',        desc:'Grounds and protects. Endows courage, strength, endurance, and clarity of thought.' },
-  { id:'B20', name:'Fluorite Clarity',     stone:'Fluorite',        type:'Halide Mineral',     chakra:'Third Eye / Heart',tags:['healing','spiritual'],              kw:'Clarity · Balance · Cleansing · Harmony',      img:'https://picsum.photos/seed/fluorite-purple-gem/600/600',   fb:'https://picsum.photos/seed/fluorite-gem2/600/600',        desc:'Cleanses and stabilizes the aura. Absorbs and neutralizes negative energy.' },
-  { id:'EX01',name:'Howlite Awakening',    stone:'Howlite',         type:'Borate Mineral',     chakra:'Crown Chakra',    tags:['spiritual','healing'],              kw:'Spiritual Awakening · Peace · Patience',       img:'https://instagram.fbom19-5.fna.fbcdn.net/v/t51.82787-15/656377581_18066210728653041_6031055414481888538_n.jpg', fb:'https://picsum.photos/seed/howlite-gem/600/600',          desc:'A spiritually awakening stone. Promotes deep peace, patience, and higher wisdom.' },
-  { id:'EX02',name:'Selenite Purification',stone:'Selenite',        type:'Gypsum Crystal',     chakra:'Crown Chakra',    tags:['spiritual','healing'],              kw:'Purification · Clarity · Higher Self · Light', img:'https://instagram.fbom19-3.fna.fbcdn.net/v/t51.82787-15/656298983_18097044847953031_4104014521976635482_n.jpg', fb:'https://picsum.photos/seed/selenite-gem/600/600',         desc:'Aura purification and connection to the higher self. Brings divine clarity.' },
-  { id:'EX03',name:'Hakik Sulemani Power', stone:'Hakik Sulemani',  type:'Banded Agate',       chakra:'Root / Sacral',   tags:['protection','energy'],              kw:'Confidence · Willpower · Creativity · Wealth', img:'https://instagram.fbom19-1.fna.fbcdn.net/v/t51.82787-15/658365068_18332636677217020_3180000303385330900_n.jpg', fb:'https://picsum.photos/seed/hakik-agate-gem/600/600',      desc:'Boosts confidence, attracts prosperity, and enhances willpower and creative mentality.' },
-  { id:'EX04',name:'Yellow Calcite Joy',   stone:'Yellow Calcite',  type:'Calcium Carbonate',  chakra:'Solar Plexus',    tags:['energy','healing'],                 kw:'Joy · Manifestation · Good Energy · Balance',  img:'https://picsum.photos/seed/yellowcalcite-gem/600/600',     fb:'https://picsum.photos/seed/yellowcalcite-gem2/600/600',   desc:'Brings positive vibes and manifestation energy. Balances mind, body, and soul.' },
-  { id:'EX05',name:'7 Chakra Balance',     stone:'7 Chakras',       type:'Mixed Gemstones',    chakra:'All Chakras',     tags:['spiritual','healing'],              kw:'Full Alignment · Aura Protection · Reiki',     img:'https://instagram.fbom19-6.fna.fbcdn.net/v/t51.82787-15/659489535_18246841396307006_4389394263879829017_n.jpg', fb:'https://picsum.photos/seed/7chakra-gem/600/600',          desc:'Complete chakra alignment in one bracelet — seven genuine stones from root to crown.' }
+/* ─── CATALOG (src/data/products.json) ─────────────────────── */
+let PRODUCTS = [];
+
+const INTENTIONS = [
+  { filter:'protection', name:'Protection', sym:'◈', line:'Shield & steady ground', stone:'Black Agate' },
+  { filter:'wealth',     name:'Wealth',     sym:'✦', line:'Abundance & luck',       stone:'Pyrite' },
+  { filter:'calm',       name:'Calm',       sym:'☽', line:'Peace & clear thought',  stone:'Howlite' },
+  { filter:'energy',     name:'Energy',     sym:'⚡', line:'Confidence & vitality',  stone:'Carnelian' },
+  { filter:'healing',    name:'Healing',    sym:'♡', line:'Heart, ease & insight',  stone:'Amethyst' },
+  { filter:'spiritual',  name:'Spirit',     sym:'✧', line:'Cleanse & align',        stone:'Selenite' }
 ];
 
-/* ─── ZODIAC DATA ──────────────────────────────────────────── */
-const ZODIAC = [
-  {sign:'Aries',       sym:'♈', dates:'Mar 21 – Apr 19', stone:'Carnelian',    id:'B02', glow:'rgba(224,112,64,.15)'},
-  {sign:'Taurus',      sym:'♉', dates:'Apr 20 – May 20', stone:'Rose Quartz',  id:'B03', glow:'rgba(217,143,160,.15)'},
-  {sign:'Gemini',      sym:'♊', dates:'May 21 – Jun 20', stone:'Citrine',      id:'B07', glow:'rgba(201,160,32,.15)'},
-  {sign:'Cancer',      sym:'♋', dates:'Jun 21 – Jul 22', stone:'Moonstone',    id:'B08', glow:'rgba(176,184,216,.15)'},
-  {sign:'Leo',         sym:'♌', dates:'Jul 23 – Aug 22', stone:"Tiger's Eye",  id:'B05', glow:'rgba(160,112,48,.15)'},
-  {sign:'Virgo',       sym:'♍', dates:'Aug 23 – Sep 22', stone:'Amazonite',    id:'B12', glow:'rgba(74,144,144,.15)'},
-  {sign:'Libra',       sym:'♎', dates:'Sep 23 – Oct 22', stone:'Lapis Lazuli', id:'B04', glow:'rgba(44,95,138,.15)'},
-  {sign:'Scorpio',     sym:'♏', dates:'Oct 23 – Nov 21', stone:'Obsidian',     id:'B06', glow:'rgba(80,60,100,.15)'},
-  {sign:'Sagittarius', sym:'♐', dates:'Nov 22 – Dec 21', stone:'Sodalite',     id:'B13', glow:'rgba(42,80,128,.15)'},
-  {sign:'Capricorn',   sym:'♑', dates:'Dec 22 – Jan 19', stone:'Garnet',       id:'B15', glow:'rgba(138,32,32,.15)'},
-  {sign:'Aquarius',    sym:'♒', dates:'Jan 20 – Feb 18', stone:'Aquamarine',   id:'B18', glow:'rgba(64,144,160,.15)'},
-  {sign:'Pisces',      sym:'♓', dates:'Feb 19 – Mar 20', stone:'Amethyst',     id:'B01', glow:'rgba(123,94,167,.15)'}
-];
+const IG = 'https://www.instagram.com/gemessencebracelet19/';
 
 /* ─── STATE & HELPERS ──────────────────────────────────────── */
 let cart = [];
 const $ = id => document.getElementById(id);
 const WA = '917249625559';
 const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function orderMessage(items) {
+  if (items.length === 1) {
+    const p = items[0];
+    const aka = p.aka ? ` (${p.aka})` : '';
+    return `Hello Gem Essence!\n\nI would like to order the ${p.name}${aka}.\n\nPlease let me know availability. Cash on delivery in Chh. Sambhaji Nagar if that is possible. Thank you!`;
+  }
+  const list = items.map(p => `• ${p.name}${p.aka ? ` (${p.aka})` : ''}`).join('\n');
+  return `Hello Gem Essence!\n\nI would like to enquire about these bracelets:\n\n${list}\n\nPlease let me know availability. Thank you!`;
+}
 
 /* Device detection — used to scale down animations + starfield */
 const isTouch   = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
 const isMobile  = isTouch && matchMedia('(max-width: 768px)').matches;
 const isLowEnd  = (navigator.hardwareConcurrency || 8) <= 4; /* estimate low-end CPU */
+
 
 /* iOS dynamic viewport height fix.
    iOS Safari adds/removes browser bar changing innerHeight by ~75px.
@@ -227,46 +208,52 @@ function initLenis() {
   });
 }
 
+
 /* ─── RENDER PRODUCTS ──────────────────────────────────────── */
 function renderProducts() {
   $('productsGrid').innerHTML = PRODUCTS.map(p => `
-    <article class="product-card" data-id="${p.id}" data-tags="${p.tags.join(',')}" role="listitem">
+    <article class="product-card" id="product-${esc(p.id)}" data-id="${esc(p.id)}" data-tags="${esc(p.tags.join(','))}" role="listitem">
       <div class="card-img-wrap">
-        <img src="${p.img}" alt="${p.name} — ${p.stone} gemstone bracelet" loading="lazy" onerror="this.onerror=null;this.src='${p.fb}'">
+        <picture>
+          <source srcset="${esc(p.image)}" type="image/webp">
+          <img src="${esc(p.imageJpg)}" alt="${esc(p.alt)}" width="1000" height="1000" loading="lazy" decoding="async">
+        </picture>
         <div class="card-overlay" aria-hidden="true"></div>
-        <span class="card-chakra">${p.chakra}</span>
-        <button class="card-wa-btn" onclick="quickWA('${p.id}')" aria-label="Order ${p.name} via WhatsApp">
+        <span class="card-chakra">${esc(p.intention)}</span>
+        <button class="card-wa-btn" type="button" data-action="wa" aria-label="Order ${esc(p.name)} on WhatsApp">
           <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="fill:#fff;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.523 5.853L0 24l6.335-1.523A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.376l-.36-.214-3.727.977.994-3.637-.234-.373A9.818 9.818 0 1 1 12 21.818z"/></svg>
-          Order via WhatsApp
+          Order on WhatsApp
         </button>
       </div>
       <div class="card-body">
-        <div class="card-stone-lbl">${p.stone} · ${p.type}</div>
-        <h3 class="card-name">${p.name}</h3>
-        <p class="card-kw">${p.kw}</p>
+        <div class="card-stone-lbl">${esc(p.stone)}${p.aka ? ' · ' + esc(p.aka) : ''}</div>
+        <h3 class="card-name">${esc(p.name)}</h3>
+        <p class="card-kw">${esc(p.keywords)}</p>
         <div class="card-footer">
-          <span class="card-price-info">DM for Price</span>
-          <button class="card-cta" onclick="addToCart('${p.id}')" aria-label="Add ${p.name} to selection">Add to Cart</button>
+          <button class="card-cta" type="button" data-action="details">Details</button>
+          <button class="card-cta" type="button" data-action="add" aria-label="Add ${esc(p.name)} to enquiry list">Add to list</button>
         </div>
       </div>
     </article>
   `).join('');
 }
 
-/* ─── RENDER ZODIAC ────────────────────────────────────────── */
-function renderZodiac() {
-  $('zodiacGrid').innerHTML = ZODIAC.map(z => `
-    <div class="zodiac-card" role="listitem" style="--stone-glow:${z.glow}"
-         tabindex="0" aria-label="${z.sign} — recommended stone: ${z.stone}"
-         onclick="scrollToStone('${z.id}')">
+/* ─── RENDER INTENTIONS ────────────────────────────────────── */
+function renderIntentions() {
+  $('zodiacGrid').innerHTML = INTENTIONS.map(z => `
+    <div class="zodiac-card" role="listitem" tabindex="0"
+         aria-label="${esc(z.name)} — ${esc(z.stone)}"
+         data-filter-jump="${esc(z.filter)}">
       <span class="z-sym" aria-hidden="true">${z.sym}</span>
-      <div class="z-sign">${z.sign}</div>
-      <div class="z-dates">${z.dates}</div>
-      <div class="z-stone">✦ ${z.stone}</div>
+      <div class="z-sign">${esc(z.name)}</div>
+      <div class="z-dates">${esc(z.line)}</div>
+      <div class="z-stone">✦ ${esc(z.stone)}</div>
     </div>
   `).join('');
   document.querySelectorAll('.zodiac-card').forEach(c => {
-    c.addEventListener('keypress', e => { if (e.key==='Enter'||e.key===' ') c.click(); });
+    const go = () => applyFilter(c.dataset.filterJump);
+    c.addEventListener('click', go);
+    c.addEventListener('keypress', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
 }
 
@@ -275,11 +262,21 @@ function buildMarquee() {
   const stones = PRODUCTS.map(p => p.stone);
   const track  = $('marqueeTrack');
   track.innerHTML = [...stones, ...stones].map(s =>
-    `<div class="marquee-item"><div class="marquee-gem" aria-hidden="true"></div>${s}</div>`
+    `<div class="marquee-item"><div class="marquee-gem" aria-hidden="true"></div>${esc(s)}</div>`
   ).join('');
 }
 
 /* ─── FILTER ───────────────────────────────────────────────── */
+function applyFilter(f) {
+  const tab = document.querySelector(`.filter-tab[data-filter="${f}"]`);
+  if (tab) tab.click();
+  const catalog = $('catalog');
+  if (catalog) {
+    if (lenis) lenis.scrollTo(catalog, { offset: -70, duration: 1.1 });
+    else catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
 function initFilters() {
   const tabs  = document.querySelectorAll('.filter-tab');
   const cards = () => document.querySelectorAll('.product-card');
@@ -290,33 +287,50 @@ function initFilters() {
       tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed','false'); });
       tab.classList.add('active'); tab.setAttribute('aria-pressed','true');
 
-      /* Scroll active tab into view on mobile (tabs are horizontally scrollable) */
       if (isMobile) {
         tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
 
-      /* On mobile skip Anime.js transition — instant switch is faster on low-end */
+      const hide = c => f !== 'all' && !c.dataset.tags.split(',').includes(f);
       if (isMobile || typeof anime === 'undefined') {
-        cards().forEach(c => c.classList.toggle('hidden', f !== 'all' && !c.dataset.tags.includes(f)));
+        cards().forEach(c => c.classList.toggle('hidden', hide(c)));
         return;
       }
 
       anime({ targets: '.product-card', opacity: 0, translateY: 8, duration: 150, easing: 'easeOutQuad',
         complete() {
-          cards().forEach(c => c.classList.toggle('hidden', f !== 'all' && !c.dataset.tags.includes(f)));
+          cards().forEach(c => c.classList.toggle('hidden', hide(c)));
           anime({ targets: '.product-card:not(.hidden)', opacity: [0,1], translateY: [14,0],
             duration: 280, delay: anime.stagger(35), easing: 'easeOutQuad' });
         }
       });
     });
   });
+
+  document.querySelectorAll('[data-filter-jump]').forEach(el => {
+    if (el.classList.contains('zodiac-card')) return;
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      applyFilter(el.dataset.filterJump);
+    });
+  });
+
+  $('productsGrid').addEventListener('click', e => {
+    const card = e.target.closest('.product-card');
+    if (!card) return;
+    const action = e.target.closest('[data-action]')?.dataset.action;
+    const id = card.dataset.id;
+    if (action === 'wa') { quickWA(id); return; }
+    if (action === 'add') { addToCart(id); return; }
+    openDetail(id);
+  });
 }
 
-/* ─── CART ─────────────────────────────────────────────────── */
+/* ─── ENQUIRY LIST ─────────────────────────────────────────── */
 function addToCart(id) {
   const p = PRODUCTS.find(x => x.id === id);
   if (!p) return;
-  if (cart.find(x => x.id === id)) { showToast(`${p.stone} already in selection`); return; }
+  if (cart.find(x => x.id === id)) { showToast(`${p.stone} is already on your list`); return; }
   cart.push(p);
   updateCartUI();
   showToast(`✦ ${p.name} added`);
@@ -335,23 +349,22 @@ function updateCartUI() {
   badge.classList.toggle('visible', cart.length > 0);
 
   if (!cart.length) {
-    items.innerHTML = '<div class="cart-empty"><span>💎</span>Your selection is empty.<br>Browse our collection and add your stones.</div>';
-    waBtn.href = '#';
+    items.innerHTML = '<div class="cart-empty"><span>✦</span>Your list is empty.<br>Add bracelets, then send one WhatsApp message.</div>';
+    waBtn.href = waLink('Hello Gem Essence!\n\nI would like to enquire about a bracelet. Thank you!');
     return;
   }
   items.innerHTML = cart.map(p => `
     <div class="cart-item">
-      <img class="ci-img" src="${p.img}" alt="${p.name}" onerror="this.src='${p.fb}'">
+      <img class="ci-img" src="${esc(p.imageJpg)}" alt="${esc(p.alt)}" width="64" height="64">
       <div class="ci-info">
-        <div class="ci-stone">${p.stone}</div>
-        <div class="ci-name">${p.name}</div>
+        <div class="ci-stone">${esc(p.stone)}</div>
+        <div class="ci-name">${esc(p.name)}</div>
       </div>
-      <button class="ci-remove" onclick="removeFromCart('${p.id}')" aria-label="Remove ${p.name}">✕</button>
+      <button class="ci-remove" type="button" data-remove="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button>
     </div>
   `).join('');
 
-  const list = cart.map(p => `• ${p.name} (${p.stone})`).join('\n');
-  waBtn.href = waLink(`Hello Gem Essence! 🙏\n\nI'd like to order:\n\n${list}\n\nPlease share price and availability. Interested in COD. Thank you!`);
+  waBtn.href = waLink(orderMessage(cart));
 }
 
 function openCart()  {
@@ -367,21 +380,57 @@ function closeCart() {
   lenis?.start();
 }
 
-/* ─── QUICK WA ORDER ───────────────────────────────────────── */
+/* ─── WHATSAPP ORDER ───────────────────────────────────────── */
 function quickWA(id) {
   const p = PRODUCTS.find(x => x.id === id);
   if (!p) return;
-  window.open(waLink(`Hello Gem Essence! 🙏\n\nI'm interested in the *${p.name}* (${p.stone}).\n\nPlease share price and availability. Thank you!`), '_blank', 'noopener');
+  window.open(waLink(orderMessage([p])), '_blank', 'noopener');
 }
 
-/* ─── ZODIAC SCROLL ────────────────────────────────────────── */
-function scrollToStone(id) {
-  document.querySelector('[data-filter="all"]')?.click();
-  setTimeout(() => {
-    const card = document.querySelector(`[data-id="${id}"]`);
-    card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }, 420);
+/* ─── PRODUCT DETAIL ───────────────────────────────────────── */
+function openDetail(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  const dlg = $('productDialog');
+  if (!p || !dlg) return;
+  const aka = p.aka ? `<p class="pd-aka">Also known as ${esc(p.aka)}</p>` : '';
+  dlg.innerHTML = `
+    <button class="pd-close" type="button" data-close-detail aria-label="Close details">✕</button>
+    <div class="pd-grid">
+      <picture class="pd-photo">
+        <source srcset="${esc(p.image)}" type="image/webp">
+        <img src="${esc(p.imageJpg)}" alt="${esc(p.alt)}" width="800" height="800">
+      </picture>
+      <div class="pd-copy">
+        <p class="pd-intent">${esc(p.intention)}</p>
+        <h3 class="pd-name">${esc(p.name)}</h3>
+        ${aka}
+        <p class="pd-desc">${esc(p.description)}</p>
+        <ul class="pd-benefits">
+          ${p.benefits.map(b => `<li>${esc(b)}</li>`).join('')}
+        </ul>
+        <p class="pd-details">${esc(p.details)}</p>
+        <p class="pd-care">Care: cleanse with sunlight or moonlight, or a salt-water bath.</p>
+        <div class="pd-actions">
+          <a class="btn-wa-order" href="${waLink(orderMessage([p]))}" target="_blank" rel="noopener">Order on WhatsApp</a>
+          <a class="order-btn order-btn-ig" href="${IG}" target="_blank" rel="noopener">DM on Instagram</a>
+          <button class="card-cta" type="button" data-detail-add="${esc(p.id)}">Add to enquiry list</button>
+        </div>
+      </div>
+    </div>
+  `;
+  if (!dlg.open) dlg.showModal();
+  lenis?.stop();
 }
+
+function closeDetail() {
+  const dlg = $('productDialog');
+  if (dlg?.open) dlg.close();
+  if (!$('cartSidebar').classList.contains('open') && !$('mobileMenu').classList.contains('open')) {
+    document.body.style.overflow = '';
+    lenis?.start();
+  }
+}
+
 
 /* ─── MOBILE MENU ──────────────────────────────────────────── */
 function closeMobileMenu() {
@@ -534,19 +583,17 @@ function initGSAP() {
 /* ─── ANIME.JS ──────────────────────────────────────────────── */
 function initAnime() {
   if (typeof anime === 'undefined') return;
-
-  /* Counter for "25+" stat */
   const counterEl = document.querySelector('[data-count]');
-  if (counterEl) {
-    const obs = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return; obs.disconnect();
-      anime({ targets:{v:0}, v:parseInt(counterEl.dataset.count), round:1,
-        duration:1800, easing:'easeOutExpo',
-        update(a) { counterEl.textContent = Math.round(a.animations[0].currentValue) + '+'; }
-      });
-    }, { threshold:.5 });
-    obs.observe(counterEl);
-  }
+  if (!counterEl) return;
+  const obs = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return; obs.disconnect();
+    const suffix = counterEl.dataset.suffix ?? '';
+    anime({ targets:{v:0}, v:parseInt(counterEl.dataset.count, 10), round:1,
+      duration:1400, easing:'easeOutExpo',
+      update(a) { counterEl.textContent = Math.round(a.animations[0].currentValue) + suffix; }
+    });
+  }, { threshold:.5 });
+  obs.observe(counterEl);
 }
 
 /* ─── LOADER ────────────────────────────────────────────────── */
@@ -561,24 +608,53 @@ function initCart() {
   $('cartBtn').addEventListener('click', openCart);
   $('cartClose').addEventListener('click', closeCart);
   $('cartOverlay').addEventListener('click', closeCart);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCart(); closeMobileMenu(); } });
+  $('cartItems').addEventListener('click', e => {
+    const id = e.target.closest('[data-remove]')?.dataset.remove;
+    if (id) removeFromCart(id);
+  });
+  const dlg = $('productDialog');
+  dlg?.addEventListener('click', e => {
+    if (e.target === dlg || e.target.closest('[data-close-detail]')) closeDetail();
+    const add = e.target.closest('[data-detail-add]');
+    if (add) { addToCart(add.dataset.detailAdd); closeDetail(); openCart(); }
+  });
+  dlg?.addEventListener('close', () => {
+    if (!$('cartSidebar').classList.contains('open') && !$('mobileMenu').classList.contains('open')) {
+      document.body.style.overflow = '';
+      lenis?.start();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeDetail(); closeCart(); closeMobileMenu(); }
+  });
   updateCartUI();
 }
 
 /* ─── INIT ──────────────────────────────────────────────────── */
-document.addEventListener('DOMContentLoaded', () => {
-  /* VH fix must run before anything measures viewport */
+document.addEventListener('DOMContentLoaded', async () => {
   setVH();
   addEventListener('resize', setVH, { passive: true });
 
   initStarfield();
   initLenis();
-  renderProducts();
-  renderZodiac();
-  buildMarquee();
-  initFilters();
   initMobileMenu();
   initNavScroll();
   initCart();
+
+  try {
+    const res = await fetch('src/data/products.json');
+    if (!res.ok) throw new Error('catalog');
+    PRODUCTS = await res.json();
+  } catch (err) {
+    PRODUCTS = [];
+  }
+
+  renderProducts();
+  if (!PRODUCTS.length) {
+    $('productsGrid').innerHTML = '<p class="section-sub">The collection could not be loaded. Please order on WhatsApp.</p>';
+  }
+  renderIntentions();
+  buildMarquee();
+  initFilters();
   hideLoader();
 });

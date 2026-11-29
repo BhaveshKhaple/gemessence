@@ -9,7 +9,7 @@ This project was built continuously using the **Antigravity Agent Manager** and 
 
 ---
 ### 5. Advanced SEO & JSON-LD Schema (Phase 7)
-- **Implementation**: In addition to dynamic `<meta>` tag updates, the engine now autonomously injects verified **JSON-LD Schema.org** `<script type="application/ld+json">` metadata into the DOM. This structures all 20 products for Google Rich Snippets, signaling price, availability, and description instantly.
+- **Implementation**: In addition to dynamic `<meta>` tag updates, the engine now autonomously injects verified **JSON-LD Schema.org** `<script type="application/ld+json">` metadata into the DOM. This structures all 20 products for Google Rich Snippets, signaling availability and description instantly.
 - **Why it matters**: Zero-maintenance Technical SEO that significantly widens organic impression share and CTR visually on Search Engine Results Pages (SERPs).
 
 ### 6. Aesthetic Overhaul & Premium Branding (Phase 7)
@@ -50,7 +50,7 @@ This project was built continuously using the **Antigravity Agent Manager** and 
 
 ---
 ### 5. Advanced SEO & JSON-LD Schema (Phase 7)
-- **Implementation**: In addition to dynamic `<meta>` tag updates, the engine now autonomously injects verified **JSON-LD Schema.org** `<script type="application/ld+json">` metadata into the DOM. This structures all 20 products for Google Rich Snippets, signaling price, availability, and description instantly.
+- **Implementation**: In addition to dynamic `<meta>` tag updates, the engine now autonomously injects verified **JSON-LD Schema.org** `<script type="application/ld+json">` metadata into the DOM. This structures all 20 products for Google Rich Snippets, signaling availability and description instantly.
 - **Why it matters**: Zero-maintenance Technical SEO that significantly widens organic impression share and CTR visually on Search Engine Results Pages (SERPs).
 
 ### 6. Aesthetic Overhaul & Premium Branding (Phase 7)
