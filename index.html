@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <!-- viewport-fit=cover exposes the safe-area CSS vars for notch/home-bar -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Gem Essence | Natural Crystal Bracelets — Chhatrapati Sambhajinagar</title>
   <meta name="description" content="Purify Your Aura with Gem Essence. Twelve natural crystal bracelets from Chhatrapati Sambhajinagar. Order on WhatsApp or Instagram. COD locally, PAN India delivery.">
   <link rel="canonical" href="https://gemessence.online/">
@@ -37,7 +37,9 @@
   <link rel="stylesheet" href="style.css">
 
   <!-- Preload the LCP hero image so it starts fetching immediately -->
-  <link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high"
+        imagesrcset="images/hero-480.webp 480w, images/hero-800.webp 800w, images/hero.webp 1000w"
+        imagesizes="(max-width: 960px) 92vw, 460px">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -159,8 +161,11 @@
         <div class="hero-img-wrap">
           <div class="hero-img-inner">
             <picture>
-              <source srcset="images/hero.webp" type="image/webp">
+              <source srcset="images/hero-480.webp 480w, images/hero-800.webp 800w, images/hero.webp 1000w"
+                      sizes="(max-width: 960px) 92vw, 460px" type="image/webp">
               <img src="images/hero.jpg"
+                   srcset="images/hero-480.jpg 480w, images/hero-800.jpg 800w, images/hero.jpg 1000w"
+                   sizes="(max-width: 960px) 92vw, 460px"
                    alt="Amazonite bracelet of pale blue-green natural stone beads"
                    loading="eager" fetchpriority="high" decoding="async"
                    width="1000" height="1000">
@@ -274,8 +279,11 @@
         <div class="about-img-wrap">
           <div class="about-img-inner">
             <picture>
-              <source srcset="images/about.webp" type="image/webp">
+              <source srcset="images/about-480.webp 480w, images/about-800.webp 800w, images/about.webp 1000w"
+                      sizes="(max-width: 960px) 92vw, 480px" type="image/webp">
               <img src="images/about.jpg"
+                   srcset="images/about-480.jpg 480w, images/about-800.jpg 800w, images/about.jpg 1000w"
+                   sizes="(max-width: 960px) 92vw, 480px"
                    alt="Selenite bracelets of translucent white natural stone beads"
                    loading="lazy" decoding="async"
                    width="1000" height="1000">

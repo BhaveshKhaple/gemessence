@@ -5,8 +5,11 @@
     "stone": "Tiger's Eye",
     "aka": "",
     "intention": "Energy & Confidence",
-    "tags": ["energy", "protection"],
-    "keywords": "Confidence · Focus · Grounding",
+    "tags": [
+      "energy",
+      "protection"
+    ],
+    "keywords": "Confidence \u00b7 Focus \u00b7 Grounding",
     "description": "Natural tiger's eye bracelet. Worn to balance the solar plexus and root chakras, and to stay grounded, confident, and motivated.",
     "benefits": [
       "Enhances self-confidence",
@@ -15,10 +18,15 @@
       "Protects against negative energy",
       "Supports creativity"
     ],
-    "details": "Natural stone · 8mm beads · stretchable elastic",
+    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
     "image": "images/products/tigers-eye.webp",
     "imageJpg": "images/products/tigers-eye.jpg",
-    "alt": "Tiger's Eye bracelet of golden-brown natural stone beads"
+    "alt": "Tiger's Eye bracelet of golden-brown natural stone beads",
+    "imageWidth": 529,
+    "srcWidths": [
+      480
+    ],
+    "imageHeight": 529
   },
   {
     "id": "pyrite",
@@ -26,8 +34,11 @@
     "stone": "Pyrite",
     "aka": "Fool's Gold",
     "intention": "Wealth & Abundance",
-    "tags": ["wealth", "energy"],
-    "keywords": "Abundance · Vitality · Focus",
+    "tags": [
+      "wealth",
+      "energy"
+    ],
+    "keywords": "Abundance \u00b7 Vitality \u00b7 Focus",
     "description": "Natural pyrite bracelet, also known as Fool's Gold. Worn for money attraction, with a connection to the solar plexus chakra.",
     "benefits": [
       "Promotes abundance and prosperity",
@@ -36,10 +47,16 @@
       "Supports creativity and focus",
       "Tied to strength, willpower, and confidence"
     ],
-    "details": "Natural stone · 8mm beads · stretchable nylon cord",
+    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable nylon cord",
     "image": "images/products/pyrite.webp",
     "imageJpg": "images/products/pyrite.jpg",
-    "alt": "Pyrite bracelet of metallic grey natural stone beads on wood"
+    "alt": "Pyrite bracelet of metallic grey natural stone beads on wood",
+    "imageWidth": 1000,
+    "srcWidths": [
+      480,
+      800
+    ],
+    "imageHeight": 1000
   },
   {
     "id": "selenite",
@@ -47,8 +64,10 @@
     "stone": "Selenite",
     "aka": "",
     "intention": "Spiritual & Cleansing",
-    "tags": ["spiritual"],
-    "keywords": "Cleansing · Clarity · Calm",
+    "tags": [
+      "spiritual"
+    ],
+    "keywords": "Cleansing \u00b7 Clarity \u00b7 Calm",
     "description": "Natural selenite bracelet, worn to clear stagnant energy and bring a sense of clarity.",
     "benefits": [
       "Clears stagnant or negative energy",
@@ -57,10 +76,16 @@
       "Emotional healing and heart-chakra healing",
       "Supports self-confidence"
     ],
-    "details": "Natural stone · 8mm beads · stretchable elastic",
+    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
     "image": "images/products/selenite.webp",
     "imageJpg": "images/products/selenite.jpg",
-    "alt": "Selenite bracelets of translucent white natural stone beads on a crystal"
+    "alt": "Selenite bracelets of translucent white natural stone beads on a crystal",
+    "imageWidth": 1000,
+    "srcWidths": [
+      480,
+      800
+    ],
+    "imageHeight": 1000
   },
   {
     "id": "howlite",
@@ -68,8 +93,11 @@
     "stone": "Howlite",
     "aka": "",
     "intention": "Calm & Peace",
-    "tags": ["calm", "spiritual"],
-    "keywords": "Calm · Awareness · Creativity",
+    "tags": [
+      "calm",
+      "spiritual"
+    ],
+    "keywords": "Calm \u00b7 Awareness \u00b7 Creativity",
     "description": "Natural howlite bracelet for a calmer mind and spiritual practice. Useful for creativity and awareness. The studio notes it for people working with the Moon or Venus (Shukra) in a birth chart.",
     "benefits": [
       "Calms stress",
@@ -77,10 +105,16 @@
       "Emotional healing",
       "Confidence and empowerment"
     ],
-    "details": "Natural stone · 8mm beads · stretchable elastic",
+    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
     "image": "images/products/howlite.webp",
     "imageJpg": "images/products/howlite.jpg",
-    "alt": "Howlite bracelet of white natural stone beads with grey veining"
+    "alt": "Howlite bracelet of white natural stone beads with grey veining",
+    "imageWidth": 1000,
+    "srcWidths": [
+      480,
+      800
+    ],
+    "imageHeight": 1000
   },
   {
     "id": "lapis-lazuli",
@@ -88,8 +122,11 @@
     "stone": "Lapis Lazuli",
     "aka": "",
     "intention": "Healing & Intuition",
-    "tags": ["healing", "spiritual"],
-    "keywords": "Intuition · Honesty · Communication",
+    "tags": [
+      "healing",
+      "spiritual"
+    ],
+    "keywords": "Intuition \u00b7 Honesty \u00b7 Communication",
     "description": "Natural lapis lazuli bracelet, a stone of honesty. Worn to support intuition, inner wisdom, and clearer communication.",
     "benefits": [
       "Emotional healing and inner peace",
@@ -99,10 +136,15 @@
       "Clearer spoken and written communication",
       "Eases anxiety by balancing energy"
     ],
-    "details": "Natural stone · 8mm beads · stretchable elastic",
+    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
     "image": "images/products/lapis-lazuli.webp",
     "imageJpg": "images/products/lapis-lazuli.jpg",
-    "alt": "Lapis Lazuli bracelet of deep blue natural stone beads"
+    "alt": "Lapis Lazuli bracelet of deep blue natural stone beads",
+    "imageWidth": 761,
+    "srcWidths": [
+      480
+    ],
+    "imageHeight": 761
   },
   {
     "id": "black-agate",
@@ -110,8 +152,11 @@
     "stone": "Black Agate",
     "aka": "Hakik Sulemani",
     "intention": "Protection",
-    "tags": ["protection", "wealth"],
-    "keywords": "Protection · Willpower · Inner peace",
+    "tags": [
+      "protection",
+      "wealth"
+    ],
+    "keywords": "Protection \u00b7 Willpower \u00b7 Inner peace",
     "description": "Natural black agate bracelet, also known as Hakik Sulemani. Worn as protection from negative energy and the evil eye.",
     "benefits": [
       "Shields against negative energy and the evil eye",
@@ -120,10 +165,15 @@
       "Spiritual growth",
       "Confidence, willpower, and creativity"
     ],
-    "details": "Natural stone · 8mm beads · stretchable elastic",
+    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
     "image": "images/products/black-agate.webp",
     "imageJpg": "images/products/black-agate.jpg",
-    "alt": "Black Agate bracelet, also called Hakik Sulemani, with banded dark beads"
+    "alt": "Black Agate bracelet, also called Hakik Sulemani, with banded dark beads",
+    "imageWidth": 745,
+    "srcWidths": [
+      480
+    ],
+    "imageHeight": 745
   },
   {
     "id": "sodalite",
@@ -131,8 +181,11 @@
     "stone": "Sodalite",
     "aka": "",
     "intention": "Calm & Peace",
-    "tags": ["calm", "healing"],
-    "keywords": "Harmony · Insight · Communication",
+    "tags": [
+      "calm",
+      "healing"
+    ],
+    "keywords": "Harmony \u00b7 Insight \u00b7 Communication",
     "description": "Natural sodalite bracelet. A calming stone for self-trust, softer feelings, and clearer communication.",
     "benefits": [
       "Calms the mood and supports self-trust",
@@ -141,10 +194,16 @@
       "Harmony and self-expression",
       "Clearer communication"
     ],
-    "details": "Natural stone · 8mm beads · stretchable elastic",
+    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
     "image": "images/products/sodalite.webp",
     "imageJpg": "images/products/sodalite.jpg",
-    "alt": "Sodalite bracelet of blue and white natural stone beads"
+    "alt": "Sodalite bracelet of blue and white natural stone beads",
+    "imageWidth": 1000,
+    "srcWidths": [
+      480,
+      800
+    ],
+    "imageHeight": 1000
   },
   {
     "id": "amethyst",
@@ -152,8 +211,13 @@
     "stone": "Amethyst",
     "aka": "",
     "intention": "Calm & Peace",
-    "tags": ["calm", "spiritual", "healing", "protection"],
-    "keywords": "Calm · Sleep · Intuition",
+    "tags": [
+      "calm",
+      "spiritual",
+      "healing",
+      "protection"
+    ],
+    "keywords": "Calm \u00b7 Sleep \u00b7 Intuition",
     "description": "Natural amethyst bracelet for calm, rest, and spiritual awareness.",
     "benefits": [
       "Promotes relaxation and better sleep",
@@ -162,10 +226,15 @@
       "Calmness and imagination",
       "Protection from negative energy"
     ],
-    "details": "Natural stone · 8mm beads · stretchable elastic",
+    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
     "image": "images/products/amethyst.webp",
     "imageJpg": "images/products/amethyst.jpg",
-    "alt": "Amethyst bracelet of purple natural stone beads resting on an open book"
+    "alt": "Amethyst bracelet of purple natural stone beads resting on an open book",
+    "imageWidth": 562,
+    "srcWidths": [
+      480
+    ],
+    "imageHeight": 562
   },
   {
     "id": "amazonite",
@@ -173,8 +242,12 @@
     "stone": "Amazonite",
     "aka": "",
     "intention": "Wealth & Abundance",
-    "tags": ["wealth", "healing", "calm"],
-    "keywords": "Confidence · Abundance · Calm",
+    "tags": [
+      "wealth",
+      "healing",
+      "calm"
+    ],
+    "keywords": "Confidence \u00b7 Abundance \u00b7 Calm",
     "description": "Natural amazonite bracelet. Called a stone of success and abundance, and a stone of successful love.",
     "benefits": [
       "Self-esteem and confidence",
@@ -183,10 +256,16 @@
       "Attracts money and luck",
       "Calms anxiety and supports well-being"
     ],
-    "details": "Natural stone · 8mm beads · stretchable elastic",
+    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
     "image": "images/products/amazonite.webp",
     "imageJpg": "images/products/amazonite.jpg",
-    "alt": "Amazonite bracelet of pale blue-green natural stone beads"
+    "alt": "Amazonite bracelet of pale blue-green natural stone beads",
+    "imageWidth": 1000,
+    "srcWidths": [
+      480,
+      800
+    ],
+    "imageHeight": 1000
   },
   {
     "id": "seven-chakra",
@@ -194,8 +273,12 @@
     "stone": "7 Chakra",
     "aka": "",
     "intention": "Chakra",
-    "tags": ["chakra", "spiritual", "energy"],
-    "keywords": "Balance · Harmony · Energy",
+    "tags": [
+      "chakra",
+      "spiritual",
+      "energy"
+    ],
+    "keywords": "Balance \u00b7 Harmony \u00b7 Energy",
     "description": "Natural seven-chakra bracelet. The beads are carnelian, citrine, green aventurine, sodalite, hematite, amethyst, lapis lazuli, and red jasper. Inner span is 2.5 inches.",
     "benefits": [
       "Boosts energy flow and lifts mood",
@@ -204,10 +287,15 @@
       "Calm, focus, and harmony",
       "Suited to meditation"
     ],
-    "details": "Natural stones · 2.5-inch inner span · stretchable elastic",
+    "details": "Natural stones \u00b7 2.5-inch inner span \u00b7 stretchable elastic",
     "image": "images/products/seven-chakra.webp",
     "imageJpg": "images/products/seven-chakra.jpg",
-    "alt": "7 Chakra bracelet with multicoloured natural stone beads"
+    "alt": "7 Chakra bracelet with multicoloured natural stone beads",
+    "imageWidth": 777,
+    "srcWidths": [
+      480
+    ],
+    "imageHeight": 777
   },
   {
     "id": "yellow-calcite",
@@ -215,8 +303,11 @@
     "stone": "Yellow Calcite",
     "aka": "",
     "intention": "Energy & Confidence",
-    "tags": ["energy", "wealth"],
-    "keywords": "Confidence · Clarity · Optimism",
+    "tags": [
+      "energy",
+      "wealth"
+    ],
+    "keywords": "Confidence \u00b7 Clarity \u00b7 Optimism",
     "description": "Natural yellow calcite bracelet for a brighter mood and a clearer mind.",
     "benefits": [
       "Positivity, confidence, and mental clarity",
@@ -225,10 +316,15 @@
       "Linked with the solar plexus",
       "Optimism, vitality, and a sense of abundance"
     ],
-    "details": "Natural stone · 8mm beads · stretchable elastic",
+    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
     "image": "images/products/yellow-calcite.webp",
     "imageJpg": "images/products/yellow-calcite.jpg",
-    "alt": "Yellow Calcite bracelet of pale golden natural stone beads on driftwood"
+    "alt": "Yellow Calcite bracelet of pale golden natural stone beads on driftwood",
+    "imageWidth": 583,
+    "srcWidths": [
+      480
+    ],
+    "imageHeight": 583
   },
   {
     "id": "carnelian",
@@ -236,8 +332,11 @@
     "stone": "Carnelian",
     "aka": "",
     "intention": "Energy & Confidence",
-    "tags": ["energy", "healing"],
-    "keywords": "Confidence · Vitality · Creativity",
+    "tags": [
+      "energy",
+      "healing"
+    ],
+    "keywords": "Confidence \u00b7 Vitality \u00b7 Creativity",
     "description": "Natural carnelian bracelet of reddish-orange beads, linked with the sacral chakra.",
     "benefits": [
       "Confidence, energy, and creativity",
@@ -245,9 +344,12 @@
       "Motivation and vitality",
       "Used in healing and spiritual practice"
     ],
-    "details": "Natural stone · 8mm beads · stretchable elastic",
+    "details": "Natural stone \u00b7 8mm beads \u00b7 stretchable elastic",
     "image": "images/products/carnelian.webp",
     "imageJpg": "images/products/carnelian.jpg",
-    "alt": "Carnelian bracelet of reddish-orange natural stone beads with orange flowers"
+    "alt": "Carnelian bracelet of reddish-orange natural stone beads with orange flowers",
+    "imageWidth": 405,
+    "srcWidths": [],
+    "imageHeight": 605
   }
 ]

@@ -18,6 +18,16 @@ const INTENTIONS = [
 ];
 
 const IG = 'https://www.instagram.com/gemessencebracelet19/';
+const CARD_SIZES = '(max-width: 480px) 92vw, (max-width: 960px) 46vw, (max-width: 1280px) 31vw, 340px';
+
+function srcset(path, widths, fullWidth) {
+  const dot = path.lastIndexOf('.');
+  const stem = path.slice(0, dot);
+  const ext = path.slice(dot + 1);
+  const parts = (widths || []).map(w => `${stem}-${w}.${ext} ${w}w`);
+  parts.push(`${path} ${fullWidth}w`);
+  return parts.join(', ');
+}
 
 /* ─── STATE & HELPERS ──────────────────────────────────────── */
 let cart = [];
@@ -225,8 +235,8 @@ function renderProducts() {
     <article class="product-card" id="product-${esc(p.id)}" data-id="${esc(p.id)}" data-tags="${esc(p.tags.join(','))}" role="listitem">
       <div class="card-img-wrap">
         <picture>
-          <source srcset="${esc(p.image)}" type="image/webp">
-          <img src="${esc(p.imageJpg)}" alt="${esc(p.alt)}" width="1000" height="1000" loading="lazy" decoding="async">
+          <source srcset="${esc(srcset(p.image, p.srcWidths, p.imageWidth))}" sizes="${CARD_SIZES}" type="image/webp">
+          <img src="${esc(p.imageJpg)}" srcset="${esc(srcset(p.imageJpg, p.srcWidths, p.imageWidth))}" sizes="${CARD_SIZES}" alt="${esc(p.alt)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async">
         </picture>
         <div class="card-overlay" aria-hidden="true"></div>
         <span class="card-chakra">${esc(p.intention)}</span>
@@ -407,8 +417,8 @@ function openDetail(id) {
     <button class="pd-close" type="button" data-close-detail aria-label="Close details">✕</button>
     <div class="pd-grid">
       <picture class="pd-photo">
-        <source srcset="${esc(p.image)}" type="image/webp">
-        <img src="${esc(p.imageJpg)}" alt="${esc(p.alt)}" width="800" height="800">
+        <source srcset="${esc(srcset(p.image, p.srcWidths, p.imageWidth))}" sizes="(max-width: 700px) 92vw, 420px" type="image/webp">
+        <img src="${esc(p.imageJpg)}" srcset="${esc(srcset(p.imageJpg, p.srcWidths, p.imageWidth))}" sizes="(max-width: 700px) 92vw, 420px" alt="${esc(p.alt)}" width="${p.imageWidth}" height="${p.imageHeight}">
       </picture>
       <div class="pd-copy">
         <p class="pd-intent">${esc(p.intention)}</p>
