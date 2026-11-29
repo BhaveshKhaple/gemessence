@@ -18,7 +18,7 @@ const INTENTIONS = [
 ];
 
 const IG = 'https://www.instagram.com/gemessencebracelet19/';
-const CARD_SIZES = '(max-width: 480px) 92vw, (max-width: 960px) 46vw, (max-width: 1280px) 31vw, 340px';
+const CARD_SIZES = '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 340px';
 
 function srcset(path, widths, fullWidth) {
   const dot = path.lastIndexOf('.');
@@ -238,20 +238,16 @@ function renderProducts() {
           <source srcset="${esc(srcset(p.image, p.srcWidths, p.imageWidth))}" sizes="${CARD_SIZES}" type="image/webp">
           <img src="${esc(p.imageJpg)}" srcset="${esc(srcset(p.imageJpg, p.srcWidths, p.imageWidth))}" sizes="${CARD_SIZES}" alt="${esc(p.alt)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async">
         </picture>
-        <div class="card-overlay" aria-hidden="true"></div>
-        <span class="card-chakra">${esc(p.intention)}</span>
-        <button class="card-wa-btn" type="button" data-action="wa" aria-label="Order ${esc(p.name)} on WhatsApp">
-          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="fill:#fff;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.523 5.853L0 24l6.335-1.523A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.376l-.36-.214-3.727.977.994-3.637-.234-.373A9.818 9.818 0 1 1 12 21.818z"/></svg>
-          Order on WhatsApp
-        </button>
       </div>
       <div class="card-body">
-        <div class="card-stone-lbl">${esc(p.stone)}${p.aka ? ' · ' + esc(p.aka) : ''}</div>
         <h3 class="card-name">${esc(p.name)}</h3>
-        <p class="card-kw">${esc(p.keywords)}</p>
+        <p class="card-intent">${esc(p.intention)}</p>
         <div class="card-footer">
+          <button class="card-enquire" type="button" data-action="wa" aria-label="Enquire about ${esc(p.name)} on WhatsApp">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.523 5.853L0 24l6.335-1.523A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.376l-.36-.214-3.727.977.994-3.637-.234-.373A9.818 9.818 0 1 1 12 21.818z"/></svg>
+            Enquire
+          </button>
           <button class="card-cta" type="button" data-action="details">Details</button>
-          <button class="card-cta" type="button" data-action="add" aria-label="Add ${esc(p.name)} to enquiry list">Add to list</button>
         </div>
       </div>
     </article>
@@ -413,13 +409,26 @@ function openDetail(id) {
   const dlg = $('productDialog');
   if (!p || !dlg) return;
   const aka = p.aka ? `<p class="pd-aka">Also known as ${esc(p.aka)}</p>` : '';
+  const shots = (p.gallery && p.gallery.length) ? p.gallery : [p];
+  const shotHTML = s => `
+    <figure class="pd-slide">
+      <picture>
+        <source srcset="${esc(srcset(s.image, s.srcWidths, s.imageWidth))}" sizes="(max-width: 700px) 92vw, 420px" type="image/webp">
+        <img src="${esc(s.imageJpg)}" srcset="${esc(srcset(s.imageJpg, s.srcWidths, s.imageWidth))}" sizes="(max-width: 700px) 92vw, 420px" alt="${esc(s.alt)}" width="${s.imageWidth}" height="${s.imageHeight}" draggable="false">
+      </picture>
+    </figure>`;
+  const gallery = shots.length < 2
+    ? `<div class="pd-photo">${shotHTML(shots[0])}</div>`
+    : `<div class="pd-gallery" data-lenis-prevent tabindex="0" aria-roledescription="carousel" aria-label="Photos of ${esc(p.name)}">
+        <div class="pd-track">${shots.map(shotHTML).join('')}</div>
+      </div>
+      <div class="pd-dots" role="tablist" aria-label="Photo list">
+        ${shots.map((s, i) => `<button type="button" class="pd-dot${i===0?' on':''}" data-dot="${i}" role="tab" aria-label="Photo ${i+1} of ${shots.length}"></button>`).join('')}
+      </div>`;
   dlg.innerHTML = `
     <button class="pd-close" type="button" data-close-detail aria-label="Close details">✕</button>
     <div class="pd-grid">
-      <picture class="pd-photo">
-        <source srcset="${esc(srcset(p.image, p.srcWidths, p.imageWidth))}" sizes="(max-width: 700px) 92vw, 420px" type="image/webp">
-        <img src="${esc(p.imageJpg)}" srcset="${esc(srcset(p.imageJpg, p.srcWidths, p.imageWidth))}" sizes="(max-width: 700px) 92vw, 420px" alt="${esc(p.alt)}" width="${p.imageWidth}" height="${p.imageHeight}">
-      </picture>
+      <div class="pd-photos">${gallery}</div>
       <div class="pd-copy">
         <p class="pd-intent">${esc(p.intention)}</p>
         <h3 class="pd-name">${esc(p.name)}</h3>
@@ -438,6 +447,18 @@ function openDetail(id) {
       </div>
     </div>
   `;
+  const scroller = dlg.querySelector('.pd-gallery');
+  const dots = [...dlg.querySelectorAll('.pd-dot')];
+  if (scroller && dots.length) {
+    const mark = () => {
+      const i = Math.round(scroller.scrollLeft / scroller.clientWidth);
+      dots.forEach((d, n) => d.classList.toggle('on', n === i));
+    };
+    scroller.addEventListener('scroll', mark, { passive: true });
+    dots.forEach(d => d.addEventListener('click', () => {
+      scroller.scrollTo({ left: Number(d.dataset.dot) * scroller.clientWidth, behavior: 'smooth' });
+    }));
+  }
   if (!dlg.open) dlg.showModal();
   lenis?.stop();
 }
