@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <!-- viewport-fit=cover exposes the safe-area CSS vars for notch/home-bar -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Gem Essence | Natural Crystal Bracelets — Chhatrapati Sambhajinagar</title>
-  <meta name="description" content="Purify Your Aura with Gem Essence. Twelve natural crystal bracelets from Chhatrapati Sambhajinagar. Order on WhatsApp or Instagram. COD locally, PAN India delivery.">
+  <meta name="description" content="Twelve natural crystal bracelets from Chhatrapati Sambhajinagar. Free size. WhatsApp orders. UPI or cash on delivery in the city.">
   <link rel="canonical" href="https://gemessence.online/">
+  <link rel="describedby" href="/llms.txt">
   <meta property="og:title" content="Gem Essence | Purify Your Aura">
   <meta property="og:description" content="Natural crystal bracelets from Chhatrapati Sambhajinagar. Order on WhatsApp or Instagram.">
   <meta property="og:type" content="website">
@@ -15,6 +16,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="Gem Essence">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Gem Essence | Purify Your Aura">
   <meta name="twitter:description" content="Natural crystal bracelets from Chhatrapati Sambhajinagar. Order on WhatsApp or Instagram.">
@@ -25,41 +27,124 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="dns-prefetch" href="https://unpkg.com">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YD5GB0RQM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{
+      ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+      analytics_storage:'denied',
+      region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+    });
+    gtag('consent','default',{
+      ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+      analytics_storage:'granted'
+    });
+    try {
+      var c = localStorage.getItem('ge_consent_analytics');
+      if (c === 'granted' || c === 'denied') gtag('consent','update',{analytics_storage:c});
+    } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-6YD5GB0RQM');
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YD5GB0RQM"></script>
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/growth.css">
 
   <!-- Preload the LCP hero image so it starts fetching immediately -->
   <link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high"
         imagesrcset="images/hero-480.webp 480w, images/hero-800.webp 800w, images/hero.webp 1000w"
         imagesizes="(max-width: 960px) 92vw, 460px">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "JewelryStore",
-    "name": "Gem Essence",
-    "url": "https://gemessence.online/",
-    "image": "https://gemessence.online/images/og.jpg",
-    "slogan": "Purify Your Aura with Gem Essence",
-    "email": "gemessencebracelet@gmail.com",
-    "telephone": "+917249625559",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Chhatrapati Sambhajinagar",
-      "addressRegion": "Maharashtra",
-      "addressCountry": "IN"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gemessence.online/#org",
+      "name": "Gem Essence",
+      "alternateName": [
+        "Gemessence",
+        "Gem Essence Bracelet"
+      ],
+      "url": "https://gemessence.online/",
+      "logo": "https://gemessence.online/images/apple-touch-icon.png",
+      "email": "gemessencebracelet@gmail.com",
+      "telephone": "+91 7249625559",
+      "sameAs": [
+        "https://www.instagram.com/gemessencebracelet19/"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+91 7249625559",
+        "email": "gemessencebracelet@gmail.com",
+        "areaServed": "IN",
+        "availableLanguage": [
+          "en",
+          "hi",
+          "mr"
+        ]
+      }
     },
-    "areaServed": "IN",
-    "sameAs": ["https://www.instagram.com/gemessencebracelet19/"]
-  }
-  </script>
+    {
+      "@type": [
+        "LocalBusiness",
+        "Store",
+        "JewelryStore"
+      ],
+      "@id": "https://gemessence.online/#store",
+      "name": "Gem Essence — Natural Crystal Bracelets",
+      "url": "https://gemessence.online/",
+      "image": "https://gemessence.online/images/og.jpg",
+      "parentOrganization": {
+        "@id": "https://gemessence.online/#org"
+      },
+      "telephone": "+91 7249625559",
+      "email": "gemessencebracelet@gmail.com",
+      "description": "Hand-strung natural crystal bracelets from Chhatrapati Sambhajinagar (Aurangabad). Order by WhatsApp or Instagram. UPI accepted. Cash on delivery available in Chhatrapati Sambhajinagar. Delivery across India.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chhatrapati Sambhajinagar",
+        "addressRegion": "Maharashtra",
+        "postalCode": "431001",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Chhatrapati Sambhajinagar",
+          "alternateName": "Aurangabad"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
+      "paymentAccepted": "UPI, Cash on delivery (Chhatrapati Sambhajinagar)",
+      "knowsLanguage": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "sameAs": [
+        "https://www.instagram.com/gemessencebracelet19/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gemessence.online/#website",
+      "url": "https://gemessence.online/",
+      "name": "Gem Essence",
+      "publisher": {
+        "@id": "https://gemessence.online/#org"
+      },
+      "inLanguage": "en-IN"
+    }
+  ]
+}
+</script>
 
   <!-- Mobile browser chrome + PWA hints -->
   <meta name="theme-color" content="#080a12">
@@ -68,7 +153,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="format-detection" content="telephone=no">
 </head>
-<body>
+<body data-page-type="home">
 
   <a href="#main" class="skip-link">Skip to main content</a>
   <div id="progress-bar" aria-hidden="true"></div>
@@ -84,15 +169,16 @@
 
   <!-- NAV -->
   <nav id="nav" aria-label="Main navigation">
-    <a href="#hero" class="nav-logo" aria-label="Gem Essence home">Gemessence</a>
+    <a href="#hero" class="nav-logo">Gemessence</a>
     <ul class="nav-links" role="list">
       <li><a href="#catalog">Collection</a></li>
+      <li><a href="#find-your-crystal">Quiz</a></li>
       <li><a href="#intentions">Intentions</a></li>
       <li><a href="#about">Our Story</a></li>
       <li><a href="#order">Order</a></li>
     </ul>
     <div class="nav-right">
-      <a href="https://wa.me/917249625559" target="_blank" rel="noopener"
+      <a href="https://wa.me/917249625559" target="_blank" rel="noopener" data-source="nav"
          class="nav-icon-btn wa-btn" aria-label="Chat on WhatsApp">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="fill:#25d366">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.523 5.853L0 24l6.335-1.523A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.376l-.36-.214-3.727.977.994-3.637-.234-.373A9.818 9.818 0 1 1 12 21.818z"/>
@@ -113,10 +199,11 @@
   <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <a href="#catalog" onclick="closeMobileMenu()">Collection</a>
+    <a href="#find-your-crystal" onclick="closeMobileMenu()">Find Your Crystal</a>
     <a href="#intentions" onclick="closeMobileMenu()">Intentions</a>
     <a href="#about"   onclick="closeMobileMenu()">Our Story</a>
     <a href="#order"   onclick="closeMobileMenu()">Order</a>
-    <a href="https://wa.me/917249625559" class="mm-wa" target="_blank" rel="noopener">
+    <a href="https://wa.me/917249625559" class="mm-wa" data-source="nav" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" width="16" height="16" style="fill:#25d366;flex-shrink:0" aria-hidden="true">
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.523 5.853L0 24l6.335-1.523A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.376l-.36-.214-3.727.977.994-3.637-.234-.373A9.818 9.818 0 1 1 12 21.818z"/>
       </svg>
@@ -126,6 +213,15 @@
 
   <main id="main">
 
+    <div class="offer-strip" id="offer-strip">
+      <p><strong>First bracelet from us?</strong> Mention <strong>FIRST CRYSTAL</strong> when you message us on WhatsApp. Gift wrapping available.</p>
+      <a data-source="offer" target="_blank" rel="noopener" href="https://wa.me/917249625559?text=Hello%20Gem%20Essence!%0A%0AI%20would%20like%20to%20order%20my%20first%20bracelet.%0AFIRST%20CRYSTAL%0AGift%20wrapping%20available.%0A%0AThank%20you!">Claim on WhatsApp</a>
+      <button type="button" data-dismiss-offer aria-label="Dismiss offer">✕</button>
+    </div>
+    <script>
+      try { if (Number(localStorage.getItem('ge_offer_until')) > Date.now()) document.getElementById('offer-strip').remove(); } catch (e) {}
+    </script>
+
     <!-- HERO -->
     <section class="hero" id="hero" aria-label="Hero">
       <div class="hero-left">
@@ -133,13 +229,13 @@
         <h1 class="hero-title">Wear the <em>Universe</em><br>on Your Wrist</h1>
         <p class="hero-sub">Natural crystal bracelets from Chhatrapati Sambhajinagar. Twelve stones, strung by hand. Order by enquiry — cash on delivery locally, and delivery across India.</p>
         <div class="hero-ctas">
-          <a href="#catalog" class="btn-gold" aria-label="Explore stone collection">
+          <a href="#catalog" class="btn-gold">
             Explore Collection
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
             </svg>
           </a>
-          <a href="#intentions" class="btn-outline">Find Your Stone</a>
+          <a href="#find-your-crystal" class="btn-outline">Find Your Crystal</a>
         </div>
         <div class="hero-stats" aria-label="Brand highlights">
           <div class="stat">
@@ -233,6 +329,15 @@
       <div class="zodiac-grid" id="zodiacGrid" role="list" aria-label="Intentions"></div>
     </section>
 
+    <section class="section quiz-section" id="find-your-crystal" aria-label="Find your crystal quiz">
+      <div class="section-header">
+        <span class="section-label">60-second quiz</span>
+        <h2 class="section-title">Which crystal is <em>calling you?</em></h2>
+        <p class="section-sub">Answer 5 quick questions and we'll match you with the stone most aligned with what you want right now. No sign-up needed to see your result.</p>
+      </div>
+      <div id="quiz-mount" data-quiz data-quiz-entry="home_section"></div>
+    </section>
+
     <!-- PILLARS -->
     <div class="pillars-section" aria-label="Why Gem Essence">
       <div class="pillars-grid">
@@ -244,7 +349,7 @@
         <article class="pillar">
           <div class="pillar-icon" aria-hidden="true">🌙</div>
           <h3 class="pillar-name">Simple care</h3>
-          <p class="pillar-text">Cleanse with sunlight or moonlight, or give the bracelet a salt-water bath.</p>
+          <p class="pillar-text">Moonlight, incense smoke, or a selenite plate. Keep selenite and pyrite out of water. <a href="/crystal-care-guide">Crystal care guide</a>.</p>
         </article>
         <article class="pillar">
           <div class="pillar-icon" aria-hidden="true">✨</div>
@@ -266,13 +371,13 @@
           <p class="about-eyebrow">Our Story</p>
           <h2 class="about-title">Purify your aura with <em>Gem Essence</em></h2>
           <div class="about-body">
-            <p>Gem Essence is a natural-crystal bracelet studio in Chhatrapati Sambhajinagar. The collection is twelve bracelets: natural stone, most of them 8mm beads on stretchable elastic.</p>
-            <p>The 7 Chakra bracelet has a 2.5-inch inner span, strung with carnelian, citrine, green aventurine, sodalite, hematite, amethyst, lapis lazuli, and red jasper. Cleanse any piece with sunlight or moonlight, or a salt-water bath.</p>
+            <p>Gem Essence is a natural-crystal bracelet studio in <a href="/crystal-bracelets-chhatrapati-sambhajinagar">Chhatrapati Sambhajinagar</a>. The collection is twelve bracelets: natural stone, most of them 8mm beads on stretchable elastic. Every bracelet is a free size.</p>
+            <p>The 7 Chakra bracelet has a 2.5-inch inner span, strung with carnelian, citrine, green aventurine, sodalite, hematite, amethyst, lapis lazuli, and red jasper. Cleanse with moonlight, incense smoke, or a selenite plate. Keep selenite and pyrite out of water.</p>
           </div>
           <div class="about-points">
             <div class="about-point"><div class="ap-dot"></div><span>Natural stone beads, stretchable elastic (Pyrite is on nylon)</span></div>
             <div class="about-point"><div class="ap-dot"></div><span>Order on WhatsApp or by Instagram DM</span></div>
-            <div class="about-point"><div class="ap-dot"></div><span>Cash on delivery in Chh. Sambhaji Nagar</span></div>
+            <div class="about-point"><div class="ap-dot"></div><span>UPI accepted. Cash on delivery available in Chhatrapati Sambhajinagar</span></div>
             <div class="about-point"><div class="ap-dot"></div><span>Delivery across India</span></div>
           </div>
         </div>
@@ -302,17 +407,17 @@
     <section class="section order-section" id="order" aria-label="Order bracelets">
       <span class="section-label">Ready to Order?</span>
       <h2 class="section-title">Wear Your <em>Stone Today</em></h2>
-      <p class="order-sub">Message us with the bracelet name. Cash on delivery is available in Chh. Sambhaji Nagar, and we deliver across India.</p>
+      <p class="order-sub">Message us with the bracelet name. UPI is accepted. Cash on delivery available in Chhatrapati Sambhajinagar, and we deliver across India. Every bracelet is a free size (stretchable).</p>
       <div class="order-options">
         <a href="https://wa.me/917249625559?text=Hello%20Gem%20Essence!%20I%20would%20like%20to%20order%20a%20bracelet.%20Please%20share%20the%20details."
-           target="_blank" rel="noopener" class="order-btn order-btn-wa" aria-label="Order on WhatsApp">
+           target="_blank" rel="noopener" data-source="order" class="order-btn order-btn-wa" aria-label="Order on WhatsApp">
           <svg viewBox="0 0 24 24" width="18" height="18" style="fill:#fff;flex-shrink:0" aria-hidden="true">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.523 5.853L0 24l6.335-1.523A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.376l-.36-.214-3.727.977.994-3.637-.234-.373A9.818 9.818 0 1 1 12 21.818z"/>
           </svg>
           Order on WhatsApp
         </a>
         <a href="https://www.instagram.com/gemessencebracelet19/"
-           target="_blank" rel="noopener" class="order-btn order-btn-ig" aria-label="DM on Instagram">
+           target="_blank" rel="noopener" data-source="order" class="order-btn order-btn-ig" aria-label="DM on Instagram">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
@@ -325,8 +430,9 @@
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#c9a84c" stroke-width="1.5" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>
-        COD Available · Chh. Sambhaji Nagar
+        COD Available · Chhatrapati Sambhajinagar
       </div>
+      <p class="loyalty">Crystal Circle: on your 3rd bracelet we add a complimentary gift.</p>
     </section>
 
   </main>
@@ -338,12 +444,12 @@
         <div class="nav-logo">Gemessence</div>
         <p>Purify Your Aura with Gem Essence. Natural crystal bracelets from Chhatrapati Sambhajinagar. GEMESSENCE BRACELET · SINCE 2024.</p>
         <div class="footer-social" aria-label="Social links">
-          <a href="https://www.instagram.com/gemessencebracelet19/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
-          <a href="https://wa.me/917249625559" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+          <a href="https://www.instagram.com/gemessencebracelet19/" target="_blank" rel="noopener" data-source="nav">IG</a>
+          <a href="https://wa.me/917249625559" target="_blank" rel="noopener" data-source="nav">WA</a>
         </div>
       </div>
       <div class="footer-col">
-        <h4>Collection</h4>
+        <h2>Collection</h2>
         <ul>
           <li><a href="#catalog" data-filter-jump="all">All stones</a></li>
           <li><a href="#catalog" data-filter-jump="protection">Protection</a></li>
@@ -353,20 +459,26 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Discover</h4>
+        <h2>Discover</h2>
         <ul>
-          <li><a href="#intentions">Shop by intention</a></li>
+          <li><a href="#find-your-crystal">Find your crystal</a></li>
+          <li><a href="/crystal-care-guide">Crystal care guide</a></li>
+          <li><a href="/crystal-bracelets-chhatrapati-sambhajinagar">Crystal bracelets in Chhatrapati Sambhajinagar</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/bracelets">All bracelets</a></li>
           <li><a href="#about">Our Story</a></li>
-          <li><a href="#order">How to order</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <ul>
-          <li><a href="https://wa.me/917249625559" target="_blank" rel="noopener">WhatsApp · +91 7249625559</a></li>
-          <li><a href="https://www.instagram.com/gemessencebracelet19/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://wa.me/917249625559" data-source="nav" target="_blank" rel="noopener">WhatsApp · +91 7249625559</a></li>
+          <li><a href="https://www.instagram.com/gemessencebracelet19/" data-source="nav" target="_blank" rel="noopener">Instagram · @gemessencebracelet19</a></li>
           <li><a href="mailto:gemessencebracelet@gmail.com">gemessencebracelet@gmail.com</a></li>
-          <li>Chhatrapati Sambhajinagar, MH</li>
+          <li>Chhatrapati Sambhajinagar (Aurangabad), Maharashtra 431001, India</li>
+          <li>UPI accepted · Cash on delivery in the city</li>
+          <li><a href="/privacy">Privacy notice</a></li>
+          <li><button type="button" data-privacy-choices>Privacy choices</button></li>
         </ul>
       </div>
     </div>
@@ -387,8 +499,10 @@
     </div>
     <div class="cart-items" id="cartItems" data-lenis-prevent></div>
     <div class="cart-footer">
-      <p class="cart-note">One WhatsApp message lists every bracelet you chose. COD in Chh. Sambhaji Nagar. PAN India delivery.</p>
-      <a class="btn-wa-order" id="waOrderBtn" href="https://wa.me/917249625559" target="_blank" rel="noopener" aria-label="Send enquiry on WhatsApp">
+      <p class="cart-note" id="cartSaved">Your list is saved on this device when you add a bracelet.</p>
+      <p class="cart-note">One WhatsApp message lists every bracelet you chose. UPI accepted. Cash on delivery available in Chhatrapati Sambhajinagar.</p>
+      <button type="button" class="card-cta" id="shareList">Share my list</button>
+      <a class="btn-wa-order" id="waOrderBtn" data-source="list" href="https://wa.me/917249625559" target="_blank" rel="noopener" aria-label="Send enquiry on WhatsApp">
         <svg viewBox="0 0 24 24" width="18" height="18" style="fill:#fff;flex-shrink:0" aria-hidden="true">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.523 5.853L0 24l6.335-1.523A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.376l-.36-.214-3.727.977.994-3.637-.234-.373A9.818 9.818 0 1 1 12 21.818z"/>
         </svg>
@@ -398,7 +512,7 @@
   </aside>
 
   <!-- FLOATING BUTTONS -->
-  <a href="https://wa.me/917249625559" target="_blank" rel="noopener" class="float-wa" aria-label="Chat on WhatsApp">
+  <a href="https://wa.me/917249625559" target="_blank" rel="noopener" data-source="float" class="float-wa" aria-label="Chat on WhatsApp">
     <svg viewBox="0 0 24 24" width="26" height="26" style="fill:#fff" aria-hidden="true">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.523 5.853L0 24l6.335-1.523A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.376l-.36-.214-3.727.977.994-3.637-.234-.373A9.818 9.818 0 1 1 12 21.818z"/>
     </svg>
@@ -412,6 +526,12 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- SCRIPTS — defer preserves execution order + doesn't block parsing -->
+  <script src="js/site-config.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/enquiry-store.js" defer></script>
+  <script src="js/lead.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/retention.js" defer></script>
   <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>

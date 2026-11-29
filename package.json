@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "build:pages": "node scripts/build-pages.mjs"
+  },
   "dependencies": {
     "puppeteer": "^24.40.0"
   }

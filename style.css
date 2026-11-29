@@ -509,7 +509,7 @@ ul { list-style: none; }
   transition: all var(--tr-base);
 }
 .order-btn svg { width: 18px; height: 18px; }
-.order-btn-wa  { background: #25d366; color: #fff; }
+.order-btn-wa  { background: #0b6b34; color: #fff; }
 .order-btn-wa  svg { fill: #fff; stroke: none; }
 .order-btn-wa:hover { background: #1ebe5c; transform: translateY(-2px); }
 .order-btn-ig  { border: 1px solid var(--gold-border); color: var(--gold); }
@@ -537,7 +537,7 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--divider); p
   transition: all var(--tr-fast);
 }
 .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
-.footer-col h4 {
+.footer-col h2 {
   font-size: var(--fs-label); letter-spacing: .22em; text-transform: uppercase;
   color: var(--gold); margin-bottom: 1.3rem; font-weight: 300;
 }
@@ -974,3 +974,12 @@ img { background-color: rgba(255,255,255,.02); }
 }
 .cart-footer { padding-bottom: calc(var(--sp-3) + var(--sab)); }
 .pd-copy { padding-bottom: calc(1.6rem + var(--sab)); }
+
+.card-name a, .card-img-link { color: inherit; }
+.card-img-link { display: block; }
+.pillar-text a, .about-body a { color: var(--gold-light); }
+.footer-col button {
+  font-size: var(--fs-sm); color: var(--text-muted); font-weight: 300;
+  min-height: 44px; background: none; border: none; padding: 0; cursor: pointer; text-align: left;
+}
+.loyalty { margin-top: 1.25rem; color: var(--gold-light); font-size: .9rem; }
