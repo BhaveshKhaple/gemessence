@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const DOMAIN = 'https://www.gemessence.com';
+const DOMAIN = 'https://gemessence.online';
 
 try {
   const products = JSON.parse(fs.readFileSync(path.join(__dirname, 'src/data/products.json'), 'utf8'));
@@ -13,7 +13,6 @@ try {
   // Static pages
   const staticPages = [
     { loc: '/', lastmod: today },
-    { loc: '/blog.html', lastmod: today },
   ];
 
   // Dynamic product URLs (for future individual product pages)

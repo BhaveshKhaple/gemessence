@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById(typingId)?.remove();
         if(product) {
           const desc = reason ? reason : product.description;
-          const reply = `The universe aligns with the <b class="font-serif text-brand-accent text-base">${product.name}</b>!<br/><br/><span class="text-xs opacity-90">${desc}</span><br/><br/><button class="w-full mt-3 bg-brand-dark text-white px-4 py-2 uppercase tracking-wide text-xs font-bold hover:bg-brand-accent transition-colors rounded shadow-md" onclick="window.chatbotAddToCart('${product.id}')">Add to Cart - $${product.price.toFixed(2)}</button>`;
+          const reply = `The universe aligns with the <b class="font-serif text-brand-accent text-base">${product.name}</b>!<br/><br/><span class="text-xs opacity-90">${desc}</span><br/><br/><a class="w-full mt-3 inline-block text-center bg-brand-dark text-white px-4 py-2 uppercase tracking-wide text-xs font-bold hover:bg-brand-accent transition-colors rounded shadow-md" href="https://wa.me/917249625559?text=${encodeURIComponent('Hello Gem Essence! I would like to order the ' + product.name + '.')}" target="_blank" rel="noopener">Order on WhatsApp</a>`;
           appendMessage(reply, false, true);
         } else if (reason) {
           // Pure conversational reply
