@@ -94,7 +94,7 @@
     if (type === 'privacy' || type === 'quiz') return true;
     if (document.body.dataset.quizActive === '1') return true;
     try {
-      if (sessionStorage.getItem('ge_enquired') === '1') return true;
+      if (sessionStorage.getItem('ge_enquiry') === '1') return true;
       if (sessionStorage.getItem('ge_exit_shown') === '1') return true;
       if (Number(localStorage.getItem('ge_exit_until') || 0) > Date.now()) return true;
     } catch (e) { return true; }
