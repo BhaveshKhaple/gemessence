@@ -632,8 +632,8 @@ function productPage(p) {
       <p>${esc(p.meaning || p.description)}</p>
       <h2>How to wear it</h2>
       <p>${esc(p.wear || p.details)}</p>
-      <h2>Gift idea</h2>
-      <p>${esc(p.gift || 'Tell us on WhatsApp if it is a gift. Gift wrapping available.')}</p>
+      ${p.pairsWith ? `<h2>Pairs with</h2><p>${p.pairsHref ? `<a href="${esc(p.pairsHref)}">${esc(p.pairsWith)}</a>` : esc(p.pairsWith)}</p>` : ''}
+      ${p.gift ? `<h2>Gift idea</h2><p>${esc(p.gift)}</p>` : ''}
       <p class="note">Crystal meanings reflect traditional symbolism and personal intentions.</p>
       <h2>What are the ${esc(p.stone)} bracelet details?</h2>
       <table class="details">

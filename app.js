@@ -348,7 +348,7 @@ function initFilters() {
     const id = card.dataset.id;
     if (action === 'wa') { quickWA(id); return; }
     if (action === 'add') { addToCart(id); return; }
-    openDetail(id);
+    openDetail(id, e.target.closest('[data-action="details"]'));
   });
 }
 
@@ -409,28 +409,48 @@ function updateCartUI() {
   waBtn.href = waLink(orderMessage(cart));
 }
 
+let detailOpener = null;
+let scrollLockGen = 0;
+
 function lockScroll() {
+  scrollLockGen += 1;
   if (document.body.classList.contains('detail-open')) return;
   const y = window.scrollY || document.documentElement.scrollTop || 0;
   document.body.dataset.scrollY = String(y);
-  document.body.style.top = `-${y}px`;
   document.body.classList.add('detail-open');
   lenis?.stop();
+  /* stop() adds .lenis-stopped (overflow:hidden), which can zero scrollTop
+     and then reset() stores 0. Drop the class and put the position back. */
+  document.documentElement.classList.remove('lenis-stopped');
+  window.scrollTo(0, y);
+  lenis?.scrollTo(y, { immediate: true, force: true });
+}
+function pinScroll(y) {
+  if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+  /* force is required: scrollTo is ignored while Lenis is stopped. */
+  lenis?.scrollTo(y, { immediate: true, force: true });
 }
 function unlockScroll() {
   if (!document.body.classList.contains('detail-open')) return;
   const y = Number(document.body.dataset.scrollY || 0);
+  const gen = scrollLockGen;
   document.body.classList.remove('detail-open');
-  document.body.style.top = '';
-  window.scrollTo(0, y);
-  if (lenis) {
-    lenis.scrollTo(y, { immediate: true });
-    lenis.start();
+  const pin = () => {
+    if (gen !== scrollLockGen) return;
+    pinScroll(y);
+  };
+  /* Lenis stays stopped until the position has survived focus restoration. */
+  pin();
+  requestAnimationFrame(() => {
+    pin();
     requestAnimationFrame(() => {
-      window.scrollTo(0, y);
-      lenis.scrollTo(y, { immediate: true });
+      pin();
+      setTimeout(() => {
+        pin();
+        if (gen === scrollLockGen) lenis?.start();
+      }, 50);
     });
-  }
+  });
 }
 function openCart()  {
   $('cartSidebar').classList.add('open');
@@ -451,10 +471,11 @@ function quickWA(id) {
 }
 
 /* ─── PRODUCT DETAIL ───────────────────────────────────────── */
-function openDetail(id) {
+function openDetail(id, opener) {
   const p = PRODUCTS.find(x => x.id === id);
   const dlg = $('productDialog');
   if (!p || !dlg) return;
+  detailOpener = opener || null;
   const aka = p.aka ? `<p class="pd-aka">Also known as ${esc(p.aka)}</p>` : '';
   const shots = (p.gallery && p.gallery.length) ? p.gallery : [p];
   const shotHTML = s => `
@@ -482,7 +503,8 @@ function openDetail(id) {
         ${aka}
         <p class="pd-desc">${esc(p.meaning || p.description)}</p>
         <p class="pd-details"><strong>How to wear it.</strong> ${esc(p.wear || '')}</p>
-        <p class="pd-details"><strong>Gift idea.</strong> ${esc(p.gift || '')}</p>
+        ${p.pairsWith ? `<p class="pd-details"><strong>Pairs with.</strong> ${esc(p.pairsWith)}</p>` : ''}
+        ${p.gift ? `<p class="pd-details"><strong>Gift idea.</strong> ${esc(p.gift)}</p>` : ''}
         <p class="pd-care">Crystal meanings reflect traditional symbolism and personal intentions.</p>
         <p class="pd-details">${esc(p.details)}</p>
         <p class="pd-care">${esc(p.care || 'Care: moonlight, incense smoke, or a selenite plate. Keep selenite and pyrite out of water.')}</p>
@@ -517,6 +539,11 @@ function openDetail(id) {
 function closeDetail() {
   const dlg = $('productDialog');
   if (dlg?.open) dlg.close();
+}
+function onDetailClosed() {
+  const opener = detailOpener;
+  detailOpener = null;
+  if (opener && typeof opener.focus === 'function') opener.focus({ preventScroll: true });
   if (!$('cartSidebar').classList.contains('open') && !$('mobileMenu').classList.contains('open')) unlockScroll();
 }
 
@@ -721,9 +748,7 @@ function initCart() {
     const add = e.target.closest('[data-detail-add]');
     if (add) { addToCart(add.dataset.detailAdd); closeDetail(); openCart(); }
   });
-  dlg?.addEventListener('close', () => {
-    if (!$('cartSidebar').classList.contains('open') && !$('mobileMenu').classList.contains('open')) unlockScroll();
-  });
+  dlg?.addEventListener('close', onDetailClosed);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeDetail(); closeCart(); closeMobileMenu(); }
   });
