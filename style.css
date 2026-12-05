@@ -276,7 +276,11 @@ ul { list-style: none; }
   font-family: 'Cormorant Garamond', serif;
   font-size: 2.2rem; font-weight: 300; color: var(--gold-light); display: block; line-height: 1;
 }
-.stat-pan { font-size: clamp(1.15rem, 4.2vw, 1.65rem); letter-spacing: .01em; }
+.stat-num.stat-pan {
+  white-space: nowrap;
+  letter-spacing: 0;
+  font-size: clamp(0.95rem, 4.4vw, 1.65rem);
+}
 .stat-label {
   font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
   color: var(--text-muted); font-weight: 300; margin-top: .3rem; display: block;

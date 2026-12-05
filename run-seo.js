@@ -12,9 +12,10 @@ try {
   const allTags = [...new Set(products.map(p => p.tags).flat())];
   const topKeywords = allTags.slice(0, 15).join(', ');
   
-  // Phase 5: Dynamic Title & Meta Description
+  // Title matches the live home page. Description uses the catalog count
+  // and does not describe delivery as city-only.
   const newTitle = `<title>Gem Essence | Natural Crystal Bracelets — Chhatrapati Sambhajinagar</title>`;
-  const newDesc = `<meta name="description" content="Purify Your Aura with Gem Essence. Twelve natural crystal bracelets from Chhatrapati Sambhajinagar. ${topKeywords}.">`;
+  const newDesc = `<meta name="description" content="${products.length} natural crystal bracelets from Chhatrapati Sambhajinagar. Free size. WhatsApp orders. UPI accepted. Delivery across India. ${topKeywords}.">`;
   
   html = html.replace(/<title>.*<\/title>/, newTitle);
   if (html.includes('<meta name="description"')) {

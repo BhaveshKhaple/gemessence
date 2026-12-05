@@ -837,12 +837,12 @@ function cityPage() {
       <a href="mailto:${CFG.email}">${esc(CFG.email)}</a><br>
       <a href="${CFG.siteUrl}/">${esc(CFG.siteUrl)}</a>
     </address>
-    <p>We deliver in ${esc(CFG.city)} (${esc(CFG.cityAlt)}), ${esc(CFG.region)} ${esc(CFG.postalCode)}, India. The map shows the city.</p>
-    <iframe class="map-frame" title="Map of ${esc(CFG.city)}, the city Gem Essence delivers in" width="600" height="360" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=75.22%2C19.78%2C75.48%2C19.98&amp;layer=mapnik"></iframe>
+    <p>Gem Essence is based in ${esc(CFG.city)} (${esc(CFG.cityAlt)}), ${esc(CFG.region)} ${esc(CFG.postalCode)}, India, and delivers across India.</p>
+    <iframe class="map-frame" title="Map of ${esc(CFG.city)}, where Gem Essence is based" width="600" height="360" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=75.22%2C19.78%2C75.48%2C19.98&amp;layer=mapnik"></iframe>
   </div>
   <p class="updated">Last updated 29 November 2026.</p>
   ${footer()}
-  ${floatWa('float', '', `Hello Gem Essence! I am in ${CFG.city} and I would like to order a bracelet.`)}
+  ${floatWa('float', '', 'Hello Gem Essence!\n\nI have an enquiry about a bracelet.\n\nPlease share availability and details.\n\nThank you!')}
   ${scriptsClose('')}`;
 }
 
@@ -941,7 +941,7 @@ function quizPage() {
   <h1>Which crystal is calling you?</h1>
   <p class="capsule">Answer 5 quick questions and we'll match you with the stone most aligned with what you want right now. No sign-up needed to see your result. The match uses traditional associations, not medical advice. Order the bracelet on WhatsApp at ${esc(CFG.phoneDisplay)}.</p>
   <div id="quiz-mount" data-quiz data-quiz-entry="page"></div>
-  <noscript><p><a href="/bracelets">Browse all 12 bracelets</a> or <a href="${wa('Hello Gem Essence! Please help me choose a bracelet.')}">ask on WhatsApp</a>.</p></noscript>
+  <noscript><p><a href="/bracelets">Browse all ${products.length} bracelets</a> or <a href="${wa('Hello Gem Essence!\n\nI have an enquiry about a bracelet.\n\nPlease share availability and details.\n\nThank you!')}">ask on WhatsApp</a>.</p></noscript>
   ${footer()}
   ${scriptsClose('<script src="/js/quiz.js" defer></script>\n<script src="/js/lead.js" defer></script>\n')}`;
 }
