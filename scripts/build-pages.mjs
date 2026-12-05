@@ -33,7 +33,15 @@ const H1 = {
   amazonite: 'Amazonite Bracelet',
   'seven-chakra': '7 Chakra Bracelet',
   'yellow-calcite': 'Yellow Calcite Bracelet',
-  carnelian: 'Carnelian Bracelet'
+  carnelian: 'Carnelian Bracelet',
+  'rose-quartz': 'Rose Quartz Bracelet',
+  'clear-quartz': 'Clear Quartz Bracelet',
+  rhodonite: 'Rhodonite Bracelet',
+  turquoise: 'Turquoise Bracelet',
+  'green-aventurine': 'Green Aventurine Bracelet',
+  moonstone: 'Moonstone Bracelet',
+  'rainbow-moonstone': 'Rainbow Moonstone Bracelet',
+  chrysocolla: 'Chrysocolla Bracelet'
 };
 
 const TITLES = {
@@ -48,37 +56,61 @@ const TITLES = {
   amazonite: 'Amazonite Bracelet – Natural Stone · Gem Essence',
   'seven-chakra': '7 Chakra Bracelet – Natural Stones · Gem Essence',
   'yellow-calcite': 'Yellow Calcite Bracelet – Natural · Gem Essence',
-  carnelian: 'Carnelian Bracelet – Natural Stone · Gem Essence'
+  carnelian: 'Carnelian Bracelet – Natural Stone · Gem Essence',
+  'rose-quartz': 'Rose Quartz Bracelet · Gem Essence',
+  'clear-quartz': 'Clear Quartz Bracelet · Gem Essence',
+  rhodonite: 'Rhodonite Bracelet · Gem Essence',
+  turquoise: 'Turquoise Bracelet · Gem Essence',
+  'green-aventurine': 'Green Aventurine Bracelet · Gem Essence',
+  moonstone: 'Moonstone Bracelet · Gem Essence',
+  'rainbow-moonstone': 'Rainbow Moonstone Bracelet · Gem Essence',
+  chrysocolla: 'Chrysocolla Bracelet · Gem Essence'
 };
 
 const PAIRS = {
-  'tigers-eye': ['carnelian', 'pyrite'],
-  pyrite: ['amazonite', 'tigers-eye'],
-  selenite: ['amethyst', 'howlite'],
-  howlite: ['amethyst', 'sodalite'],
-  'lapis-lazuli': ['sodalite', 'amazonite'],
-  'black-agate': ['tigers-eye', 'selenite'],
-  sodalite: ['lapis-lazuli', 'howlite'],
-  amethyst: ['howlite', 'sodalite'],
+  'tigers-eye': ['rose-quartz', 'carnelian'],
+  pyrite: ['amazonite', 'green-aventurine'],
+  selenite: ['clear-quartz', 'howlite'],
+  howlite: ['amethyst', 'moonstone'],
+  'lapis-lazuli': ['sodalite', 'amethyst'],
+  'black-agate': ['clear-quartz', 'tigers-eye'],
+  sodalite: ['turquoise', 'lapis-lazuli'],
+  amethyst: ['howlite', 'clear-quartz'],
   amazonite: ['pyrite', 'lapis-lazuli'],
   'seven-chakra': ['amethyst', 'carnelian'],
   'yellow-calcite': ['carnelian', 'pyrite'],
-  carnelian: ['tigers-eye', 'yellow-calcite']
+  carnelian: ['rhodonite', 'tigers-eye'],
+  'rose-quartz': ['tigers-eye', 'howlite'],
+  'clear-quartz': ['black-agate', 'amethyst'],
+  rhodonite: ['carnelian', 'rose-quartz'],
+  turquoise: ['sodalite', 'amazonite'],
+  'green-aventurine': ['moonstone', 'pyrite'],
+  moonstone: ['green-aventurine', 'selenite'],
+  'rainbow-moonstone': ['chrysocolla', 'moonstone'],
+  chrysocolla: ['rainbow-moonstone', 'amazonite']
 };
 
 const LLMS = {
-  'tigers-eye': 'energy, confidence, focus',
-  pyrite: 'wealth & abundance; nylon cord',
-  selenite: 'spiritual cleansing',
-  howlite: 'calm & peace',
-  'lapis-lazuli': 'intuition, expression',
-  'black-agate': 'protection',
-  sodalite: 'calm, clear thinking',
-  amethyst: 'calm, restful sleep',
-  amazonite: 'luck & abundance',
-  'seven-chakra': 'overall balance',
-  'yellow-calcite': 'energy, motivation',
-  carnelian: 'vitality, courage'
+  'tigers-eye': 'courage and confidence',
+  pyrite: 'wealth and abundance; nylon cord',
+  selenite: 'spiritual cleansing and clarity',
+  howlite: 'patience and peace',
+  'lapis-lazuli': 'truth and self-expression',
+  'black-agate': 'grounding and strength',
+  sodalite: 'honest communication',
+  amethyst: 'calm and intuition',
+  amazonite: 'luck, abundance and calm',
+  'seven-chakra': 'balance and alignment',
+  'yellow-calcite': 'a symbol of positivity',
+  carnelian: 'creativity and drive',
+  'rose-quartz': 'love and affection',
+  'clear-quartz': 'clarity and positivity',
+  rhodonite: 'compassion and care',
+  turquoise: 'trust and harmony',
+  'green-aventurine': 'growth and opportunity',
+  moonstone: 'new beginnings',
+  'rainbow-moonstone': 'connection and balance',
+  chrysocolla: 'calm communication'
 };
 
 const FILTERS = [
@@ -106,16 +138,84 @@ function facts(p) {
   const nylon = /nylon/i.test(p.details);
   const bead = (p.details.match(/\d+\s*mm/i) || [''])[0].replace(/\s+/, ' ');
   const span = (p.details.match(/[\d.]+\s*-inch[^·]*/i) || [''])[0].trim();
-  return { bead, span, cord: nylon ? 'Nylon' : 'Elastic', nylon };
+  const elastic = /elastic/i.test(p.details);
+  return { bead, span, cord: nylon ? 'Nylon' : elastic ? 'Elastic' : '', nylon, elastic };
+}
+
+function uniqueNames(list, primary) {
+  const seen = new Set();
+  const skip = new Set([String(primary || '').trim().toLowerCase()]);
+  const out = [];
+  for (const raw of list) {
+    const text = String(raw || '').trim();
+    if (!text) continue;
+    const key = text.toLowerCase();
+    if (skip.has(key) || seen.has(key)) continue;
+    seen.add(key);
+    out.push(text);
+  }
+  return out;
+}
+
+const COUPLES = [
+  ['chrysocolla', 'rainbow-moonstone', 'Calm communication with connection and balance.'],
+  ['green-aventurine', 'moonstone', 'Growth and opportunity with new beginnings.'],
+  ['sodalite', 'turquoise', 'Honest communication with trust and harmony.'],
+  ['rhodonite', 'carnelian', 'Compassion and care with creativity and drive.'],
+  ['clear-quartz', 'black-agate', 'Clarity and positivity with grounding and strength.'],
+  ['rose-quartz', 'tigers-eye', 'Love and affection with courage and confidence.'],
+  ['amethyst', 'howlite', 'Calm and intuition with patience and peace.']
+];
+
+function catalogLink(source) {
+  return `<a class="nav-catalog" href="/downloads/gem-essence-bracelet-benefits-guide.pdf" download="gem-essence-bracelet-benefits-guide.pdf" target="_blank" rel="noopener" data-catalog-download data-source="${source}">Download Catalog / Benefits Guide (PDF)</a>`;
+}
+
+function coupleCards() {
+  return COUPLES.map(([a, b, line]) => {
+    const waText = `Hello Gem Essence!\n\nI would like to enquire about the couple set: ${H1[a]} and ${H1[b]}.\n\n${CFG.braceletSize}. ${CFG.codCopy}.\n\nThank you!`;
+    return `<article class="couple-card">
+      <p class="eyebrow">Couple set</p>
+      <h3><a href="/bracelets/${a}">${esc(H1[a].replace(' Bracelet', ''))}</a> + <a href="/bracelets/${b}">${esc(H1[b].replace(' Bracelet', ''))}</a></h3>
+      <p>${esc(line)}</p>
+      <a class="btn-wa-order" data-source="couple" data-items="${a},${b}" href="${wa(waText)}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+    </article>`;
+  }).join('');
+}
+
+function setsSection() {
+  const custom = wa(`Hello Gem Essence!\n\nI would like a custom bracelet.\n\nPreferred stone:\nWrist size:\nDesign idea:\n\nThank you!`);
+  return `<section id="couple-sets">
+    <h2>Couple sets</h2>
+    <p class="lede">Pairings from the Gem Essence Bracelet Benefits Guide. Ask about either stone on WhatsApp.</p>
+    <div class="couple-grid">${coupleCards()}</div>
+  </section>
+  <section id="custom-bracelets">
+    <h2>Custom bracelets</h2>
+    <div class="couple-grid">
+      <article class="couple-card">
+        <h3>Message bracelets</h3>
+        <p>Ask about a word or message you would like to wear or gift.</p>
+      </article>
+      <article class="couple-card">
+        <h3>Rashi bracelets</h3>
+        <p>Ask about a design inspired by your rashi.</p>
+      </article>
+    </div>
+    <p>For a quote, share your preferred stone, wrist size and design idea.</p>
+    <p><a class="btn-wa-order" data-source="custom" href="${custom}" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+  </section>`;
 }
 
 function capsule(p) {
   const f = facts(p);
   const aka = p.aka ? `, also called ${p.aka},` : '';
   const made = f.bead
-    ? `with ${f.bead} beads on a ${f.nylon ? 'nylon' : 'stretch'} cord`
-    : `with a ${f.span || 'stretch cord'}`;
-  return `A natural ${p.stone.toLowerCase()} bracelet${aka} ${made}, hand-strung in ${CFG.city} (${CFG.cityAlt}). It is a ${CFG.braceletSize.toLowerCase()}. Order on WhatsApp at ${CFG.phoneDisplay}, pay by UPI or cash on delivery in the city, or ask for delivery across India.`;
+    ? `with ${f.bead} beads on a ${f.nylon ? 'nylon' : 'stretch'} cord, `
+    : f.span ? `with a ${f.span}, ` : '';
+  let text = `A natural ${p.stone.toLowerCase()} bracelet${aka} ${made}hand-strung in ${CFG.city} (${CFG.cityAlt}). It is a ${CFG.braceletSize.toLowerCase()}. Order on WhatsApp at ${CFG.phoneDisplay}, pay by UPI or cash on delivery in the city, or ask for delivery across India.`;
+  if (text.trim().split(/\s+/).length < 40) text += ' We confirm availability in the WhatsApp chat.';
+  return text;
 }
 
 function metaFor(p) {
@@ -285,10 +385,10 @@ function head(opts) {
   <meta name="theme-color" content="#080a12">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
   ${consentSnip()}
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/growth.css">
   ${opts.jsonld || ''}
@@ -315,6 +415,7 @@ ${opts.offer === false ? '' : offerStrip()}
     <a href="/crystal-care-guide">Care</a>
     <a href="/crystal-bracelets-chhatrapati-sambhajinagar">Sambhajinagar</a>
     <a href="/faq">FAQ</a>
+    ${catalogLink('nav')}
     <a href="${wa('Hello Gem Essence! I would like to enquire about a bracelet.')}" data-source="nav" target="_blank" rel="noopener">WhatsApp</a>
   </nav>
 </header>
@@ -442,10 +543,10 @@ function productPage(p) {
   const aka = alsoKnown(p);
   const pairs = PAIRS[p.id].map(id => byId[id]);
   const mine = visibleReviews(p);
-  const altNames = [p.aka, p.aka_hi, p.aka_mr].filter(Boolean);
+  const altNames = uniqueNames([p.aka, p.aka_hi, p.aka_mr], H1[p.id]);
   const props = [
     f.bead ? { '@type': 'PropertyValue', name: 'Bead size', value: f.bead.replace('mm', ' mm').replace(/\s+/g, ' ') } : null,
-    { '@type': 'PropertyValue', name: 'Cord', value: f.cord },
+    f.cord ? { '@type': 'PropertyValue', name: 'Cord', value: f.cord } : null,
     { '@type': 'PropertyValue', name: 'Size', value: CFG.braceletSize },
     f.span ? { '@type': 'PropertyValue', name: 'Inner span', value: f.span } : null,
     { '@type': 'PropertyValue', name: 'Intention', value: p.intention }
@@ -492,7 +593,7 @@ function productPage(p) {
     ['Stone', p.stone],
     aka.length ? ['Also known as', aka.join(' · ')] : null,
     f.bead ? ['Bead size', f.bead] : null,
-    ['Cord', f.cord === 'Nylon' ? 'Nylon' : 'Stretchable elastic'],
+    f.cord ? ['Cord', f.cord === 'Nylon' ? 'Nylon' : 'Stretchable elastic'] : null,
     ['Size', CFG.braceletSize],
     f.span ? ['Inner span', f.span] : null,
     ['Made', `Hand-strung in ${CFG.city}`],
@@ -523,12 +624,17 @@ function productPage(p) {
       <div class="actions">
         <a class="btn-wa-order" data-source="product_page" data-items="${p.id}" href="${wa(productMessage(p))}" target="_blank" rel="noopener">Order on WhatsApp</a>
         <a class="btn-outline" data-source="product_page" data-items="${p.id}" href="${CFG.instagram}" target="_blank" rel="noopener">DM on Instagram</a>
+        ${catalogLink('product_page')}
         <button class="card-cta" type="button" data-add-enquiry="${p.id}" data-item-name="${esc(H1[p.id])}" data-item-category="${esc(p.intention)}">Add to enquiry list</button>
       </div>
       <p id="list-note" class="note"></p>
-      <h2>What is ${esc(p.stone)} traditionally associated with?</h2>
-      <ul class="benefits">${p.benefits.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-      <p class="note">Crystal meanings are traditional beliefs, not medical advice.</p>
+      <h2>Traditional meaning</h2>
+      <p>${esc(p.meaning || p.description)}</p>
+      <h2>How to wear it</h2>
+      <p>${esc(p.wear || p.details)}</p>
+      ${p.pairsWith ? `<h2>Pairs with</h2><p>${p.pairsHref ? `<a href="${esc(p.pairsHref)}">${esc(p.pairsWith)}</a>` : esc(p.pairsWith)}</p>` : ''}
+      ${p.gift ? `<h2>Gift idea</h2><p>${esc(p.gift)}</p>` : ''}
+      <p class="note">Crystal meanings reflect traditional symbolism and personal intentions.</p>
       <h2>What are the ${esc(p.stone)} bracelet details?</h2>
       <table class="details">
         ${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${k === 'Made' ? `<a href="/crystal-bracelets-chhatrapati-sambhajinagar">${esc(v)}</a>` : esc(v)}</td></tr>`).join('')}
@@ -579,10 +685,20 @@ function collectionPage() {
       crumbs([
         { name: 'Home', url: absUrl('/') },
         { name: 'Bracelets' }
-      ])
+      ]),
+      {
+        '@type': 'ItemList',
+        name: 'Couple sets',
+        itemListElement: COUPLES.map(([a, b], i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: `${H1[a].replace(' Bracelet', '')} and ${H1[b].replace(' Bracelet', '')}`,
+          url: absUrl('/bracelets#' + a)
+        }))
+      }
     ]
   };
-  const desc = `Twelve natural crystal bracelets hand-strung in ${CFG.city}. ${CFG.braceletSize}. Order on WhatsApp. UPI or cash on delivery in the city. Delivery across India.`;
+  const desc = `${products.length} natural crystal bracelets hand-strung in ${CFG.city}. ${CFG.braceletSize}. Order on WhatsApp. UPI or cash on delivery in the city. Delivery across India.`;
   return `${shellOpen({
     title: 'Natural Crystal Bracelets · Gem Essence',
     description: desc,
@@ -593,11 +709,13 @@ function collectionPage() {
   ${crumbHtml([{ name: 'Home', url: '/' }, { name: 'Bracelets' }])}
   <p class="eyebrow">The collection</p>
   <h1>Natural crystal bracelets</h1>
-  <p class="capsule">Gem Essence hand-strings twelve natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}). Each one is a ${esc(CFG.braceletSize.toLowerCase())}. Order on WhatsApp at ${esc(CFG.phoneDisplay)}, pay by UPI or cash on delivery in the city, or ask for delivery across India.</p>
+  <p class="capsule">Gem Essence hand-strings ${products.length} natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}). Each one is a ${esc(CFG.braceletSize.toLowerCase())}. Order on WhatsApp at ${esc(CFG.phoneDisplay)}, pay by UPI or cash on delivery in the city, or ask for delivery across India.</p>
+  <p>${catalogLink('collection')}</p>
   <div class="chips" role="group" aria-label="Filter by intention">
     ${FILTERS.map(([id, label], i) => `<button type="button" data-chip="${id}" aria-pressed="${i === 0 ? 'true' : 'false'}" class="${i === 0 ? 'active' : ''}">${label}</button>`).join('')}
   </div>
   <div class="grid-cards">${products.map(card).join('')}</div>
+  ${setsSection()}
   ${footer()}${scriptsClose('')}`;
 }
 
@@ -611,7 +729,9 @@ const FAQ = [
   ['How do I cleanse and recharge my bracelet?', 'See our free Crystal Care Guide. Moonlight, incense smoke, sound or a selenite plate all work. Selenite and pyrite should never go in water.'],
   ['Can I gift a bracelet?', `Yes. Tell us it is a gift on WhatsApp. ${CFG.firstOrderPerk} — mention ${CFG.firstOrderCode} with your first bracelet from us.`],
   ['Is there anything for a later order?', 'Crystal Circle: on your 3rd bracelet we add a complimentary gift.'],
-  ['Do crystal bracelets have medical benefits?', 'No. Crystal meanings are traditional and spiritual beliefs, not a substitute for medical advice or treatment.']
+  ['Do crystal bracelets have medical benefits?', 'No. Crystal meanings reflect traditional symbolism and personal intentions. They are not a substitute for medical advice or treatment.'],
+  ['Do you offer couple sets?', 'Yes. The benefits guide lists seven couple sets, including Amethyst with Howlite and Rose Quartz with Tiger Eye. Enquire on WhatsApp and we confirm both stones.'],
+  ['Can I order a message or rashi bracelet?', 'Yes. Message bracelets and rashi bracelets are made to your idea. Share your preferred stone, wrist size and design idea on WhatsApp.']
 ];
 
 function faqPage() {
@@ -686,7 +806,7 @@ function cityPage() {
   ${crumbHtml([{ name: 'Home', url: '/' }, { name: `Crystal bracelets in ${CFG.city}` }])}
   <p class="eyebrow">${esc(CFG.city)} · ${esc(CFG.cityAlt)}</p>
   <h1>Natural Crystal Bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)})</h1>
-  <p class="capsule">Gem Essence hand-strings natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}), ${esc(CFG.region)}. Choose from 12 stones, including Pyrite, Tiger's Eye, Amethyst, 7 Chakra and Black Agate (Hakik Sulemani). Order on WhatsApp at ${esc(CFG.phoneDisplay)}, pay cash on delivery in the city, or get it delivered anywhere in India.</p>
+  <p class="capsule">Gem Essence hand-strings natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}), ${esc(CFG.region)}. Choose from ${products.length} stones, including Pyrite, Tiger's Eye, Amethyst, Rose Quartz, Moonstone, 7 Chakra and Black Agate (Hakik Sulemani). Order on WhatsApp at ${esc(CFG.phoneDisplay)}, pay cash on delivery in the city, or get it delivered anywhere in India.</p>
   <h2>Where is cash on delivery available?</h2>
   ${areaBlock}
   <h2>How does local cash on delivery work?</h2>
@@ -803,7 +923,7 @@ function quizPage() {
         '@id': absUrl('/find-your-crystal#page'),
         name: 'Find Your Crystal',
         url: absUrl('/find-your-crystal'),
-        description: 'A 5-question intention quiz that matches one of 12 natural stone bracelets. The result is shown before any contact ask.',
+        description: `A 5-question intention quiz that matches one of ${products.length} natural stone bracelets. The result is shown before any contact ask.`,
         about: { '@id': absUrl('/#store') }
       },
       crumbs([{ name: 'Home', url: absUrl('/') }, { name: 'Find your crystal' }])
@@ -898,12 +1018,12 @@ function llms() {
   const lines = products.map(p => `- [${H1[p.id]}](${absUrl('/bracelets/' + p.id)}): ${LLMS[p.id]}`);
   return `# Gem Essence
 
-> Gem Essence (${CFG.siteUrl.replace('https://', '')}) sells 12 hand-strung natural crystal bracelets from ${CFG.city} (${CFG.cityAlt}), ${CFG.region}, India. Orders are taken by enquiry on WhatsApp (${CFG.phoneDisplay}) or Instagram DM (${CFG.instagramHandle}). ${CFG.codCopy}. UPI accepted. Delivery across India. ${CFG.braceletSize}. ${CFG.firstOrderPerk} on a first bracelet when you mention ${CFG.firstOrderCode}. Prices are shared in chat, not on the website.
+> Gem Essence (${CFG.siteUrl.replace('https://', '')}) sells ${products.length} hand-strung natural crystal bracelets from ${CFG.city} (${CFG.cityAlt}), ${CFG.region}, India. Orders are taken by enquiry on WhatsApp (${CFG.phoneDisplay}) or Instagram DM (${CFG.instagramHandle}). ${CFG.codCopy}. UPI accepted. Delivery across India. ${CFG.braceletSize}. ${CFG.firstOrderPerk} on a first bracelet when you mention ${CFG.firstOrderCode}. Prices are shared in chat, not on the website.
 
 - Email: ${CFG.email}
 - Service area: ${CFG.city} city (cash on delivery) and PAN India delivery
 - PIN code: ${CFG.postalCode}
-- Crystal meanings on this site are traditional beliefs, not medical claims.
+- Crystal meanings reflect traditional symbolism and personal intentions.
 
 ## Bracelets
 ${lines.join('\n')}
@@ -913,6 +1033,14 @@ ${lines.join('\n')}
 - [Crystal Care Guide](${absUrl('/crystal-care-guide')}): cleansing, charging, what to keep away from water
 - [Crystal bracelets in ${CFG.city}](${absUrl('/crystal-bracelets-chhatrapati-sambhajinagar')}): local ordering and cash on delivery
 - [FAQ](${absUrl('/faq')})
+- [Benefits guide PDF](${absUrl('/downloads/gem-essence-bracelet-benefits-guide.pdf')}): catalog and traditional meanings
+
+## Couple sets
+${COUPLES.map(([a, b]) => `- [${H1[a].replace(' Bracelet', '')} + ${H1[b].replace(' Bracelet', '')}](${absUrl('/bracelets/' + a)}): also see [${H1[b]}](${absUrl('/bracelets/' + b)})`).join('\n')}
+
+## Custom
+- Message bracelets: a word or message to wear or gift. Share the stone, wrist size and design idea on WhatsApp.
+- Rashi bracelets: a design inspired by your rashi. Share the stone, wrist size and design idea on WhatsApp.
 
 ## Optional
 - [Full text for LLMs](${absUrl('/llms-full.txt')})
@@ -926,7 +1054,9 @@ function llmsFull() {
     const f = facts(p);
     return `## ${H1[p.id]}
 URL: ${absUrl('/bracelets/' + p.id)}
-${p.description}
+${p.meaning || p.description}
+How to wear it: ${p.wear || ''}
+Gift idea: ${p.gift || ''}
 Traditionally associated with ${p.association}.
 Also known as: ${alsoKnown(p).join(' · ') || p.stone}
 Details: ${p.details}
@@ -934,8 +1064,7 @@ Size: ${CFG.braceletSize}
 Bead size: ${f.bead || 'see details'}
 Cord: ${f.cord}
 Care: ${p.care}
-Benefits:
-${p.benefits.map(b => `- ${b}`).join('\n')}
+${(p.benefits || []).map(b => `- ${b}`).join('\n')}
 `;
   });
   const faq = FAQ.map(([q, a]) => `### ${q}\n${a}`).join('\n\n');

@@ -51,6 +51,8 @@
       }
       track('enquiry_whatsapp', { source: src, item_ids: items, item_count: itemCount(items) });
       try { sessionStorage.setItem('ge_enquired', '1'); } catch (err) { /* ignore */ }
+    } else if (a.hasAttribute('data-catalog-download')) {
+      track('catalog_download', { source: src });
     } else if (/instagram\.com|ig\.me/.test(href)) {
       track('enquiry_instagram', { source: src, item_ids: items });
       try { sessionStorage.setItem('ge_enquired', '1'); } catch (err) { /* ignore */ }

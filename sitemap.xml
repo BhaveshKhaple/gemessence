@@ -3,90 +3,130 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://gemessence.online/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://gemessence.online/bracelets</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://gemessence.online/bracelets/tigers-eye</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://gemessence.online/images/products/tigers-eye.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://gemessence.online/bracelets/pyrite</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://gemessence.online/images/products/pyrite.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://gemessence.online/bracelets/selenite</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://gemessence.online/images/products/selenite.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://gemessence.online/bracelets/howlite</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://gemessence.online/images/products/howlite.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://gemessence.online/bracelets/lapis-lazuli</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://gemessence.online/images/products/lapis-lazuli.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://gemessence.online/bracelets/black-agate</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://gemessence.online/images/products/black-agate.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://gemessence.online/bracelets/sodalite</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://gemessence.online/images/products/sodalite.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://gemessence.online/bracelets/amethyst</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://gemessence.online/images/products/amethyst.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://gemessence.online/bracelets/amazonite</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://gemessence.online/images/products/amazonite.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://gemessence.online/bracelets/seven-chakra</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://gemessence.online/images/products/seven-chakra.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://gemessence.online/bracelets/yellow-calcite</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://gemessence.online/images/products/yellow-calcite.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://gemessence.online/bracelets/carnelian</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://gemessence.online/images/products/carnelian.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://gemessence.online/bracelets/rose-quartz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://gemessence.online/images/products/rose-quartz.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gemessence.online/bracelets/clear-quartz</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://gemessence.online/images/products/clear-quartz.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gemessence.online/bracelets/rhodonite</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://gemessence.online/images/products/rhodonite.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gemessence.online/bracelets/turquoise</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://gemessence.online/images/products/turquoise.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gemessence.online/bracelets/green-aventurine</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://gemessence.online/images/products/green-aventurine.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gemessence.online/bracelets/moonstone</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://gemessence.online/images/products/moonstone.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gemessence.online/bracelets/rainbow-moonstone</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://gemessence.online/images/products/rainbow-moonstone.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gemessence.online/bracelets/chrysocolla</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://gemessence.online/images/products/chrysocolla.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://gemessence.online/crystal-bracelets-chhatrapati-sambhajinagar</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://gemessence.online/find-your-crystal</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://gemessence.online/crystal-care-guide</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://gemessence.online/faq</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://gemessence.online/privacy</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>

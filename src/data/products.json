@@ -1,16 +1,16 @@
 [
   {
     "id": "tigers-eye",
-    "name": "Tiger's Eye bracelet",
+    "name": "Tiger's Eye Bracelet",
     "stone": "Tiger's Eye",
     "aka": "",
-    "intention": "Energy & Confidence",
+    "intention": "Courage & confidence",
     "tags": [
       "energy",
       "protection"
     ],
-    "keywords": "Confidence · Focus · Grounding",
-    "description": "Natural tiger's eye bracelet with 8mm beads. Traditionally associated with confidence, focus and grounding.",
+    "keywords": "Courage & confidence",
+    "description": "Tiger Eye is associated with confidence, courage and leadership. It can serve as a reminder to speak up when it matters.",
     "benefits": [
       "Confidence and self-trust",
       "Mental focus",
@@ -62,12 +62,15 @@
     ],
     "aka_hi": "टाइगर आई",
     "aka_mr": "टायगर आय",
-    "association": "confidence, focus and grounding",
-    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle ways to cleanse it. Roll it on and off, and take it off before bathing, swimming, the gym, or sleep."
+    "association": "courage and confidence",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle ways to cleanse it. Roll it on and off, and take it off before bathing, swimming, the gym, or sleep.",
+    "meaning": "Tiger Eye is associated with confidence, courage and leadership. It can serve as a reminder to speak up when it matters.",
+    "wear": "Golden-brown bands sit well with tan, olive or black. Rose Quartz softens the look when paired together.",
+    "gift": "A thoughtful gift for a new role, a big presentation or a personal milestone."
   },
   {
     "id": "pyrite",
-    "name": "Pyrite stone bracelet",
+    "name": "Pyrite Bracelet",
     "stone": "Pyrite",
     "aka": "Fool's Gold",
     "intention": "Wealth & Abundance",
@@ -75,7 +78,7 @@
       "wealth",
       "energy"
     ],
-    "keywords": "Abundance · Vitality · Focus",
+    "keywords": "Wealth & Abundance",
     "description": "Natural pyrite bracelet, also called fool's gold, on a nylon cord. Traditionally associated with abundance and drive.",
     "benefits": [
       "Abundance and prosperity",
@@ -110,18 +113,21 @@
     "aka_hi": "पायराइट",
     "aka_mr": "पायराइट",
     "association": "abundance and drive",
-    "care": "Never put pyrite in water — it can rust. Keep it dry and wipe with a soft cloth. Moonlight, incense smoke, or sound can be used to cleanse it. This bracelet is strung on a nylon cord. Take it off before the gym or sleep."
+    "care": "Never put pyrite in water — it can rust. Keep it dry and wipe with a soft cloth. Moonlight, incense smoke, or sound can be used to cleanse it. This bracelet is strung on a nylon cord. Take it off before the gym or sleep.",
+    "meaning": "Natural pyrite bracelet, also called fool's gold, on a nylon cord. Traditionally associated with abundance and drive.",
+    "wear": "It is strung on a nylon cord and is a free size (stretchable). Roll it on and off. Keep pyrite out of water.",
+    "gift": "Tell us on WhatsApp if it is a gift. Gift wrapping available."
   },
   {
     "id": "selenite",
-    "name": "Selenite stone bracelet",
+    "name": "Selenite Bracelet",
     "stone": "Selenite",
     "aka": "",
     "intention": "Spiritual & Cleansing",
     "tags": [
       "spiritual"
     ],
-    "keywords": "Cleansing · Clarity · Calm",
+    "keywords": "Spiritual & Cleansing",
     "description": "Natural selenite bracelet. Traditionally associated with spiritual cleansing and clarity.",
     "benefits": [
       "Clearing stagnant energy, in traditional belief",
@@ -166,20 +172,23 @@
     "aka_hi": "सेलेनाइट",
     "aka_mr": "सेलेनाइट",
     "association": "spiritual cleansing and clarity",
-    "care": "Never put selenite in water — it can dissolve. Use moonlight, incense smoke, or sound, and keep it dry. Take it off before bathing or swimming."
+    "care": "Never put selenite in water — it can dissolve. Use moonlight, incense smoke, or sound, and keep it dry. Take it off before bathing or swimming.",
+    "meaning": "Natural selenite bracelet. Traditionally associated with spiritual cleansing and clarity.",
+    "wear": "It is a free size (stretchable). Keep selenite out of water. Moonlight, incense smoke or sound can be used to cleanse it.",
+    "gift": "Tell us on WhatsApp if it is a gift. Gift wrapping available."
   },
   {
     "id": "howlite",
-    "name": "Howlite bracelet",
+    "name": "Howlite Bracelet",
     "stone": "Howlite",
     "aka": "",
-    "intention": "Calm & Peace",
+    "intention": "Patience & peace",
     "tags": [
       "calm",
       "spiritual"
     ],
-    "keywords": "Calm · Awareness · Creativity",
-    "description": "Natural howlite bracelet. Traditionally associated with calm, awareness and creativity.",
+    "keywords": "Patience & peace",
+    "description": "Howlite is associated with patience and a peaceful mindset. It can mark an intention to take things one step at a time.",
     "benefits": [
       "A calmer mind",
       "Awareness",
@@ -211,21 +220,24 @@
     ],
     "aka_hi": "हाउलाइट",
     "aka_mr": "हाउलाइट",
-    "association": "calm and a quieter mind",
-    "care": "A wipe with a soft dry cloth is enough. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Roll it on and off, and take it off before bathing, the gym, or sleep."
+    "association": "patience and peace",
+    "care": "A wipe with a soft dry cloth is enough. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Roll it on and off, and take it off before bathing, the gym, or sleep.",
+    "meaning": "Howlite is associated with patience and a peaceful mindset. It can mark an intention to take things one step at a time.",
+    "wear": "Soft white and grey go with almost any colour. Wear it with Amethyst for a white-and-purple pairing.",
+    "gift": "A small reminder to take your time when life gets busy."
   },
   {
     "id": "lapis-lazuli",
-    "name": "Lapis Lazuli bracelet",
+    "name": "Lapis Lazuli Bracelet",
     "stone": "Lapis Lazuli",
     "aka": "Lajward",
-    "intention": "Intuition & Expression",
+    "intention": "Truth & self-expression",
     "tags": [
       "healing",
       "spiritual"
     ],
-    "keywords": "Intuition · Honesty · Communication",
-    "description": "Natural lapis lazuli bracelet, also called lajward. Traditionally associated with intuition, honesty and expression.",
+    "keywords": "Truth & self-expression",
+    "description": "Lapis Lazuli is associated with truth and self-expression. Choose it as a reminder to share your ideas in your own voice.",
     "benefits": [
       "Intuition and inner wisdom",
       "Creativity and self-expression",
@@ -256,21 +268,24 @@
     ],
     "aka_hi": "लाजवर्द",
     "aka_mr": "लाजवर्द",
-    "association": "intuition and expression",
-    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate suit this stone. Take it off before bathing, the gym, or sleep."
+    "association": "truth and self-expression",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate suit this stone. Take it off before bathing, the gym, or sleep.",
+    "meaning": "Lapis Lazuli is associated with truth and self-expression. Choose it as a reminder to share your ideas in your own voice.",
+    "wear": "Deep blue makes a dressier accent with ivory, black and gold-toned pieces.",
+    "gift": "A gift for a creative milestone."
   },
   {
     "id": "black-agate",
-    "name": "Black Agate bracelet",
+    "name": "Black Agate (Hakik Sulemani) Bracelet",
     "stone": "Black Agate",
     "aka": "Hakik Sulemani",
-    "intention": "Protection",
+    "intention": "Grounding & strength",
     "tags": [
       "protection",
       "wealth"
     ],
-    "keywords": "Protection · Willpower · Inner peace",
-    "description": "Natural black agate bracelet, also known as hakik sulemani. Traditionally associated with protection and willpower.",
+    "keywords": "Grounding & strength",
+    "description": "Sulemani Hakik is worn as a symbol of grounding, strength and protection. Its meaning makes it a personal keepsake.",
     "benefits": [
       "Protection, in traditional belief",
       "A sense of safety",
@@ -321,21 +336,24 @@
     ],
     "aka_hi": "हकीक / सुलेमानी हकीक",
     "aka_mr": "सुलेमानी हकीक",
-    "association": "protection and willpower",
-    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Take it off before bathing, the gym, or sleep."
+    "association": "grounding and strength",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Take it off before bathing, the gym, or sleep.",
+    "meaning": "Sulemani Hakik is worn as a symbol of grounding, strength and protection. Its meaning makes it a personal keepsake.",
+    "wear": "Deep, dark tones make a simple everyday piece. Pair it with Clear Quartz for a light-and-dark combination.",
+    "gift": "A meaningful gift for a friend starting a new chapter."
   },
   {
     "id": "sodalite",
-    "name": "Sodalite bracelet",
+    "name": "Sodalite Bracelet",
     "stone": "Sodalite",
     "aka": "",
-    "intention": "Calm & Peace",
+    "intention": "Honest communication",
     "tags": [
       "calm",
       "healing"
     ],
-    "keywords": "Harmony · Insight · Communication",
-    "description": "Natural sodalite bracelet. Traditionally associated with calm, clear thinking and communication.",
+    "keywords": "Honest communication",
+    "description": "Sodalite is associated with openness and honest conversation. It can remind you to say what you mean with care.",
     "benefits": [
       "Calm and self-trust",
       "Clear thinking",
@@ -368,23 +386,28 @@
     ],
     "aka_hi": "सोडालाइट",
     "aka_mr": "सोडालाइट",
-    "association": "calm and clear thinking",
-    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Take it off before bathing, the gym, or sleep."
+    "association": "honest communication",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Take it off before bathing, the gym, or sleep.",
+    "meaning": "Sodalite is associated with openness and honest conversation. It can remind you to say what you mean with care.",
+    "wear": "Denim-blue tones fit casual outfits and look natural next to white or grey.",
+    "pairsWith": "Turquoise",
+    "pairsHref": "/bracelets/turquoise",
+    "gift": "A gift for someone who values saying what they mean."
   },
   {
     "id": "amethyst",
-    "name": "Amethyst bracelet",
+    "name": "Amethyst Bracelet",
     "stone": "Amethyst",
     "aka": "Jamunia",
-    "intention": "Calm & Peace",
+    "intention": "Calm & intuition",
     "tags": [
       "calm",
       "spiritual",
       "healing",
       "protection"
     ],
-    "keywords": "Calm · Sleep · Intuition",
-    "description": "Natural amethyst bracelet, also called jamunia. Traditionally associated with calm, clearer thinking and restful sleep.",
+    "keywords": "Calm & intuition",
+    "description": "Amethyst is associated with quiet reflection and intuition. Wear it as a reminder to make time for yourself.",
     "benefits": [
       "Calm and rest",
       "Intuition",
@@ -427,12 +450,15 @@
     ],
     "aka_hi": "अमेथिस्ट / जमुनिया",
     "aka_mr": "अमेथिस्ट",
-    "association": "calm, clearer thinking and restful sleep",
-    "care": "Go easy on long, direct sun — the colour can fade. A soft dry cloth is enough, and moonlight is a gentle cleanse. Take it off before bathing, the gym, or sleep."
+    "association": "calm and intuition",
+    "care": "Go easy on long, direct sun — the colour can fade. A soft dry cloth is enough, and moonlight is a gentle cleanse. Take it off before bathing, the gym, or sleep.",
+    "meaning": "Amethyst is associated with quiet reflection and intuition. Wear it as a reminder to make time for yourself.",
+    "wear": "Purple beads stand out against cream, grey or black. Pair it with white Howlite for contrast.",
+    "gift": "A gift for someone who values a quiet moment in a busy day."
   },
   {
     "id": "amazonite",
-    "name": "Amazonite bracelet",
+    "name": "Amazonite Bracelet",
     "stone": "Amazonite",
     "aka": "",
     "intention": "Wealth & Abundance",
@@ -441,7 +467,7 @@
       "healing",
       "calm"
     ],
-    "keywords": "Confidence · Abundance · Calm",
+    "keywords": "Wealth & Abundance",
     "description": "Natural amazonite bracelet. Traditionally associated with luck, abundance and calm.",
     "benefits": [
       "Confidence",
@@ -475,28 +501,31 @@
     "aka_hi": "अमेज़ोनाइट",
     "aka_mr": "अमेझोनाइट",
     "association": "luck and abundance",
-    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Take it off before bathing, the gym, or sleep."
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Take it off before bathing, the gym, or sleep.",
+    "meaning": "Natural amazonite bracelet. Traditionally associated with luck, abundance and calm.",
+    "wear": "It is a free size (stretchable). Roll it on and off, and take it off before bathing, the gym or sleep.",
+    "gift": "Tell us on WhatsApp if it is a gift. Gift wrapping available."
   },
   {
     "id": "seven-chakra",
-    "name": "7 Chakra bracelet",
+    "name": "7 Chakra Bracelet",
     "stone": "7 Chakra",
     "aka": "",
-    "intention": "Chakra",
+    "intention": "Balance & alignment",
     "tags": [
       "chakra",
       "spiritual",
       "energy"
     ],
-    "keywords": "Balance · Harmony · Energy",
-    "description": "Natural seven-chakra bracelet with carnelian, citrine, green aventurine, sodalite, hematite, amethyst, lapis lazuli and red jasper. The inner span is 2.5 inches. Traditionally associated with overall balance.",
+    "keywords": "Balance & alignment",
+    "description": "Inspired by the seven chakras, this design brings their colours together as symbols of balance and alignment. The stones are Red Jasper, Carnelian, Citrine, Green Aventurine, Lapis Lazuli, Amethyst and Hematite.",
     "benefits": [
       "Balance and harmony",
       "A lifted mood",
       "Focus",
       "A companion for meditation"
     ],
-    "details": "Natural stones · 2.5-inch inner span · stretchable elastic",
+    "details": "Natural stones · Red Jasper, Carnelian, Citrine, Green Aventurine, Lapis Lazuli, Amethyst and Hematite · 2.5-inch inner span · stretchable elastic",
     "image": "images/products/seven-chakra.webp",
     "imageJpg": "images/products/seven-chakra.jpg",
     "alt": "7 Chakra bracelet of multicoloured natural stone beads on white",
@@ -531,21 +560,24 @@
     ],
     "aka_hi": "7 चक्र / सात चक्र ब्रेसलेट",
     "aka_mr": "७ चक्र ब्रेसलेट",
-    "association": "overall balance",
-    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. The inner span is 2.5 inches and the cord is stretchable. Take it off before bathing, the gym, or sleep."
+    "association": "balance and alignment",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. The inner span is 2.5 inches and the cord is stretchable. Take it off before bathing, the gym, or sleep.",
+    "meaning": "Inspired by the seven chakras, this design brings their colours together as symbols of balance and alignment.",
+    "wear": "The multicolour beads add contrast to a plain outfit. Let it stand alone or pair it with a plain bracelet.",
+    "gift": "Tell us on WhatsApp if it is a gift. Gift wrapping available."
   },
   {
     "id": "yellow-calcite",
-    "name": "Calcite bracelet",
+    "name": "Yellow Calcite Bracelet",
     "stone": "Yellow Calcite",
     "aka": "",
-    "intention": "Energy & Confidence",
+    "intention": "A symbol of positivity",
     "tags": [
       "energy",
       "wealth"
     ],
-    "keywords": "Confidence · Clarity · Optimism",
-    "description": "Natural yellow calcite bracelet. Traditionally associated with energy, optimism and motivation.",
+    "keywords": "A symbol of positivity",
+    "description": "The warm colour of this Calcite design can serve as a personal reminder to look for the good in everyday moments.",
     "benefits": [
       "Optimism and confidence",
       "Mental clarity",
@@ -575,21 +607,24 @@
     ],
     "aka_hi": "पीला कैल्साइट",
     "aka_mr": "पिवळा कॅल्साइट",
-    "association": "energy and motivation",
-    "care": "Wipe with a soft dry cloth. Go easy on long, direct sun so the colour stays even. Moonlight, incense smoke, or sound can be used to cleanse it. Take it off before bathing, the gym, or sleep."
+    "association": "positivity",
+    "care": "Wipe with a soft dry cloth. Go easy on long, direct sun so the colour stays even. Moonlight, incense smoke, or sound can be used to cleanse it. Take it off before bathing, the gym, or sleep.",
+    "meaning": "The warm colour of this Calcite design can serve as a personal reminder to look for the good in everyday moments.",
+    "wear": "Soft golden tones pair well with cream, tan or brown and can warm up an everyday stack.",
+    "gift": "A cheerful gift for someone who likes soft, warm colours."
   },
   {
     "id": "carnelian",
-    "name": "Carnelian bracelet",
+    "name": "Carnelian Bracelet",
     "stone": "Carnelian",
     "aka": "Aqeeq",
-    "intention": "Energy & Confidence",
+    "intention": "Creativity & drive",
     "tags": [
       "energy",
       "healing"
     ],
-    "keywords": "Confidence · Vitality · Creativity",
-    "description": "Natural carnelian bracelet of reddish-orange beads, also called aqeeq. Traditionally associated with vitality, courage and creativity.",
+    "keywords": "Creativity & drive",
+    "description": "Carnelian is associated with creativity, motivation and courage. Wear it as a reminder to make a start on an idea.",
     "benefits": [
       "Confidence and vitality",
       "Creativity",
@@ -637,7 +672,341 @@
     ],
     "aka_hi": "अकीक",
     "aka_mr": "अकीक",
-    "association": "vitality, courage and creativity",
-    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Take it off before bathing, the gym, or sleep."
+    "association": "creativity and drive",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle cleanses. Take it off before bathing, the gym, or sleep.",
+    "meaning": "Carnelian is associated with creativity, motivation and courage. Wear it as a reminder to make a start on an idea.",
+    "wear": "Orange-red beads add colour to denim, brown leather or warm neutrals. Pair it with Rhodonite for a warmer look.",
+    "gift": "A gift for someone starting a creative project or trying something new."
+  },
+  {
+    "id": "rose-quartz",
+    "name": "Rose Quartz Bracelet",
+    "stone": "Rose Quartz",
+    "aka": "",
+    "intention": "Love & affection",
+    "tags": [
+      "calm"
+    ],
+    "keywords": "Love & affection",
+    "association": "love and affection",
+    "meaning": "Rose Quartz symbolizes affection and self-kindness. Wear it as a reminder to care for yourself and others.",
+    "wear": "Blush-pink tones work with ivory, light grey and gold-toned accessories.",
+    "pairsWith": "Tiger's Eye",
+    "pairsHref": "/bracelets/tigers-eye",
+    "gift": "A gift for someone you want to show affection and kindness.",
+    "description": "Rose Quartz symbolizes affection and self-kindness. Wear it as a reminder to care for yourself and others.",
+    "details": "Natural stone · free size (stretchable)",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle ways to cleanse it. Roll it on and off, and take it off before bathing, swimming, the gym, or sleep.",
+    "image": "images/products/rose-quartz.webp",
+    "imageJpg": "images/products/rose-quartz.jpg",
+    "alt": "Rose Quartz bracelet of blush-pink beads, from the Gem Essence benefits guide",
+    "imageWidth": 1200,
+    "imageHeight": 800,
+    "srcWidths": [
+      480,
+      800
+    ],
+    "gallery": [
+      {
+        "image": "images/products/rose-quartz.webp",
+        "imageJpg": "images/products/rose-quartz.jpg",
+        "alt": "Rose Quartz bracelet of blush-pink beads, from the Gem Essence benefits guide",
+        "imageWidth": 1200,
+        "imageHeight": 800,
+        "srcWidths": [
+          480,
+          800
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clear-quartz",
+    "name": "Clear Quartz Bracelet",
+    "stone": "Clear Quartz",
+    "aka": "",
+    "intention": "Clarity & positivity",
+    "tags": [
+      "spiritual"
+    ],
+    "keywords": "Clarity & positivity",
+    "association": "clarity and positivity",
+    "meaning": "Clear Quartz is associated with clarity and a positive outlook. Wear it as a prompt to come back to what matters to you.",
+    "wear": "Its colourless look slips easily into a stack of brighter stones.",
+    "pairsWith": "Sulemani Hakik (Black Agate)",
+    "pairsHref": "/bracelets/black-agate",
+    "gift": "A gift for someone who likes a clear, easy piece to wear with other stones.",
+    "description": "Clear Quartz is associated with clarity and a positive outlook. Wear it as a prompt to come back to what matters to you.",
+    "details": "Natural stone · free size (stretchable)",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle ways to cleanse it. Roll it on and off, and take it off before bathing, swimming, the gym, or sleep.",
+    "image": "images/products/clear-quartz.webp",
+    "imageJpg": "images/products/clear-quartz.jpg",
+    "alt": "Clear Quartz bracelet of colourless beads, from the Gem Essence benefits guide",
+    "imageWidth": 1200,
+    "imageHeight": 800,
+    "srcWidths": [
+      480,
+      800
+    ],
+    "gallery": [
+      {
+        "image": "images/products/clear-quartz.webp",
+        "imageJpg": "images/products/clear-quartz.jpg",
+        "alt": "Clear Quartz bracelet of colourless beads, from the Gem Essence benefits guide",
+        "imageWidth": 1200,
+        "imageHeight": 800,
+        "srcWidths": [
+          480,
+          800
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rhodonite",
+    "name": "Rhodonite Bracelet",
+    "stone": "Rhodonite",
+    "aka": "",
+    "intention": "Compassion & care",
+    "tags": [
+      "calm"
+    ],
+    "keywords": "Compassion & care",
+    "association": "compassion and care",
+    "meaning": "Rhodonite is associated with compassion and understanding. Choose it as a reminder to approach difficult moments with kindness.",
+    "wear": "Dusky pink and dark markings make it an accent with charcoal, rose or cream clothing.",
+    "gift": "A friendship gift or a small way to show someone you are thinking of them.",
+    "description": "Rhodonite is associated with compassion and understanding. Choose it as a reminder to approach difficult moments with kindness.",
+    "details": "Natural stone · free size (stretchable)",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle ways to cleanse it. Roll it on and off, and take it off before bathing, swimming, the gym, or sleep.",
+    "image": "images/products/rhodonite.webp",
+    "imageJpg": "images/products/rhodonite.jpg",
+    "alt": "Rhodonite bracelet of dusky pink beads with dark markings, from the Gem Essence benefits guide",
+    "imageWidth": 1200,
+    "imageHeight": 800,
+    "srcWidths": [
+      480,
+      800
+    ],
+    "gallery": [
+      {
+        "image": "images/products/rhodonite.webp",
+        "imageJpg": "images/products/rhodonite.jpg",
+        "alt": "Rhodonite bracelet of dusky pink beads with dark markings, from the Gem Essence benefits guide",
+        "imageWidth": 1200,
+        "imageHeight": 800,
+        "srcWidths": [
+          480,
+          800
+        ]
+      }
+    ]
+  },
+  {
+    "id": "turquoise",
+    "name": "Turquoise Bracelet",
+    "stone": "Turquoise",
+    "aka": "",
+    "intention": "Trust & harmony",
+    "tags": [
+      "calm"
+    ],
+    "keywords": "Trust & harmony",
+    "association": "trust and harmony",
+    "meaning": "In our couple collection, Turquoise represents trust and harmony. It can remind you to show up for the people you care about.",
+    "wear": "Blue-green colour stands out against white cotton, beige or warm brown.",
+    "gift": "A colourful gift for someone who usually wears neutrals.",
+    "description": "In our couple collection, Turquoise represents trust and harmony. It can remind you to show up for the people you care about.",
+    "details": "Natural stone · free size (stretchable)",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle ways to cleanse it. Roll it on and off, and take it off before bathing, swimming, the gym, or sleep.",
+    "image": "images/products/turquoise.webp",
+    "imageJpg": "images/products/turquoise.jpg",
+    "alt": "Turquoise bracelet of blue-green beads, from the Gem Essence benefits guide",
+    "imageWidth": 1200,
+    "imageHeight": 800,
+    "srcWidths": [
+      480,
+      800
+    ],
+    "gallery": [
+      {
+        "image": "images/products/turquoise.webp",
+        "imageJpg": "images/products/turquoise.jpg",
+        "alt": "Turquoise bracelet of blue-green beads, from the Gem Essence benefits guide",
+        "imageWidth": 1200,
+        "imageHeight": 800,
+        "srcWidths": [
+          480,
+          800
+        ]
+      }
+    ]
+  },
+  {
+    "id": "green-aventurine",
+    "name": "Green Aventurine Bracelet",
+    "stone": "Green Aventurine",
+    "aka": "",
+    "intention": "Growth & opportunity",
+    "tags": [
+      "wealth",
+      "energy"
+    ],
+    "keywords": "Growth & opportunity",
+    "association": "growth and opportunity",
+    "meaning": "Green Aventurine is associated with growth and new opportunities. Pick it to mark a fresh goal or a change you are looking forward to.",
+    "wear": "Leaf-green tones pair with cream and earth colours. Moonstone adds a lighter contrast.",
+    "gift": "A gift for a new semester, a graduation or a new job.",
+    "description": "Green Aventurine is associated with growth and new opportunities. Pick it to mark a fresh goal or a change you are looking forward to.",
+    "details": "Natural stone · free size (stretchable)",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle ways to cleanse it. Roll it on and off, and take it off before bathing, swimming, the gym, or sleep.",
+    "image": "images/products/green-aventurine.webp",
+    "imageJpg": "images/products/green-aventurine.jpg",
+    "alt": "Green Aventurine bracelet of leaf-green beads, from the Gem Essence benefits guide",
+    "imageWidth": 1200,
+    "imageHeight": 800,
+    "srcWidths": [
+      480,
+      800
+    ],
+    "gallery": [
+      {
+        "image": "images/products/green-aventurine.webp",
+        "imageJpg": "images/products/green-aventurine.jpg",
+        "alt": "Green Aventurine bracelet of leaf-green beads, from the Gem Essence benefits guide",
+        "imageWidth": 1200,
+        "imageHeight": 800,
+        "srcWidths": [
+          480,
+          800
+        ]
+      }
+    ]
+  },
+  {
+    "id": "moonstone",
+    "name": "Moonstone Bracelet",
+    "stone": "Moonstone",
+    "aka": "",
+    "intention": "New beginnings",
+    "tags": [
+      "spiritual",
+      "calm"
+    ],
+    "keywords": "New beginnings",
+    "association": "new beginnings and balance",
+    "meaning": "Moonstone is associated with new beginnings and balance. It can be a keepsake for a change you want to remember.",
+    "wear": "A soft sheen gives the bracelet a subtle accent with cream, beige or navy.",
+    "pairsWith": "Green Aventurine",
+    "pairsHref": "/bracelets/green-aventurine",
+    "gift": "A keepsake for someone beginning something new.",
+    "description": "Moonstone is associated with new beginnings and balance. It can be a keepsake for a change you want to remember.",
+    "details": "Natural stone · free size (stretchable)",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle ways to cleanse it. Roll it on and off, and take it off before bathing, swimming, the gym, or sleep.",
+    "image": "images/products/moonstone.webp",
+    "imageJpg": "images/products/moonstone.jpg",
+    "alt": "Moonstone bracelet with a soft sheen, from the Gem Essence benefits guide",
+    "imageWidth": 1200,
+    "imageHeight": 800,
+    "srcWidths": [
+      480,
+      800
+    ],
+    "gallery": [
+      {
+        "image": "images/products/moonstone.webp",
+        "imageJpg": "images/products/moonstone.jpg",
+        "alt": "Moonstone bracelet with a soft sheen, from the Gem Essence benefits guide",
+        "imageWidth": 1200,
+        "imageHeight": 800,
+        "srcWidths": [
+          480,
+          800
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rainbow-moonstone",
+    "name": "Rainbow Moonstone Bracelet",
+    "stone": "Rainbow Moonstone",
+    "aka": "",
+    "intention": "Connection & balance",
+    "tags": [
+      "spiritual",
+      "chakra"
+    ],
+    "keywords": "Connection & balance",
+    "association": "connection and balance",
+    "meaning": "In our couple collection, Rainbow Moonstone represents connection and mutual understanding.",
+    "wear": "An occasional blue or multicolour flash adds interest to a pale, easy-to-pair bracelet.",
+    "pairsWith": "Chrysocolla",
+    "pairsHref": "/bracelets/chrysocolla",
+    "gift": "A gift for someone you want to stay close to.",
+    "description": "In our couple collection, Rainbow Moonstone represents connection and mutual understanding.",
+    "details": "Natural stone · free size (stretchable)",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle ways to cleanse it. Roll it on and off, and take it off before bathing, swimming, the gym, or sleep.",
+    "image": "images/products/rainbow-moonstone.webp",
+    "imageJpg": "images/products/rainbow-moonstone.jpg",
+    "alt": "Rainbow Moonstone bracelet with a pale flash of colour, from the Gem Essence benefits guide",
+    "imageWidth": 1200,
+    "imageHeight": 800,
+    "srcWidths": [
+      480,
+      800
+    ],
+    "gallery": [
+      {
+        "image": "images/products/rainbow-moonstone.webp",
+        "imageJpg": "images/products/rainbow-moonstone.jpg",
+        "alt": "Rainbow Moonstone bracelet with a pale flash of colour, from the Gem Essence benefits guide",
+        "imageWidth": 1200,
+        "imageHeight": 800,
+        "srcWidths": [
+          480,
+          800
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chrysocolla",
+    "name": "Chrysocolla Bracelet",
+    "stone": "Chrysocolla",
+    "aka": "",
+    "intention": "Calm communication",
+    "tags": [
+      "calm"
+    ],
+    "keywords": "Calm communication",
+    "association": "calm communication",
+    "meaning": "In our couple collection, Chrysocolla represents calm communication and mutual understanding.",
+    "wear": "Teal, green and earthy tones work well with natural fabrics. Rainbow Moonstone adds a light accent.",
+    "gift": "A gift for someone who likes stones with varied patterns.",
+    "description": "In our couple collection, Chrysocolla represents calm communication and mutual understanding.",
+    "details": "Natural stone · free size (stretchable)",
+    "care": "Wipe with a soft dry cloth. Moonlight, incense smoke, sound, or a selenite plate are gentle ways to cleanse it. Roll it on and off, and take it off before bathing, swimming, the gym, or sleep.",
+    "image": "images/products/chrysocolla.webp",
+    "imageJpg": "images/products/chrysocolla.jpg",
+    "alt": "Chrysocolla bracelet of teal and earthy beads, from the Gem Essence benefits guide",
+    "imageWidth": 1200,
+    "imageHeight": 800,
+    "srcWidths": [
+      480,
+      800
+    ],
+    "gallery": [
+      {
+        "image": "images/products/chrysocolla.webp",
+        "imageJpg": "images/products/chrysocolla.jpg",
+        "alt": "Chrysocolla bracelet of teal and earthy beads, from the Gem Essence benefits guide",
+        "imageWidth": 1200,
+        "imageHeight": 800,
+        "srcWidths": [
+          480,
+          800
+        ]
+      }
+    ]
   }
 ]
