@@ -199,6 +199,9 @@ ul { list-style: none; }
   pointer-events: auto;
   transform: translateY(0);
   transition: transform var(--tr-slow), visibility 0s linear 0s;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 .mobile-menu a {
   font-family: 'Cormorant Garamond', serif;
@@ -590,7 +593,11 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--divider); p
   transition: all var(--tr-fast);
 }
 .cart-close:hover { color: var(--gold); background: var(--gold-dim); }
-.cart-items { flex: 1; overflow-y: auto; padding: var(--sp-3); scrollbar-width: thin; scrollbar-color: var(--gold-border) transparent; }
+.cart-items {
+  flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-3);
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y;
+  scrollbar-width: thin; scrollbar-color: var(--gold-border) transparent;
+}
 .cart-empty { text-align: center; padding: 3rem 1rem; color: var(--text-muted); font-size: var(--fs-sm); }
 .cart-empty span { font-size: 2.5rem; display: block; margin-bottom: 1rem; opacity: .4; }
 .cart-item {
@@ -620,14 +627,32 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--divider); p
 .about-img-inner picture { display: contents; }
 .product-dialog {
   width: min(880px, calc(100% - 1.25rem - var(--sal) - var(--sar)));
+  max-height: calc(100vh - var(--sat) - var(--sab) - 1rem);
+  max-height: calc(100dvh - var(--sat) - var(--sab) - 1rem);
   max-height: calc(100svh - var(--sat) - var(--sab) - 1rem);
   margin: auto;
   padding: 0;
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   color: var(--text);
-  overflow: auto;
+  /* The dialog element itself does not scroll. Mobile browsers ignore
+     touch scrolling on <dialog>; the inner .pd-scroll does. */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   overscroll-behavior: contain;
+}
+.pd-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(100vh - var(--sat) - var(--sab) - 1rem);
+  max-height: calc(100dvh - var(--sat) - var(--sab) - 1rem);
+  max-height: calc(100svh - var(--sat) - var(--sab) - 1rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y;
 }
 .product-dialog::backdrop { background: rgba(0,0,0,.72); }
 .pd-close {
@@ -647,7 +672,6 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--divider); p
 }
 body.detail-open {
   overflow: hidden;
-  touch-action: none;
   overscroll-behavior: none;
 }
 .pd-gallery {

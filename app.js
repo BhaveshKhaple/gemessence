@@ -338,8 +338,19 @@ function initFilters() {
   });
 
   $('productsGrid').addEventListener('pointerdown', e => {
-    if (e.target.closest('[data-action="details"]')) lenis?.stop();
+    if (e.target.closest('[data-action="details"]')) holdPageScroll();
   }, { passive: true });
+  const releaseDetails = (e) => {
+    if (!e.target.closest('[data-action="details"]')) return;
+    setTimeout(() => {
+      if (document.body.classList.contains('detail-open') || $('productDialog')?.open) return;
+      scrollCapture = null;
+      document.documentElement.classList.remove('lenis-stopped');
+      lenis?.start();
+    }, 400);
+  };
+  $('productsGrid').addEventListener('pointerup', releaseDetails);
+  $('productsGrid').addEventListener('pointercancel', releaseDetails);
   $('productsGrid').addEventListener('click', e => {
     if (e.target.closest('a')) return;
     const card = e.target.closest('.product-card');
@@ -411,19 +422,30 @@ function updateCartUI() {
 
 let detailOpener = null;
 let scrollLockGen = 0;
+let scrollCapture = null;
 
+/* Read the page position before lenis.stop(). stop() adds .lenis-stopped
+   (overflow:hidden) and then reset() copies scrollTop, which can already be 0. */
+function captureScroll() {
+  if (document.body.classList.contains('detail-open') || scrollCapture != null) return;
+  scrollCapture = window.scrollY || document.documentElement.scrollTop || 0;
+}
+function holdPageScroll() {
+  captureScroll();
+  const y = scrollCapture ?? (window.scrollY || document.documentElement.scrollTop || 0);
+  lenis?.stop();
+  document.documentElement.classList.remove('lenis-stopped');
+  if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+  lenis?.scrollTo(y, { immediate: true, force: true });
+}
 function lockScroll() {
   scrollLockGen += 1;
   if (document.body.classList.contains('detail-open')) return;
-  const y = window.scrollY || document.documentElement.scrollTop || 0;
+  captureScroll();
+  const y = scrollCapture ?? 0;
   document.body.dataset.scrollY = String(y);
   document.body.classList.add('detail-open');
-  lenis?.stop();
-  /* stop() adds .lenis-stopped (overflow:hidden), which can zero scrollTop
-     and then reset() stores 0. Drop the class and put the position back. */
-  document.documentElement.classList.remove('lenis-stopped');
-  window.scrollTo(0, y);
-  lenis?.scrollTo(y, { immediate: true, force: true });
+  holdPageScroll();
 }
 function pinScroll(y) {
   if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
@@ -447,7 +469,10 @@ function unlockScroll() {
       pin();
       setTimeout(() => {
         pin();
-        if (gen === scrollLockGen) lenis?.start();
+        if (gen === scrollLockGen) {
+          scrollCapture = null;
+          lenis?.start();
+        }
       }, 50);
     });
   });
@@ -487,7 +512,7 @@ function openDetail(id, opener) {
     </figure>`;
   const gallery = shots.length < 2
     ? `<div class="pd-photo">${shotHTML(shots[0])}</div>`
-    : `<div class="pd-gallery" data-lenis-prevent tabindex="0" aria-roledescription="carousel" aria-label="Photos of ${esc(p.name)}">
+    : `<div class="pd-gallery" data-lenis-prevent data-lenis-prevent-touch data-lenis-prevent-wheel tabindex="0" aria-roledescription="carousel" aria-label="Photos of ${esc(p.name)}">
         <div class="pd-track">${shots.map(shotHTML).join('')}</div>
       </div>
       <div class="pd-dots" role="tablist" aria-label="Photo list">
@@ -495,6 +520,7 @@ function openDetail(id, opener) {
       </div>`;
   dlg.innerHTML = `
     <button class="pd-close" type="button" data-close-detail aria-label="Close details">✕</button>
+    <div class="pd-scroll" data-lenis-prevent data-lenis-prevent-touch data-lenis-prevent-wheel>
     <div class="pd-grid">
       <div class="pd-photos">${gallery}</div>
       <div class="pd-copy">
@@ -515,6 +541,7 @@ function openDetail(id, opener) {
           <button class="card-cta" type="button" data-detail-add="${esc(p.id)}">Add to enquiry list</button>
         </div>
       </div>
+    </div>
     </div>
   `;
   const scroller = dlg.querySelector('.pd-gallery');
