@@ -180,13 +180,24 @@ address { font-style: normal; line-height: 1.7; }
   background: #075E54; color: #fff; display: grid; place-items: center;
   text-decoration: none; font-weight: 700; box-shadow: 0 4px 18px rgba(7, 94, 84, .35);
 }
-.couple-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
-.couple-card {
-  border: 1px solid var(--line); background: rgba(16, 20, 42, .55);
-  padding: 1rem 1.1rem;
+.couple-grid {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch;
+  gap: .75rem; max-width: 876px; margin-inline: auto;
 }
-.couple-card h3 { margin-top: 0; }
+.couple-card {
+  display: flex; flex-direction: column; align-items: stretch;
+  flex: 0 0 210px; width: 210px; max-width: 100%; box-sizing: border-box;
+  border: 1px solid var(--line); background: rgba(16, 20, 42, .55);
+  padding: 1.15rem 1.15rem 1.15rem;
+}
+.couple-card h3 { margin: 0 0 .45rem; line-height: 1.2; }
+.couple-card p { margin: 0 0 1rem; flex: 1 1 auto; }
 .couple-card a { color: var(--gold-light); }
+.couple-card .btn-wa-order { color: #fff; margin-top: auto; width: 100%; }
+@media (max-width: 700px) {
+  .couple-grid { max-width: none; }
+  .couple-card { flex-basis: 100%; width: 100%; }
+}
 .nav-catalog { color: var(--gold-light) !important; }
 .toast {
   position: fixed; z-index: 70; left: 50%; bottom: calc(5.5rem + var(--sab));

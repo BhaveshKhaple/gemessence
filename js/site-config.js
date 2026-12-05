@@ -16,14 +16,12 @@ window.GE_CONFIG = {
   region: 'Maharashtra',
   country: 'IN',
   postalCode: '431001',
-  /* OWNER: add area names here when you want them listed.
-     While this array is empty the site says cash on delivery is available
-     in Chhatrapati Sambhajinagar and does not name areas. */
+  /* Optional neighbourhood names. Delivery copy stays pan-India either way. */
   codAreas: [],
-  codCopy: 'Cash on delivery available in Chhatrapati Sambhajinagar',
+  codCopy: 'Delivery across India',
   braceletSize: 'Free size (stretchable)',
   upiAccepted: true,
-  paymentAccepted: 'UPI, Cash on delivery (Chhatrapati Sambhajinagar)',
+  paymentAccepted: 'UPI',
   firstOrderPerk: 'Gift wrapping available',
   firstOrderCode: 'FIRST CRYSTAL',
   noticeVersion: '2026-11-v1',

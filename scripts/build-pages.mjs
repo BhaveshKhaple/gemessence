@@ -173,12 +173,12 @@ function catalogLink(source) {
 
 function coupleCards() {
   return COUPLES.map(([a, b, line]) => {
-    const waText = `Hello Gem Essence!\n\nI would like to enquire about the couple set: ${H1[a]} and ${H1[b]}.\n\n${CFG.braceletSize}. ${CFG.codCopy}.\n\nThank you!`;
+    const waText = `Hello Gem Essence!\n\nI have an enquiry about the couple set: ${H1[a]} and ${H1[b]}.\n\n${CFG.braceletSize}. Please share availability and details.\n\nThank you!`;
     return `<article class="couple-card">
       <p class="eyebrow">Couple set</p>
       <h3><a href="/bracelets/${a}">${esc(H1[a].replace(' Bracelet', ''))}</a> + <a href="/bracelets/${b}">${esc(H1[b].replace(' Bracelet', ''))}</a></h3>
       <p>${esc(line)}</p>
-      <a class="btn-wa-order" data-source="couple" data-items="${a},${b}" href="${wa(waText)}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      <a class="btn-wa-order" data-source="couple" data-items="${a},${b}" href="${wa(waText)}" target="_blank" rel="noopener">Enquiry on WhatsApp</a>
     </article>`;
   }).join('');
 }
@@ -213,8 +213,8 @@ function capsule(p) {
   const made = f.bead
     ? `with ${f.bead} beads on a ${f.nylon ? 'nylon' : 'stretch'} cord, `
     : f.span ? `with a ${f.span}, ` : '';
-  let text = `A natural ${p.stone.toLowerCase()} bracelet${aka} ${made}hand-strung in ${CFG.city} (${CFG.cityAlt}). It is a ${CFG.braceletSize.toLowerCase()}. Order on WhatsApp at ${CFG.phoneDisplay}, pay by UPI or cash on delivery in the city, or ask for delivery across India.`;
-  if (text.trim().split(/\s+/).length < 40) text += ' We confirm availability in the WhatsApp chat.';
+  let text = `A natural ${p.stone.toLowerCase()} bracelet${aka} ${made}hand-strung in ${CFG.city} (${CFG.cityAlt}). It is a ${CFG.braceletSize.toLowerCase()}. Order on WhatsApp at ${CFG.phoneDisplay}. UPI is accepted. We deliver across India.`;
+  if (text.trim().split(/\s+/).length < 40) text += ' Message us on WhatsApp and we will share availability and the details.';
   return text;
 }
 
@@ -234,7 +234,7 @@ function wa(text) {
 
 function productMessage(p) {
   const aka = p.aka ? ` (${p.aka})` : '';
-  return `Hello Gem Essence!\n\nI would like to order the ${p.name}${aka}.\n\n${CFG.braceletSize}. ${CFG.codCopy}. ${CFG.firstOrderPerk} — mention ${CFG.firstOrderCode} if this is my first bracelet.\n\nThank you!`;
+  return `Hello Gem Essence!\n\nI have an enquiry about the ${p.name}${aka}.\n\n${CFG.braceletSize}. Please share availability and details.\n\nThank you!`;
 }
 
 function jsonScript(obj) {
@@ -316,7 +316,7 @@ function storeNode() {
     parentOrganization: { '@id': absUrl('/#org') },
     telephone: CFG.phoneDisplay,
     email: CFG.email,
-    description: `Hand-strung natural crystal bracelets from ${CFG.city} (${CFG.cityAlt}). Order by WhatsApp or Instagram. UPI accepted. ${CFG.codCopy}. Delivery across India.`,
+    description: `Hand-strung natural crystal bracelets from ${CFG.city} (${CFG.cityAlt}). Order by WhatsApp or Instagram. UPI accepted. ${CFG.codCopy}.`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: CFG.city,
@@ -416,7 +416,7 @@ ${opts.offer === false ? '' : offerStrip()}
     <a href="/crystal-bracelets-chhatrapati-sambhajinagar">Sambhajinagar</a>
     <a href="/faq">FAQ</a>
     ${catalogLink('nav')}
-    <a href="${wa('Hello Gem Essence! I would like to enquire about a bracelet.')}" data-source="nav" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="${wa('Hello Gem Essence!\n\nI have an enquiry about a bracelet.\n\nPlease share availability and details.\n\nThank you!')}" data-source="nav" target="_blank" rel="noopener">WhatsApp</a>
   </nav>
 </header>
 <main id="main" class="wrap">`;
@@ -444,7 +444,7 @@ function footer() {
   <div class="footer-grid">
     <div>
       <a class="logo" href="/">Gemessence</a>
-      <p>Natural crystal bracelets from ${esc(CFG.city)} (${esc(CFG.cityAlt)}). UPI accepted. ${esc(CFG.codCopy)}.</p>
+      <p>Natural crystal bracelets from ${esc(CFG.city)} (${esc(CFG.cityAlt)}). UPI accepted. Delivery across India.</p>
     </div>
     <div>
       <h2>Explore</h2>
@@ -459,11 +459,11 @@ function footer() {
     <div>
       <h2>Contact</h2>
       <ul>
-        <li><a data-source="nav" href="${wa('Hello Gem Essence! I would like to enquire about a bracelet.')}" target="_blank" rel="noopener">${esc(CFG.phoneDisplay)}</a></li>
+        <li><a data-source="nav" href="${wa('Hello Gem Essence!\n\nI have an enquiry about a bracelet.\n\nPlease share availability and details.\n\nThank you!')}" target="_blank" rel="noopener">${esc(CFG.phoneDisplay)}</a></li>
         <li><a data-source="nav" href="${CFG.instagram}" target="_blank" rel="noopener">Instagram ${esc(CFG.instagramHandle)}</a></li>
         <li><a href="mailto:${CFG.email}">${esc(CFG.email)}</a></li>
         <li>${esc(CFG.city)} (${esc(CFG.cityAlt)}), ${esc(CFG.region)} ${esc(CFG.postalCode)}, India</li>
-        <li>UPI accepted · ${esc(CFG.codCopy)}</li>
+        <li>UPI accepted · Delivery across India</li>
         <li><a href="/privacy">Privacy notice</a></li>
         <li><button type="button" data-privacy-choices>Privacy choices</button></li>
         ${review ? `<li>${review}</li>` : ''}
@@ -515,7 +515,7 @@ function productFaqs(p) {
     : `${p.care} See the Crystal Care Guide for moonlight, incense, sound and a selenite plate.`;
   return [
     [`Is this ${p.stone} bracelet made of natural stone?`, `Yes. This bracelet uses natural stone beads, hand-strung in ${CFG.city}.`],
-    [`How do I order the ${p.stone} bracelet?`, `Tap Order on WhatsApp on this page, or DM ${CFG.instagramHandle} on Instagram. We confirm availability and delivery in the chat. UPI is accepted, and cash on delivery is available in ${CFG.city}.`],
+    [`How do I order the ${p.stone} bracelet?`, `Tap Order on WhatsApp on this page, or DM ${CFG.instagramHandle} on Instagram. We confirm availability and delivery in the chat. UPI is accepted. We deliver across India.`],
     ['What size will fit me?', size],
     [`How do I cleanse this ${p.stone} bracelet?`, water]
   ];
@@ -698,7 +698,7 @@ function collectionPage() {
       }
     ]
   };
-  const desc = `${products.length} natural crystal bracelets hand-strung in ${CFG.city}. ${CFG.braceletSize}. Order on WhatsApp. UPI or cash on delivery in the city. Delivery across India.`;
+  const desc = `${products.length} natural crystal bracelets hand-strung in ${CFG.city}. ${CFG.braceletSize}. Order on WhatsApp. UPI accepted. Delivery across India.`;
   return `${shellOpen({
     title: 'Natural Crystal Bracelets · Gem Essence',
     description: desc,
@@ -709,7 +709,7 @@ function collectionPage() {
   ${crumbHtml([{ name: 'Home', url: '/' }, { name: 'Bracelets' }])}
   <p class="eyebrow">The collection</p>
   <h1>Natural crystal bracelets</h1>
-  <p class="capsule">Gem Essence hand-strings ${products.length} natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}). Each one is a ${esc(CFG.braceletSize.toLowerCase())}. Order on WhatsApp at ${esc(CFG.phoneDisplay)}, pay by UPI or cash on delivery in the city, or ask for delivery across India.</p>
+  <p class="capsule">Gem Essence hand-strings ${products.length} natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}). Each one is a ${esc(CFG.braceletSize.toLowerCase())}. Order on WhatsApp at ${esc(CFG.phoneDisplay)}. UPI is accepted. We deliver across India.</p>
   <p>${catalogLink('collection')}</p>
   <div class="chips" role="group" aria-label="Filter by intention">
     ${FILTERS.map(([id, label], i) => `<button type="button" data-chip="${id}" aria-pressed="${i === 0 ? 'true' : 'false'}" class="${i === 0 ? 'active' : ''}">${label}</button>`).join('')}
@@ -722,15 +722,15 @@ function collectionPage() {
 const FAQ = [
   ['Are Gem Essence bracelets made of natural stones?', `Yes. Every bracelet uses natural stone beads, hand-strung in ${CFG.city}.`],
   ['How do I order?', `Tap Order on WhatsApp on any bracelet, or DM us on Instagram ${CFG.instagramHandle}. We confirm availability, the free size and delivery in the chat.`],
-  ['Do you offer cash on delivery?', `${CFG.codCopy}. We also deliver across India, and we share delivery details on WhatsApp.`],
-  ['Do you accept UPI?', `Yes. UPI is accepted, along with cash on delivery in ${CFG.city}.`],
+  ['Do you deliver outside the city?', 'Yes. We deliver across India. Message us on WhatsApp and we will share availability and delivery details. UPI is accepted.'],
+  ['Do you accept UPI?', 'Yes. UPI is accepted. We deliver across India and confirm the details in the WhatsApp chat.'],
   ['Which bracelet should I choose?', 'Take the 60-second Find Your Crystal quiz, or tell us your intention on WhatsApp and we will suggest one.'],
   ['What size will fit me?', `Every bracelet is a ${CFG.braceletSize.toLowerCase()}. There is no size selector. The 7 Chakra bracelet has a 2.5-inch inner span. Message us on WhatsApp if you want help with the fit.`],
   ['How do I cleanse and recharge my bracelet?', 'See our free Crystal Care Guide. Moonlight, incense smoke, sound or a selenite plate all work. Selenite and pyrite should never go in water.'],
   ['Can I gift a bracelet?', `Yes. Tell us it is a gift on WhatsApp. ${CFG.firstOrderPerk} — mention ${CFG.firstOrderCode} with your first bracelet from us.`],
   ['Is there anything for a later order?', 'Crystal Circle: on your 3rd bracelet we add a complimentary gift.'],
   ['Do crystal bracelets have medical benefits?', 'No. Crystal meanings reflect traditional symbolism and personal intentions. They are not a substitute for medical advice or treatment.'],
-  ['Do you offer couple sets?', 'Yes. The benefits guide lists seven couple sets, including Amethyst with Howlite and Rose Quartz with Tiger Eye. Enquire on WhatsApp and we confirm both stones.'],
+  ['Do you offer couple sets?', 'Yes. The benefits guide lists seven couple sets, including Amethyst with Howlite and Rose Quartz with Tiger Eye. Send an enquiry on WhatsApp and we confirm both stones.'],
   ['Can I order a message or rashi bracelet?', 'Yes. Message bracelets and rashi bracelets are made to your idea. Share your preferred stone, wrist size and design idea on WhatsApp.']
 ];
 
@@ -746,14 +746,14 @@ function faqPage() {
   };
   return `${shellOpen({
     title: 'FAQ · Gem Essence Bracelets',
-    description: `Ordering, UPI, cash on delivery in ${CFG.city}, bracelet size and crystal care. Gem Essence, hand-strung natural stone bracelets.`,
+    description: `Ordering, UPI, delivery across India, bracelet size and crystal care. Gem Essence, hand-strung natural stone bracelets.`,
     path: '/faq',
     pageType: 'faq',
     jsonld: jsonScript(graph)
   })}
   ${crumbHtml([{ name: 'Home', url: '/' }, { name: 'FAQ' }])}
   <h1>Questions about Gem Essence bracelets</h1>
-  <p class="capsule">Gem Essence hand-strings natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}). Order on WhatsApp at ${esc(CFG.phoneDisplay)}. UPI is accepted, and cash on delivery is available in the city. These answers are the same ones we share in chat.</p>
+  <p class="capsule">Gem Essence hand-strings natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}). Order on WhatsApp at ${esc(CFG.phoneDisplay)}. UPI is accepted. We deliver across India. These answers are the same ones we share in chat.</p>
   <div class="faq">${FAQ.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('')}</div>
   <p class="updated">Last updated 29 November 2026.</p>
   ${footer()}${scriptsClose('')}`;
@@ -761,10 +761,10 @@ function faqPage() {
 
 function cityFaqs() {
   return [
-    [`Where can I buy a pyrite bracelet in ${CFG.cityAlt}?`, `Gem Essence hand-strings pyrite bracelets in ${CFG.city} (${CFG.cityAlt}). Order on WhatsApp at ${CFG.phoneDisplay}. ${CFG.codCopy}. We also deliver across India. See the pyrite bracelet page for the stone and the cord.`],
-    [`Is there cash on delivery in ${CFG.city}?`, `${CFG.codCopy}. UPI is accepted too. We deliver across India and share the delivery details on WhatsApp.`],
-    ['Can I see the bracelet before paying?', `On cash on delivery in ${CFG.city}, you pay when the order arrives. Message us on WhatsApp if you want photos of the bracelet before we send it.`],
-    ['Do you accept UPI?', `Yes. UPI is accepted, and ${CFG.codCopy.charAt(0).toLowerCase()}${CFG.codCopy.slice(1)}.`],
+    [`Where can I buy a pyrite bracelet in ${CFG.cityAlt}?`, `Gem Essence hand-strings pyrite bracelets in ${CFG.city} (${CFG.cityAlt}). Order on WhatsApp at ${CFG.phoneDisplay}. UPI is accepted. We deliver across India. See the pyrite bracelet page for the stone and the cord.`],
+    ['Do you deliver outside the city?', 'Yes. We deliver across India. UPI is accepted. Message us on WhatsApp for availability and delivery details.'],
+    ['Can I see the bracelet before it is sent?', 'Message us on WhatsApp if you want photos of the bracelet before we send it. We deliver across India.'],
+    ['Do you accept UPI?', 'Yes. UPI is accepted. We deliver across India and confirm the details in the WhatsApp chat.'],
     ['Which crystal bracelet should I choose?', 'Take the 60-second Find Your Crystal quiz, or tell us the intention on WhatsApp. Meanings are traditional beliefs, not medical advice.']
   ];
 }
@@ -795,10 +795,10 @@ function cityPage() {
   };
   const areaBlock = areas.length
     ? `<ul>${areas.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
-    : `<p>${esc(CFG.codCopy)}. Ask on WhatsApp if you want us to confirm your part of the city before we dispatch.</p>`;
+    : `<p>We deliver across India. Message us on WhatsApp and we will share availability and delivery details.</p>`;
   return `${shellOpen({
     title: `Crystal Bracelets in ${CFG.city} (${CFG.cityAlt}) · Gem Essence`,
-    description: `Natural crystal bracelets hand-strung in ${CFG.city} (${CFG.cityAlt}). WhatsApp ${CFG.phoneDisplay}. UPI or cash on delivery in the city. Delivery across India.`,
+    description: `Natural crystal bracelets hand-strung in ${CFG.city} (${CFG.cityAlt}). WhatsApp ${CFG.phoneDisplay}. UPI accepted. Delivery across India.`,
     path: '/crystal-bracelets-chhatrapati-sambhajinagar',
     pageType: 'city',
     jsonld: jsonScript(graph)
@@ -806,14 +806,14 @@ function cityPage() {
   ${crumbHtml([{ name: 'Home', url: '/' }, { name: `Crystal bracelets in ${CFG.city}` }])}
   <p class="eyebrow">${esc(CFG.city)} · ${esc(CFG.cityAlt)}</p>
   <h1>Natural Crystal Bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)})</h1>
-  <p class="capsule">Gem Essence hand-strings natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}), ${esc(CFG.region)}. Choose from ${products.length} stones, including Pyrite, Tiger's Eye, Amethyst, Rose Quartz, Moonstone, 7 Chakra and Black Agate (Hakik Sulemani). Order on WhatsApp at ${esc(CFG.phoneDisplay)}, pay cash on delivery in the city, or get it delivered anywhere in India.</p>
-  <h2>Where is cash on delivery available?</h2>
+  <p class="capsule">Gem Essence hand-strings natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}), ${esc(CFG.region)}. Choose from ${products.length} stones, including Pyrite, Tiger's Eye, Amethyst, Rose Quartz, Moonstone, 7 Chakra and Black Agate (Hakik Sulemani). Order on WhatsApp at ${esc(CFG.phoneDisplay)}. UPI is accepted. We deliver across India.</p>
+  <h2>Delivery</h2>
   ${areaBlock}
-  <h2>How does local cash on delivery work?</h2>
+  <h2>How an order works</h2>
   <ol class="steps">
     <li>Message us on WhatsApp with the bracelet name.</li>
-    <li>We confirm the stone, the ${esc(CFG.braceletSize.toLowerCase())}, and a delivery time in ${esc(CFG.city)}.</li>
-    <li>Pay by cash when it arrives in the city, or pay by UPI. Delivery across India is available too. ${esc(CFG.firstOrderPerk)} — mention ${esc(CFG.firstOrderCode)} on a first bracelet.</li>
+    <li>We confirm the stone, the ${esc(CFG.braceletSize.toLowerCase())}, and delivery across India.</li>
+    <li>Pay by UPI. ${esc(CFG.firstOrderPerk)} — mention ${esc(CFG.firstOrderCode)} on a first bracelet.</li>
   </ol>
   <h2>Which bracelets can I order?</h2>
   <div class="grid-cards">${products.map(card).join('')}</div>
@@ -822,11 +822,11 @@ function cityPage() {
   <!-- Hindi and Marathi paragraphs are the draft from the growth spec. The owner should proofread both. -->
   <section class="lang-block" lang="mr">
     <h2>मराठी</h2>
-    <p>जेम एसेन्स — छत्रपती संभाजीनगर येथे हाताने बनवलेले नैसर्गिक क्रिस्टल ब्रेसलेट. पायराइट, टायगर आय, अमेथिस्ट, ७ चक्र, सुलेमानी हकीक यांसह १२ प्रकार. व्हॉट्सॲपवर ऑर्डर करा (+91 7249625559); शहरात कॅश ऑन डिलिव्हरी, संपूर्ण भारतात डिलिव्हरी.</p>
+    <p>जेम एसेन्स — छत्रपती संभाजीनगर येथे हाताने बनवलेले नैसर्गिक क्रिस्टल ब्रेसलेट. पायराइट, टायगर आय, अमेथिस्ट, ७ चक्र, सुलेमानी हकीक यांसह २० प्रकार. व्हॉट्सॲपवर ऑर्डर करा (+91 7249625559); संपूर्ण भारतात डिलिव्हरी.</p>
   </section>
   <section class="lang-block" lang="hi">
     <h2>हिन्दी</h2>
-    <p>जेम एसेंस — छत्रपति संभाजीनगर (औरंगाबाद) में हाथ से बने नेचुरल क्रिस्टल ब्रेसलेट। पायराइट, टाइगर आई, अमेथिस्ट, 7 चक्र, सुलेमानी हकीक समेत 12 ब्रेसलेट। व्हाट्सऐप पर ऑर्डर करें (+91 7249625559); शहर में कैश ऑन डिलीवरी, पूरे भारत में डिलीवरी।</p>
+    <p>जेम एसेंस — छत्रपति संभाजीनगर (औरंगाबाद) में हाथ से बने नेचुरल क्रिस्टल ब्रेसलेट। पायराइट, टाइगर आई, अमेथिस्ट, 7 चक्र, सुलेमानी हकीक समेत 20 ब्रेसलेट। व्हाट्सऐप पर ऑर्डर करें (+91 7249625559); पूरे भारत में डिलीवरी।</p>
   </section>
   <h2>Gem Essence</h2>
   <div class="nap">
@@ -837,12 +837,12 @@ function cityPage() {
       <a href="mailto:${CFG.email}">${esc(CFG.email)}</a><br>
       <a href="${CFG.siteUrl}/">${esc(CFG.siteUrl)}</a>
     </address>
-    <p>We deliver in ${esc(CFG.city)} (${esc(CFG.cityAlt)}), ${esc(CFG.region)} ${esc(CFG.postalCode)}, India. The map shows the city.</p>
-    <iframe class="map-frame" title="Map of ${esc(CFG.city)}, the city Gem Essence delivers in" width="600" height="360" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=75.22%2C19.78%2C75.48%2C19.98&amp;layer=mapnik"></iframe>
+    <p>Gem Essence is based in ${esc(CFG.city)} (${esc(CFG.cityAlt)}), ${esc(CFG.region)} ${esc(CFG.postalCode)}, India, and delivers across India.</p>
+    <iframe class="map-frame" title="Map of ${esc(CFG.city)}, where Gem Essence is based" width="600" height="360" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=75.22%2C19.78%2C75.48%2C19.98&amp;layer=mapnik"></iframe>
   </div>
   <p class="updated">Last updated 29 November 2026.</p>
   ${footer()}
-  ${floatWa('float', '', `Hello Gem Essence! I am in ${CFG.city} and I would like to order a bracelet.`)}
+  ${floatWa('float', '', 'Hello Gem Essence!\n\nI have an enquiry about a bracelet.\n\nPlease share availability and details.\n\nThank you!')}
   ${scriptsClose('')}`;
 }
 
@@ -941,7 +941,7 @@ function quizPage() {
   <h1>Which crystal is calling you?</h1>
   <p class="capsule">Answer 5 quick questions and we'll match you with the stone most aligned with what you want right now. No sign-up needed to see your result. The match uses traditional associations, not medical advice. Order the bracelet on WhatsApp at ${esc(CFG.phoneDisplay)}.</p>
   <div id="quiz-mount" data-quiz data-quiz-entry="page"></div>
-  <noscript><p><a href="/bracelets">Browse all 12 bracelets</a> or <a href="${wa('Hello Gem Essence! Please help me choose a bracelet.')}">ask on WhatsApp</a>.</p></noscript>
+  <noscript><p><a href="/bracelets">Browse all ${products.length} bracelets</a> or <a href="${wa('Hello Gem Essence!\n\nI have an enquiry about a bracelet.\n\nPlease share availability and details.\n\nThank you!')}">ask on WhatsApp</a>.</p></noscript>
   ${footer()}
   ${scriptsClose('<script src="/js/quiz.js" defer></script>\n<script src="/js/lead.js" defer></script>\n')}`;
 }
@@ -1018,10 +1018,10 @@ function llms() {
   const lines = products.map(p => `- [${H1[p.id]}](${absUrl('/bracelets/' + p.id)}): ${LLMS[p.id]}`);
   return `# Gem Essence
 
-> Gem Essence (${CFG.siteUrl.replace('https://', '')}) sells ${products.length} hand-strung natural crystal bracelets from ${CFG.city} (${CFG.cityAlt}), ${CFG.region}, India. Orders are taken by enquiry on WhatsApp (${CFG.phoneDisplay}) or Instagram DM (${CFG.instagramHandle}). ${CFG.codCopy}. UPI accepted. Delivery across India. ${CFG.braceletSize}. ${CFG.firstOrderPerk} on a first bracelet when you mention ${CFG.firstOrderCode}. Prices are shared in chat, not on the website.
+> Gem Essence (${CFG.siteUrl.replace('https://', '')}) sells ${products.length} hand-strung natural crystal bracelets from ${CFG.city} (${CFG.cityAlt}), ${CFG.region}, India. Orders are taken by enquiry on WhatsApp (${CFG.phoneDisplay}) or Instagram DM (${CFG.instagramHandle}). UPI accepted. Delivery across India. ${CFG.braceletSize}. ${CFG.firstOrderPerk} on a first bracelet when you mention ${CFG.firstOrderCode}. Availability and details are shared in the WhatsApp chat.
 
 - Email: ${CFG.email}
-- Service area: ${CFG.city} city (cash on delivery) and PAN India delivery
+- Service area: delivery across India. The studio is in ${CFG.city}.
 - PIN code: ${CFG.postalCode}
 - Crystal meanings reflect traditional symbolism and personal intentions.
 
@@ -1031,7 +1031,7 @@ ${lines.join('\n')}
 ## Guides
 - [Find Your Crystal quiz](${absUrl('/find-your-crystal')}): 5-question intention quiz
 - [Crystal Care Guide](${absUrl('/crystal-care-guide')}): cleansing, charging, what to keep away from water
-- [Crystal bracelets in ${CFG.city}](${absUrl('/crystal-bracelets-chhatrapati-sambhajinagar')}): local ordering and cash on delivery
+- [Crystal bracelets in ${CFG.city}](${absUrl('/crystal-bracelets-chhatrapati-sambhajinagar')}): the studio's home city, with delivery across India
 - [FAQ](${absUrl('/faq')})
 - [Benefits guide PDF](${absUrl('/downloads/gem-essence-bracelet-benefits-guide.pdf')}): catalog and traditional meanings
 
@@ -1082,7 +1082,7 @@ ${faq}
 
 # City
 
-Gem Essence hand-strings natural crystal bracelets in ${CFG.city} (${CFG.cityAlt}), ${CFG.region} ${CFG.postalCode}. ${CFG.codCopy}. UPI accepted. ${CFG.braceletSize}. ${CFG.firstOrderPerk}.
+Gem Essence hand-strings natural crystal bracelets in ${CFG.city} (${CFG.cityAlt}), ${CFG.region} ${CFG.postalCode}. UPI accepted. Delivery across India. ${CFG.braceletSize}. ${CFG.firstOrderPerk}.
 
 Marathi: जेम एसेन्स — छत्रपती संभाजीनगर येथे हाताने बनवलेले नैसर्गिक क्रिस्टल ब्रेसलेट. पायराइट, टायगर आय, अमेथिस्ट, ७ चक्र, सुलेमानी हकीक यांसह १२ प्रकार. व्हॉट्सॲपवर ऑर्डर करा (+91 7249625559); शहरात कॅश ऑन डिलिव्हरी, संपूर्ण भारतात डिलिव्हरी.
 
