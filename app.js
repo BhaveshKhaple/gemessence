@@ -38,14 +38,14 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 
 function orderMessage(items) {
   const size = (window.GE_CONFIG && GE_CONFIG.braceletSize) || 'Free size (stretchable)';
-  const cod = (window.GE_CONFIG && GE_CONFIG.codCopy) || 'Cash on delivery available in Chhatrapati Sambhajinagar';
+  const close = `${size}. Please share availability and details.\n\nThank you!`;
   if (items.length === 1) {
     const p = items[0];
     const aka = p.aka ? ` (${p.aka})` : '';
-    return `Hello Gem Essence!\n\nI would like to order the ${p.name}${aka}.\n\n${size}. Please let me know availability. ${cod}. Thank you!`;
+    return `Hello Gem Essence!\n\nI have an enquiry about the ${p.name}${aka}.\n\n${close}`;
   }
   const list = items.map(p => `• ${p.name}${p.aka ? ` (${p.aka})` : ''}`).join('\n');
-  return `Hello Gem Essence!\n\nI would like to enquire about these bracelets:\n\n${list}\n\n${size}. Please let me know availability. ${cod}. Thank you!`;
+  return `Hello Gem Essence!\n\nI have an enquiry about these bracelets:\n\n${list}\n\n${close}`;
 }
 
 /* Device detection — used to scale down animations + starfield */
@@ -247,9 +247,9 @@ function renderProducts() {
         <h3 class="card-name"><a href="/bracelets/${esc(p.id)}">${esc(p.name)}</a></h3>
         <p class="card-intent">${esc(p.intention)}</p>
         <div class="card-footer">
-          <a class="card-enquire" data-source="card" data-items="${esc(p.id)}" href="${waLink(orderMessage([p]))}" target="_blank" rel="noopener" aria-label="Enquire about ${esc(p.name)} on WhatsApp">
+          <a class="card-enquiry" data-source="card" data-items="${esc(p.id)}" href="${waLink(orderMessage([p]))}" target="_blank" rel="noopener" aria-label="Enquiry about ${esc(p.name)} on WhatsApp">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.523 5.853L0 24l6.335-1.523A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.376l-.36-.214-3.727.977.994-3.637-.234-.373A9.818 9.818 0 1 1 12 21.818z"/></svg>
-            Enquire
+            Enquiry
           </a>
           <button class="card-cta" type="button" data-action="details">Details</button>
         </div>
@@ -403,7 +403,7 @@ function updateCartUI() {
 
   if (!cart.length) {
     items.innerHTML = '<div class="cart-empty"><span>✦</span>Your list is empty.<br>Add bracelets, then send one WhatsApp message.</div>';
-    waBtn.href = waLink('Hello Gem Essence!\n\nI would like to enquire about a bracelet. Thank you!');
+    waBtn.href = waLink('Hello Gem Essence!\n\nI have an enquiry about a bracelet.\n\nPlease share availability and details.\n\nThank you!');
     return;
   }
   items.innerHTML = cart.map(p => `
@@ -629,13 +629,12 @@ function initGSAP() {
   /* On mobile: collapse hero animation to a single fast fade-up
      (individual stagger on 6 elements is janky on low-end phones) */
   if (isMobile) {
-    gsap.from(['.hero-eyebrow','.hero-title','.hero-sub','.hero-ctas','.hero-stats'],
+    gsap.from(['.hero-title','.hero-sub','.hero-ctas','.hero-stats'],
       { opacity:0, y:20, duration:.7, stagger:.08, ease:'power2.out', delay:.1 });
   } else {
-    gsap.set(['.hero-eyebrow','.hero-title','.hero-sub','.hero-ctas','.hero-stats','.hero-right'], { opacity:0, y:32 });
+    gsap.set(['.hero-title','.hero-sub','.hero-ctas','.hero-stats','.hero-right'], { opacity:0, y:32 });
     gsap.timeline({ delay:.05 })
-      .to('.hero-eyebrow',{ opacity:1, y:0, duration:.7,  ease:'power2.out' })
-      .to('.hero-title',  { opacity:1, y:0, duration:1,   ease:'power2.out' }, '-=.3')
+      .to('.hero-title',  { opacity:1, y:0, duration:1,   ease:'power2.out' })
       .to('.hero-sub',    { opacity:1, y:0, duration:.7,  ease:'power2.out' }, '-=.5')
       .to('.hero-ctas',   { opacity:1, y:0, duration:.6,  ease:'power2.out' }, '-=.4')
       .to('.hero-stats',  { opacity:1, y:0, duration:.5,  ease:'power2.out' }, '-=.3')
