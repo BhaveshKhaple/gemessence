@@ -6,34 +6,34 @@
       id: 'q1',
       text: 'What do you want more of right now?',
       options: [
-        { id: 'calm', label: 'Calm & peace of mind', points: { amethyst: 2, howlite: 2, sodalite: 1 } },
+        { id: 'calm', label: 'Calm & peace of mind', points: { chrysocolla: 3, amethyst: 2, howlite: 2, sodalite: 1 } },
         { id: 'confidence', label: 'Confidence & energy', points: { carnelian: 2, 'tigers-eye': 2, 'yellow-calcite': 1 } },
-        { id: 'growth', label: 'Growth, money & luck', points: { pyrite: 2, amazonite: 2, 'tigers-eye': 1 } },
+        { id: 'growth', label: 'Growth, money & luck', points: { 'green-aventurine': 3, pyrite: 2, amazonite: 2, 'tigers-eye': 1 } },
         { id: 'protection', label: 'Protection from negativity', points: { 'black-agate': 2, 'tigers-eye': 1, selenite: 1 } },
-        { id: 'clarity', label: 'Spiritual clarity', points: { selenite: 2, amethyst: 1, 'lapis-lazuli': 1 } },
-        { id: 'balance', label: 'Overall balance', points: { 'seven-chakra': 3 } }
+        { id: 'clarity', label: 'Spiritual clarity', points: { 'clear-quartz': 3, selenite: 2, amethyst: 1, 'lapis-lazuli': 1 } },
+        { id: 'balance', label: 'Overall balance', points: { 'seven-chakra': 3, 'rainbow-moonstone': 3, moonstone: 2 } }
       ]
     },
     {
       id: 'q2',
       text: 'Most days, you feel…',
       options: [
-        { id: 'restless', label: 'Overthinking / restless', points: { amethyst: 2, howlite: 2 } },
+        { id: 'restless', label: 'Overthinking / restless', points: { amethyst: 2, howlite: 2, chrysocolla: 1 } },
         { id: 'low', label: 'Low on motivation', points: { carnelian: 2, 'yellow-calcite': 2 } },
         { id: 'scattered', label: 'Scattered, hard to focus', points: { sodalite: 2, 'tigers-eye': 2 } },
         { id: 'drained', label: 'Drained by people around me', points: { 'black-agate': 2, selenite: 2 } },
-        { id: 'levelup', label: 'Pretty good, want to level up', points: { pyrite: 1, 'lapis-lazuli': 1 } }
+        { id: 'levelup', label: 'Pretty good, want to level up', points: { pyrite: 1, 'green-aventurine': 1, 'lapis-lazuli': 1 } }
       ]
     },
     {
       id: 'q3',
       text: 'Which part of life needs it most?',
       options: [
-        { id: 'work', label: 'Work / business', points: { pyrite: 2, 'tigers-eye': 1 } },
+        { id: 'work', label: 'Work / business', points: { pyrite: 2, 'green-aventurine': 1, 'tigers-eye': 1 } },
         { id: 'studies', label: 'Studies / exams', points: { sodalite: 2, 'lapis-lazuli': 1, 'yellow-calcite': 1 } },
-        { id: 'relationships', label: 'Relationships & expressing myself', points: { 'lapis-lazuli': 2, amazonite: 1 } },
+        { id: 'relationships', label: 'Relationships & expressing myself', points: { 'rose-quartz': 2, rhodonite: 2, 'lapis-lazuli': 2, turquoise: 1, amazonite: 1 } },
         { id: 'rest', label: 'Rest & sleep routine', points: { amethyst: 2, howlite: 1 } },
-        { id: 'inner', label: 'Inner balance & meditation', points: { 'seven-chakra': 2, selenite: 1 } }
+        { id: 'inner', label: 'Inner balance & meditation', points: { moonstone: 3, 'seven-chakra': 2, 'rainbow-moonstone': 1, 'clear-quartz': 1, selenite: 1 } }
       ]
     },
     {
@@ -42,12 +42,13 @@
       options: [
         { id: 'gold', label: 'Gold', points: { pyrite: 1, 'tigers-eye': 1, 'yellow-calcite': 1 } },
         { id: 'purple', label: 'Purple', points: { amethyst: 1 } },
-        { id: 'blue', label: 'Deep blue', points: { 'lapis-lazuli': 1, sodalite: 1 } },
-        { id: 'white', label: 'White', points: { howlite: 1, selenite: 1 } },
-        { id: 'green', label: 'Sea green', points: { amazonite: 1 } },
+        { id: 'blue', label: 'Deep blue', points: { 'lapis-lazuli': 1, sodalite: 1, turquoise: 1 } },
+        { id: 'white', label: 'White', points: { howlite: 1, selenite: 1, 'clear-quartz': 1, moonstone: 1, 'rainbow-moonstone': 1 } },
+        { id: 'green', label: 'Sea green', points: { amazonite: 1, turquoise: 1, chrysocolla: 1, 'green-aventurine': 1 } },
         { id: 'orange', label: 'Orange-red', points: { carnelian: 1 } },
+        { id: 'blush', label: 'Blush pink', points: { 'rose-quartz': 2, rhodonite: 1 } },
         { id: 'black', label: 'Black', points: { 'black-agate': 1 } },
-        { id: 'all', label: 'All the colours', points: { 'seven-chakra': 1 } }
+        { id: 'all', label: 'All the colours', points: { 'seven-chakra': 1, 'rainbow-moonstone': 1 } }
       ]
     },
     {
@@ -61,18 +62,26 @@
   ];
 
   var LINES = {
-    amethyst: 'Amethyst is traditionally worn for calm, clearer thinking and restful sleep.',
-    howlite: 'Howlite is traditionally associated with calm and a quieter mind.',
-    sodalite: 'Sodalite is traditionally associated with calm and clear thinking.',
-    carnelian: 'Carnelian is traditionally associated with vitality, courage and creativity.',
-    'tigers-eye': "Tiger's eye is traditionally associated with confidence, focus and grounding.",
-    'yellow-calcite': 'Yellow calcite is traditionally associated with energy and motivation.',
+    amethyst: 'Amethyst is associated with quiet reflection and intuition. Wear it as a reminder to make time for yourself.',
+    howlite: 'Howlite is associated with patience and a peaceful mindset.',
+    sodalite: 'Sodalite is associated with openness and honest conversation.',
+    carnelian: 'Carnelian is associated with creativity, motivation and courage.',
+    'tigers-eye': 'Tiger Eye is associated with confidence, courage and leadership.',
+    'yellow-calcite': 'This Calcite design can serve as a personal reminder to look for the good in everyday moments.',
     pyrite: 'Pyrite is traditionally associated with abundance and drive.',
-    amazonite: 'Amazonite is traditionally associated with luck and abundance.',
-    'black-agate': 'Black agate (hakik sulemani) is traditionally associated with protection.',
+    amazonite: 'Amazonite is traditionally associated with luck, abundance and calm.',
+    'black-agate': 'Sulemani Hakik is worn as a symbol of grounding, strength and protection.',
     selenite: 'Selenite is traditionally associated with spiritual cleansing and clarity.',
-    'lapis-lazuli': 'Lapis lazuli is traditionally associated with intuition and expression.',
-    'seven-chakra': 'The 7 chakra bracelet is traditionally associated with overall balance.'
+    'lapis-lazuli': 'Lapis Lazuli is associated with truth and self-expression.',
+    'seven-chakra': 'The 7 chakra bracelet brings seven colours together as symbols of balance and alignment.',
+    'rose-quartz': 'Rose Quartz symbolizes affection and self-kindness.',
+    'clear-quartz': 'Clear Quartz is associated with clarity and a positive outlook.',
+    rhodonite: 'Rhodonite is associated with compassion and understanding.',
+    turquoise: 'Turquoise represents trust and harmony in the couple collection.',
+    'green-aventurine': 'Green Aventurine is associated with growth and new opportunities.',
+    moonstone: 'Moonstone is associated with new beginnings and balance.',
+    'rainbow-moonstone': 'Rainbow Moonstone represents connection and mutual understanding.',
+    chrysocolla: 'Chrysocolla represents calm communication and mutual understanding.'
   };
 
   var NAMES = {
@@ -87,7 +96,15 @@
     'black-agate': 'Black Agate',
     selenite: 'Selenite',
     'lapis-lazuli': 'Lapis Lazuli',
-    'seven-chakra': '7 Chakra'
+    'seven-chakra': '7 Chakra',
+    'rose-quartz': 'Rose Quartz',
+    'clear-quartz': 'Clear Quartz',
+    rhodonite: 'Rhodonite',
+    turquoise: 'Turquoise',
+    'green-aventurine': 'Green Aventurine',
+    moonstone: 'Moonstone',
+    'rainbow-moonstone': 'Rainbow Moonstone',
+    chrysocolla: 'Chrysocolla'
   };
 
   var ORDER = Object.keys(NAMES);
@@ -228,7 +245,8 @@
           '<form class="lead-form" hidden novalidate>' +
             '<p class="lead-prompt">Want your result and a care note for ' + esc(NAMES[top]) + ' in your inbox?</p>' +
             '<label>Name <input name="name" type="text" autocomplete="name"></label>' +
-            '<label>Email <input name="email" type="email" autocomplete="email" inputmode="email"></label>' +
+            '<label>Email <input name="email" type="email" autocomplete="email" inputmode="email" required></label>' +
+            '<label>WhatsApp number <input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>' +
             '<div class="notice">' +
               '<p><strong>What we collect:</strong> your name, WhatsApp number and/or email, and your quiz answers.</p>' +
               '<p><strong>Why:</strong> to send you your crystal result or guide. With your separate OK below, we\'ll also send occasional Gem Essence updates (new stones, full-moon recharge reminders, offers).</p>' +
@@ -241,7 +259,7 @@
             '<button type="submit" class="btn-gold">Email my result</button>' +
             '<p class="form-status" role="status"></p>' +
           '</form>' +
-          '<p class="quiz-note">Crystal meanings are traditional beliefs, not medical advice.</p>' +
+          '<p class="quiz-note">Crystal meanings reflect traditional symbolism and personal intentions.</p>' +
           '<label class="share-name">Your first name, for the referral link <input name="refname" type="text" maxlength="40" autocomplete="given-name"></label>' +
         '</div>';
 
@@ -252,6 +270,9 @@
       }
       refreshWa();
       mount.querySelector('[name="consent_marketing_wa"]').addEventListener('change', refreshWa);
+      wa.addEventListener('click', function () {
+        if (w.GE) w.GE.track('generate_lead', { lead_source: 'quiz', channel: 'whatsapp' });
+      });
 
       mount.querySelector('[data-retake]').addEventListener('click', function () {
         step = -1;
@@ -289,9 +310,13 @@
             status.textContent = 'Tick “Send me my result” to receive it. The updates box is optional.';
             return;
           }
+          if (res.reason === 'email') {
+            status.textContent = 'Enter a valid email address, or send the result on WhatsApp.';
+            return;
+          }
           if (res.honeypot) { status.textContent = 'Sent.'; return; }
           if (res.reason === 'unconfigured') {
-            status.textContent = 'Email delivery is not connected yet. Use “Send my result on WhatsApp” — the Apps Script URL is still a placeholder in the site config.';
+            status.textContent = "Email isn't available yet. Tap Send my result on WhatsApp and we'll reply there.";
             return;
           }
           if (!res.ok) {

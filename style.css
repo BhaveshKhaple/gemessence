@@ -107,6 +107,13 @@ ul { list-style: none; }
 }
 
 /* 6. NAVIGATION */
+#main > .offer-strip {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(5.7rem + var(--sat));
+}
+#main > .hero { padding-top: 2rem; }
+
 #nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 200;
   display: flex; align-items: center; justify-content: space-between;
@@ -600,12 +607,12 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--divider); p
 .cart-note { font-size: .7rem; color: var(--text-muted); text-align: center; line-height: 1.5; }
 .btn-wa-order {
   display: flex; align-items: center; justify-content: center; gap: .7rem;
-  padding: 1rem; background: #25d366; color: #fff;
+  padding: 1rem; background: #075E54; color: #fff;
   font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 500;
   transition: background var(--tr-fast);
 }
-.btn-wa-order svg { width: 18px; height: 18px; fill: #fff; }
-.btn-wa-order:hover { background: #1ebe5c; }
+.btn-wa-order svg { width: 18px; height: 18px; fill: currentColor; }
+.btn-wa-order:hover { background: #0d6e63; }
 
 /* 18b. BRACELET DETAIL */
 .card-img-wrap picture,
@@ -620,16 +627,28 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--divider); p
   background: var(--bg-elevated);
   color: var(--text);
   overflow: auto;
+  overscroll-behavior: contain;
 }
 .product-dialog::backdrop { background: rgba(0,0,0,.72); }
 .pd-close {
-  position: sticky; top: 0; float: right; z-index: 2;
-  width: 44px; height: 44px; margin: .45rem .45rem 0 0;
-  color: var(--text); background: rgba(8,10,18,.78);
+  position: absolute; top: .45rem; right: .45rem; z-index: 3;
+  width: 44px; height: 44px;
+  color: var(--text); background: rgba(8,10,18,.88);
   border: 1px solid var(--gold-border);
 }
-.pd-grid { display: grid; grid-template-columns: .9fr 1.1fr; clear: both; }
-.pd-photo img, .pd-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.pd-grid { display: grid; grid-template-columns: .9fr 1.1fr; }
+.pd-photos { min-width: 0; }
+.pd-photo, .pd-slide {
+  position: relative; aspect-ratio: 1; background: #0c0e16; overflow: hidden; margin: 0;
+}
+.pd-photo img, .pd-slide img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; display: block;
+}
+body.detail-open {
+  position: fixed; left: 0; right: 0; width: 100%;
+  overflow: hidden; touch-action: none;
+}
 .pd-gallery {
   overflow-x: auto; scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain; touch-action: pan-x pan-y;
@@ -673,13 +692,13 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--divider); p
   bottom: calc(2rem + var(--sab));
   right: calc(2rem + var(--sar));
   z-index: 100;
-  width: 56px; height: 56px; border-radius: 50%; background: #25d366;
+  width: 56px; height: 56px; border-radius: 50%; background: #075E54; color: #fff;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 4px 20px rgba(37,211,102,.4);
   transition: transform var(--tr-base), box-shadow var(--tr-base);
 }
 .float-wa:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,.5); }
-.float-wa svg { width: 26px; height: 26px; fill: #fff; }
+.float-wa svg { width: 26px; height: 26px; fill: currentColor; }
 .float-top {
   position: fixed;
   bottom: calc(6.5rem + var(--sab));
@@ -983,3 +1002,9 @@ img { background-color: rgba(255,255,255,.02); }
   min-height: 44px; background: none; border: none; padding: 0; cursor: pointer; text-align: left;
 }
 .loyalty { margin-top: 1.25rem; color: var(--gold-light); font-size: .9rem; }
+.couple-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.couple-card { border: 1px solid var(--border); background: var(--bg-card); padding: 1rem 1.1rem; }
+.couple-card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.45rem; margin: 0 0 .4rem; }
+.couple-card p { color: var(--text-2); font-weight: 300; margin-bottom: .8rem; }
+.couple-card a { color: var(--gold-light); }
+.couple-card .btn-wa-order { color: #fff; }

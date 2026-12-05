@@ -75,7 +75,8 @@
 }
 .offer-strip a { color: #e8c97e; border-bottom: 1px solid rgba(201, 168, 76, .45); }
 .offer-strip button {
-  min-width: 44px; min-height: 44px; color: #8b8fa8; font-size: 1.1rem;
+  min-width: 44px; min-height: 44px; color: #f0ead8; font-size: 1.1rem;
+  background: transparent; border: none; cursor: pointer;
 }
 
 .consent-bar {
@@ -115,6 +116,7 @@
 .exit-x {
   position: absolute; top: .4rem; right: .4rem; width: 44px; height: 44px;
   color: #f0ead8; font-size: 1.1rem;
+  background: transparent; border: none; cursor: pointer;
 }
 .exit-actions { flex-direction: column; }
 .exit-actions a { justify-content: center; }

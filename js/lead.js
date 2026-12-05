@@ -29,6 +29,9 @@
     var body = payloadFrom(form, extra);
     if (body.website) return Promise.resolve({ ok: true, honeypot: true, payload: body });
     if (!body.consent_result) return Promise.resolve({ ok: false, reason: 'consent', payload: body });
+    if ((extra.channel || 'email') === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) {
+      return Promise.resolve({ ok: false, reason: 'email', payload: body });
+    }
     if (!configured()) return Promise.resolve({ ok: false, reason: 'unconfigured', payload: body });
     return fetch(w.GE_CONFIG.leadEndpoint, {
       method: 'POST',

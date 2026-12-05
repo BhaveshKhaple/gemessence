@@ -337,6 +337,9 @@ function initFilters() {
     });
   });
 
+  $('productsGrid').addEventListener('pointerdown', e => {
+    if (e.target.closest('[data-action="details"]')) lenis?.stop();
+  }, { passive: true });
   $('productsGrid').addEventListener('click', e => {
     if (e.target.closest('a')) return;
     const card = e.target.closest('.product-card');
@@ -406,17 +409,38 @@ function updateCartUI() {
   waBtn.href = waLink(orderMessage(cart));
 }
 
+function lockScroll() {
+  if (document.body.classList.contains('detail-open')) return;
+  const y = window.scrollY || document.documentElement.scrollTop || 0;
+  document.body.dataset.scrollY = String(y);
+  document.body.style.top = `-${y}px`;
+  document.body.classList.add('detail-open');
+  lenis?.stop();
+}
+function unlockScroll() {
+  if (!document.body.classList.contains('detail-open')) return;
+  const y = Number(document.body.dataset.scrollY || 0);
+  document.body.classList.remove('detail-open');
+  document.body.style.top = '';
+  window.scrollTo(0, y);
+  if (lenis) {
+    lenis.scrollTo(y, { immediate: true });
+    lenis.start();
+    requestAnimationFrame(() => {
+      window.scrollTo(0, y);
+      lenis.scrollTo(y, { immediate: true });
+    });
+  }
+}
 function openCart()  {
   $('cartSidebar').classList.add('open');
   $('cartOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-  lenis?.stop();
+  lockScroll();
 }
 function closeCart() {
   $('cartSidebar').classList.remove('open');
   $('cartOverlay').classList.remove('open');
-  document.body.style.overflow = '';
-  lenis?.start();
+  if (!$('productDialog')?.open && !$('mobileMenu').classList.contains('open')) unlockScroll();
 }
 
 /* ─── WHATSAPP ORDER ───────────────────────────────────────── */
@@ -456,10 +480,10 @@ function openDetail(id) {
         <p class="pd-intent">${esc(p.intention)}</p>
         <h3 class="pd-name">${esc(p.name)}</h3>
         ${aka}
-        <p class="pd-desc">${esc(p.description)}</p>
-        <ul class="pd-benefits">
-          ${p.benefits.map(b => `<li>${esc(b)}</li>`).join('')}
-        </ul>
+        <p class="pd-desc">${esc(p.meaning || p.description)}</p>
+        <p class="pd-details"><strong>How to wear it.</strong> ${esc(p.wear || '')}</p>
+        <p class="pd-details"><strong>Gift idea.</strong> ${esc(p.gift || '')}</p>
+        <p class="pd-care">Crystal meanings reflect traditional symbolism and personal intentions.</p>
         <p class="pd-details">${esc(p.details)}</p>
         <p class="pd-care">${esc(p.care || 'Care: moonlight, incense smoke, or a selenite plate. Keep selenite and pyrite out of water.')}</p>
         <p class="pd-care"><a href="/bracelets/${esc(p.id)}">Open the ${esc(p.stone)} page</a></p>
@@ -483,8 +507,8 @@ function openDetail(id) {
       scroller.scrollTo({ left: Number(d.dataset.dot) * scroller.clientWidth, behavior: 'smooth' });
     }));
   }
+  lockScroll();
   if (!dlg.open) dlg.showModal();
-  lenis?.stop();
   const item = { item_id: p.id, item_name: p.name, item_category: p.intention };
   window.GE?.track?.('view_item', { items: [item] });
   window.GE?.track?.('product_view', item);
@@ -493,10 +517,7 @@ function openDetail(id) {
 function closeDetail() {
   const dlg = $('productDialog');
   if (dlg?.open) dlg.close();
-  if (!$('cartSidebar').classList.contains('open') && !$('mobileMenu').classList.contains('open')) {
-    document.body.style.overflow = '';
-    lenis?.start();
-  }
+  if (!$('cartSidebar').classList.contains('open') && !$('mobileMenu').classList.contains('open')) unlockScroll();
 }
 
 
@@ -505,16 +526,15 @@ function closeMobileMenu() {
   $('mobileMenu').classList.remove('open');
   $('hamburger').classList.remove('open');
   $('hamburger').setAttribute('aria-expanded','false');
-  document.body.style.overflow = '';
-  lenis?.start();
+  if (!$('productDialog')?.open && !$('cartSidebar').classList.contains('open')) unlockScroll();
 }
 function initMobileMenu() {
   $('hamburger').addEventListener('click', () => {
     const open = $('mobileMenu').classList.toggle('open');
     $('hamburger').classList.toggle('open', open);
     $('hamburger').setAttribute('aria-expanded', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-    open ? lenis?.stop() : lenis?.start();
+    if (open) lockScroll();
+    else if (!$('productDialog')?.open && !$('cartSidebar').classList.contains('open')) unlockScroll();
   });
 }
 
@@ -702,10 +722,7 @@ function initCart() {
     if (add) { addToCart(add.dataset.detailAdd); closeDetail(); openCart(); }
   });
   dlg?.addEventListener('close', () => {
-    if (!$('cartSidebar').classList.contains('open') && !$('mobileMenu').classList.contains('open')) {
-      document.body.style.overflow = '';
-      lenis?.start();
-    }
+    if (!$('cartSidebar').classList.contains('open') && !$('mobileMenu').classList.contains('open')) unlockScroll();
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeDetail(); closeCart(); closeMobileMenu(); }
