@@ -12,7 +12,7 @@ module.exports = async function storefront(request, response) {
   try {
     const [{fetchPublishedContent}, {renderPublishedPage}] = await Promise.all([
       import('../sanity-studio/lib/published-content.mjs'),
-      import('../scripts/build-pages.mjs'),
+      import('./_lib/render-pages.mjs'),
     ])
     const content = await fetchPublishedContent()
     response.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=15')
