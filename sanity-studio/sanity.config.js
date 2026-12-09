@@ -8,9 +8,9 @@ export default defineConfig({
   projectId: 'ni1oz9ks',
   dataset: import.meta.env.SANITY_STUDIO_DATASET || 'preview',
   plugins: [structureTool({structure: S => S.list().title('Gem Essence content').items([
-    S.documentTypeListItem('product').title('Products'),
-    S.documentTypeListItem('coupleSet').title('Couple Sets'),
-    S.documentTypeListItem('faq').title('FAQs'),
+    S.listItem().title('Products').child(S.documentTypeList('product').title('Products').filter('_type == "product" && !(_id in path("product.**"))')),
+    S.listItem().title('Couple Sets').child(S.documentTypeList('coupleSet').title('Couple Sets').filter('_type == "coupleSet" && !(_id in path("coupleSet.**"))')),
+    S.listItem().title('FAQs').child(S.documentTypeList('faq').title('FAQs').filter('_type == "faq" && !(_id in path("faq.**"))')),
     S.divider(),
     S.listItem().title('Website Settings').child(S.document().schemaType('siteSettings').documentId('siteSettings')),
   ])})],

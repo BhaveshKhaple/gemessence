@@ -14,11 +14,14 @@ vm.runInNewContext(await readFile(path.join(root, 'js/site-config.js'), 'utf8'),
 const config = sandbox.window.GE_CONFIG
 const apply = process.argv.includes('--apply')
 const offline = process.argv.includes('--offline')
+const cli = process.argv.includes('--cli')
 const dataset = process.env.SANITY_DATASET || 'preview'
 if (dataset !== 'preview') throw new Error('This importer only writes to the preview dataset.')
 if (apply && offline) throw new Error('--apply cannot be combined with --offline.')
-if (apply && !process.env.SANITY_API_TOKEN) throw new Error('Set SANITY_API_TOKEN in your environment to import.')
-const client = createClient({projectId: 'ni1oz9ks', dataset, apiVersion: '2025-02-19', token: process.env.SANITY_API_TOKEN, useCdn: false, perspective: 'raw'})
+if (apply && !process.env.SANITY_API_TOKEN && !cli) throw new Error('Set SANITY_API_TOKEN or run with sanity exec --with-user-token and --cli.')
+const client = cli
+  ? (await import('sanity/cli')).getCliClient({apiVersion: '2025-02-19'}).withConfig({projectId: 'ni1oz9ks', dataset, useCdn: false, perspective: 'raw'})
+  : createClient({projectId: 'ni1oz9ks', dataset, apiVersion: '2025-02-19', token: process.env.SANITY_API_TOKEN, useCdn: false, perspective: 'raw'})
 const tagQuiz = {calm: ['calm'], energy: ['confidence'], wealth: ['growth'], protection: ['protection'], spiritual: ['clarity'], chakra: ['balance']}
 const fields = ['name', 'stone', 'aka', 'aka_hi', 'aka_mr', 'intention', 'tags', 'description', 'benefits', 'details', 'keywords', 'association', 'care', 'meaning', 'wear', 'gift']
 const uploaded = new Map()
@@ -51,16 +54,16 @@ for (const [index, item] of products.entries()) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) || !item.name) throw new Error(`Invalid product: ${item.id}`)
   if (slugs.has(item.id)) throw new Error(`Duplicate product slug: ${item.id}`)
   slugs.add(item.id)
-  const document = {_id: `product.${item.id}`, _type: 'product', slug: {_type: 'slug', current: item.id}, archived: false, sortOrder: index, quizIntentions: [...new Set((item.tags || []).flatMap(tag => tagQuiz[tag] || []))]}
+  const document = {_id: `product-${item.id}`, _type: 'product', slug: {_type: 'slug', current: item.id}, archived: false, sortOrder: index, quizIntentions: [...new Set((item.tags || []).flatMap(tag => tagQuiz[tag] || []))]}
   for (const field of fields) if (item[field] != null) document[field] = item[field]
   planned.push({document, images: [item, ...(item.gallery || []).filter(photo => photo.image !== item.image)]})
 }
 for (const [index, [a, b, description]] of COUPLES.entries()) {
   if (!slugs.has(a) || !slugs.has(b)) throw new Error(`Unknown couple product: ${a} / ${b}`)
-  planned.push({document: {_id: `coupleSet.${a}.${b}`, _type: 'coupleSet', title: `${products.find(p => p.id === a).name} + ${products.find(p => p.id === b).name}`, description, sortOrder: index, products: [a, b].map((id, i) => ({_key: `product-${i}`, _type: 'reference', _ref: `product.${id}`}))}})
+  planned.push({document: {_id: `couple-set-${a}-${b}`, _type: 'coupleSet', title: `${products.find(p => p.id === a).name} + ${products.find(p => p.id === b).name}`, description, sortOrder: index, products: [a, b].map((id, i) => ({_key: `product-${i}`, _type: 'reference', _ref: `product-${id}`}))}})
 }
 for (const [index, [question, answer]] of siteFaq(config).entries()) {
-  planned.push({document: {_id: `faq.${String(index + 1).padStart(2, '0')}`, _type: 'faq', question, answer, sortOrder: index}})
+  planned.push({document: {_id: `faq-${String(index + 1).padStart(2, '0')}`, _type: 'faq', question, answer, sortOrder: index}})
 }
 const catalogPath = 'downloads/Bracelet_Catalogue_GEB.pdf'
 await stat(localFile(catalogPath))
