@@ -17,7 +17,10 @@ const product = defineType({
       const client = context.getClient({apiVersion: '2025-02-19', perspective: 'published'})
       const published = await client.getDocument(id)
       if (published?.slug?.current && published.slug.current !== value.current) return 'Published URLs cannot change. Edit the product name instead.'
-      const duplicate = await client.fetch('count(*[_type == "product" && slug.current == $slug && _id != $id])', {slug: value.current, id})
+      // Exclude this document's draft and the private IDs left by the initial
+      // preview import. Those legacy copies are hidden from public readers.
+      const excludedIds = [id, `drafts.${id}`, `product.${value.current}`]
+      const duplicate = await client.fetch('count(*[_type == "product" && slug.current == $slug && !(_id in $excludedIds)])', {slug: value.current, excludedIds})
       return duplicate === 0 || 'Another product already uses this URL.'
     })}),
     defineField({name: 'archived', title: 'Archived (hidden from shop)', type: 'boolean'}),
