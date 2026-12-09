@@ -9,7 +9,17 @@ const product = defineType({
   initialValue: {archived: false, sortOrder: 100},
   fields: [
     defineField({name: 'name', title: 'Product name', type: 'string', validation: r => r.required()}),
-    defineField({name: 'slug', title: 'Product URL identifier', description: 'Keep this unchanged after publishing to preserve links.', type: 'slug', options: {source: 'name'}, validation: r => r.required()}),
+    defineField({name: 'slug', title: 'Product URL identifier', description: 'Locked after the first publication so existing links keep working.', type: 'slug', options: {source: 'name'}, validation: r => r.required().custom(async (value, context) => {
+      if (!value?.current) return true
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.current)) return 'Use lowercase letters, numbers, and hyphens.'
+      const id = context.document?._id?.replace(/^drafts\./, '')
+      if (!id) return true
+      const client = context.getClient({apiVersion: '2025-02-19', perspective: 'published'})
+      const published = await client.getDocument(id)
+      if (published?.slug?.current && published.slug.current !== value.current) return 'Published URLs cannot change. Edit the product name instead.'
+      const duplicate = await client.fetch('count(*[_type == "product" && slug.current == $slug && _id != $id])', {slug: value.current, id})
+      return duplicate === 0 || 'Another product already uses this URL.'
+    })}),
     defineField({name: 'archived', title: 'Archived (hidden from shop)', type: 'boolean'}),
     defineField({name: 'sortOrder', title: 'Display order', type: 'number'}),
     defineField({name: 'stone', title: 'Stone name', type: 'string'}),
@@ -22,7 +32,7 @@ const product = defineType({
     defineField({name: 'description', title: 'Description', type: 'text'}),
     strings('benefits', 'Benefits'),
     ...['details', 'keywords', 'association', 'care', 'meaning', 'wear', 'gift'].map(name => defineField({name, title: name[0].toUpperCase() + name.slice(1), type: 'text', rows: 3})),
-    defineField({name: 'mainImage', title: 'Main image', type: 'productPhoto'}),
+    defineField({name: 'mainImage', title: 'Main image', type: 'productPhoto', validation: r => r.required()}),
     defineField({name: 'gallery', title: 'Additional images', type: 'array', of: [defineArrayMember({type: 'productPhoto'})]}),
   ],
   preview: {select: {title: 'name', subtitle: 'stone', media: 'mainImage'}},
@@ -30,7 +40,7 @@ const product = defineType({
 
 const coupleSet = defineType({name: 'coupleSet', title: 'Couple sets', type: 'document', fields: [
   defineField({name: 'title', type: 'string', title: 'Name', validation: r => r.required()}),
-  defineField({name: 'products', type: 'array', title: 'Bracelets', of: [defineArrayMember({type: 'reference', to: [{type: 'product'}]})], validation: r => r.length(2)}),
+  defineField({name: 'products', type: 'array', title: 'Bracelets', of: [defineArrayMember({type: 'reference', to: [{type: 'product'}]})], validation: r => r.required().length(2).unique()}),
   defineField({name: 'description', type: 'text', title: 'Description'}),
   defineField({name: 'sortOrder', type: 'number', title: 'Display order'}),
 ]})
@@ -45,6 +55,7 @@ const siteSettings = defineType({name: 'siteSettings', title: 'Website content a
   defineField({name: 'title', type: 'string', title: 'Internal name', initialValue: 'Website settings'}),
   defineField({name: 'heroTitle', type: 'string', title: 'Homepage headline'}),
   defineField({name: 'heroText', type: 'text', title: 'Homepage introduction'}),
+  defineField({name: 'aboutTitle', type: 'string', title: 'Our story heading'}),
   defineField({name: 'aboutText', type: 'text', title: 'Our story'}),
   defineField({name: 'phoneWa', type: 'string', title: 'WhatsApp number with country code'}),
   defineField({name: 'phoneDisplay', type: 'string', title: 'Displayed phone number'}),
