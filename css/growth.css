@@ -2,6 +2,7 @@
    Dark Celestial tokens. Loaded on the home page and on generated pages. */
 
 .quiz-section { position: relative; z-index: 1; }
+.quiz-section .section-header { margin-bottom: 1.5rem; }
 .quiz-card {
   max-width: 720px;
   margin: 0 auto;
@@ -9,6 +10,7 @@
   border: 1px solid rgba(201, 168, 76, .18);
   padding: clamp(1.1rem, 3vw, 2rem);
 }
+.quiz-card:has(.quiz-start) { text-align: center; }
 .quiz-dots { display: flex; gap: .45rem; margin-bottom: .8rem; }
 .quiz-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(240, 234, 216, .2); }
 .quiz-dot.on { background: #c9a84c; }

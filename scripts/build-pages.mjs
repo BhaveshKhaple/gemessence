@@ -168,7 +168,7 @@ const COUPLES = [
 ];
 
 function catalogLink(source) {
-  return `<a class="nav-catalog" href="/downloads/gem-essence-bracelet-benefits-guide.pdf" download="gem-essence-bracelet-benefits-guide.pdf" target="_blank" rel="noopener" data-catalog-download data-source="${source}">Download Catalog / Benefits Guide (PDF)</a>`;
+  return `<a class="nav-catalog" href="/downloads/Bracelet_Catalogue_GEB.pdf" download="Bracelet_Catalogue_GEB.pdf" target="_blank" rel="noopener" data-catalog-download data-source="${source}">Download Catalog (PDF)</a>`;
 }
 
 function coupleCards() {

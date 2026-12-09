@@ -319,10 +319,10 @@ function initFilters() {
         return;
       }
 
-      anime({ targets: '.product-card', opacity: 0, translateY: 8, duration: 150, easing: 'easeOutQuad',
+      anime({ targets: '.product-card', opacity: 0, duration: 150, easing: 'easeOutQuad',
         complete() {
           cards().forEach(c => c.classList.toggle('hidden', hide(c)));
-          anime({ targets: '.product-card:not(.hidden)', opacity: [0,1], translateY: [14,0],
+          anime({ targets: '.product-card:not(.hidden)', opacity: [0,1],
             duration: 280, delay: anime.stagger(35), easing: 'easeOutQuad' });
         }
       });
@@ -658,7 +658,7 @@ function initGSAP() {
   ScrollTrigger.create({ trigger:'#productsGrid', start:'top 88%', once:true,
     onEnter() {
       gsap.from('.product-card', {
-        opacity:0, y: isMobile ? 20 : 44, scale: isMobile ? 1 : .97,
+        opacity:0,
         duration: isMobile ? .45 : .7,
         stagger: isMobile ? .03 : .055,
         ease:'power2.out'
