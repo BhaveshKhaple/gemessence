@@ -2,6 +2,28 @@
   "version": 2,
   "framework": null,
   "cleanUrls": true,
+  "functions": {
+    "api/storefront.js": {
+      "includeFiles": "{templates/**,src/data/*.json,js/site-config.js}"
+    }
+  },
+  "routes": [
+    { "src": "/index\\.html", "status": 308, "headers": { "Location": "/" } },
+    { "src": "/bracelets/index\\.html", "status": 308, "headers": { "Location": "/bracelets" } },
+    { "src": "/bracelets/([a-z0-9-]+)\\.html", "status": 308, "headers": { "Location": "/bracelets/$1" } },
+    { "src": "/faq\\.html", "status": 308, "headers": { "Location": "/faq" } },
+    { "src": "/find-your-crystal\\.html", "status": 308, "headers": { "Location": "/find-your-crystal" } },
+    { "src": "/", "dest": "/api/storefront?page=home" },
+    { "src": "/bracelets", "dest": "/api/storefront?page=collection" },
+    { "src": "/bracelets/([a-z0-9-]+)", "dest": "/api/storefront?page=product&slug=$1" },
+    { "src": "/faq", "dest": "/api/storefront?page=faq" },
+    { "src": "/find-your-crystal", "dest": "/api/storefront?page=quiz" },
+    { "src": "/sitemap\\.xml", "dest": "/api/storefront?page=sitemap" },
+    { "src": "/src/data/products\\.json", "dest": "/api/storefront?page=products" },
+    { "src": "/js/site-config\\.js", "dest": "/api/storefront?page=config" },
+    { "src": "/downloads/Bracelet_Catalogue_GEB\\.pdf", "dest": "/api/storefront?page=catalog" },
+    { "handle": "filesystem" }
+  ],
   "redirects": [
     { "source": "/404", "destination": "/page-not-found", "permanent": false }
   ],

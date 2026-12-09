@@ -107,7 +107,7 @@
     chrysocolla: 'Chrysocolla'
   };
 
-  var ORDER = Object.keys(NAMES);
+  var availableProducts = [];
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -124,7 +124,7 @@
   }
 
   function rank(scores, q1) {
-    return ORDER.slice().sort(function (a, b) {
+    return availableProducts.map(function (p) { return p.id; }).sort(function (a, b) {
       var d = (scores[b] || 0) - (scores[a] || 0);
       if (d) return d;
       return (q1[b] || 0) - (q1[a] || 0);
@@ -215,7 +215,17 @@
     }
 
     function renderResult() {
-      var ordered = rank(scores, q1scores);
+      var intention = answers[0] && answers[0].id;
+      var eligible = availableProducts.filter(function (p) {
+        return Array.isArray(p.quizIntentions) && p.quizIntentions.indexOf(intention) !== -1;
+      }).map(function (p) { return p.id; });
+      var ordered = rank(scores, q1scores).filter(function (id) { return eligible.indexOf(id) !== -1; });
+      if (!ordered.length) {
+        mount.innerHTML = '<div class="quiz-card quiz-result"><h3>No bracelet matches this intention right now</h3><p>Explore the available collection or ask us on WhatsApp for help.</p><a class="btn-gold" href="/bracelets">Browse bracelets →</a><button type="button" class="btn-outline" data-retake>Retake</button></div>';
+        mount.querySelector('[data-retake]').addEventListener('click', function () { step = -1; answers = []; scores = {}; q1scores = {}; started = false; renderStart(); });
+        if (w.GE) w.GE.track('quiz_complete', { result_stone: 'none', alt_stones: '' });
+        return;
+      }
       var top = ordered[0];
       var alts = ordered.slice(1, 3);
       var gift = answers[4] && answers[4].id === 'gift';
@@ -232,7 +242,7 @@
           '<h3 class="quiz-result-title">' + esc(heading) + ' ✨</h3>' +
           '<p>' + esc(LINES[top] || '') + '</p>' +
           '<p><strong>Why it matched you:</strong> you\'re looking for ' + esc(q1) + ', and you often feel ' + esc(q2) + '.</p>' +
-          '<p>Also aligned with you: <a href="/bracelets/' + alts[0] + '">' + esc(NAMES[alts[0]]) + '</a> · <a href="/bracelets/' + alts[1] + '">' + esc(NAMES[alts[1]]) + '</a></p>' +
+          (alts.length ? '<p>Also aligned with you: ' + alts.map(function (id) { return '<a href="/bracelets/' + esc(id) + '">' + esc(NAMES[id]) + '</a>'; }).join(' · ') + '</p>' : '') +
           '<p class="quiz-perk">' + esc(cfg.firstOrderPerk || 'Gift wrapping available') + '. Mention ' + esc(cfg.firstOrderCode || 'FIRST CRYSTAL') + ' on WhatsApp.</p>' +
           '<label class="check"><input type="checkbox" name="consent_marketing_wa"> I\'m happy to receive occasional Gem Essence updates on WhatsApp. I can reply STOP anytime.</label>' +
           '<div class="quiz-actions">' +
@@ -336,7 +346,21 @@
   }
 
   function boot() {
-    document.querySelectorAll('[data-quiz]').forEach(mountQuiz);
+    var mounts = document.querySelectorAll('[data-quiz]');
+    if (!mounts.length) return;
+    fetch('/src/data/products.json', {cache: 'no-store'}).then(function (response) {
+      if (!response.ok) throw new Error('Catalog unavailable');
+      return response.json();
+    }).then(function (products) {
+      availableProducts = products.filter(function (p) { return p && p.id && p.name; });
+      availableProducts.forEach(function (p) {
+        NAMES[p.id] = p.name.replace(/ Bracelet$/i, '');
+        LINES[p.id] = p.meaning || p.description || LINES[p.id] || '';
+      });
+      mounts.forEach(mountQuiz);
+    }).catch(function () {
+      mounts.forEach(function (mount) { mount.innerHTML = '<p>The quiz is temporarily unavailable. <a href="/bracelets">Browse bracelets</a> or try again shortly.</p>'; });
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

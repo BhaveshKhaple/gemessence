@@ -9,18 +9,21 @@ import { execSync } from 'node:child_process';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { COUPLES, siteFaq } from '../sanity-studio/lib/seed-content.mjs';
+import { COUPLES as SEED_COUPLES, siteFaq } from '../sanity-studio/lib/seed-content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const today = new Date().toISOString().slice(0, 10);
 
 const sandbox = { window: {} };
 vm.runInNewContext(readFileSync(path.join(root, 'js/site-config.js'), 'utf8'), sandbox);
-const CFG = sandbox.window.GE_CONFIG;
+const BASE_CONFIG = sandbox.window.GE_CONFIG;
+let CFG = BASE_CONFIG;
 
-const products = JSON.parse(readFileSync(path.join(root, 'src/data/products.json'), 'utf8'));
+let products = JSON.parse(readFileSync(path.join(root, 'src/data/products.json'), 'utf8'));
 const reviews = JSON.parse(readFileSync(path.join(root, 'src/data/reviews.json'), 'utf8'));
-const byId = Object.fromEntries(products.map(p => [p.id, p]));
+let byId = Object.fromEntries(products.map(p => [p.id, p]));
+let COUPLES = SEED_COUPLES;
+let catalogUrl = '/downloads/Bracelet_Catalogue_GEB.pdf';
 
 const H1 = {
   'tigers-eye': "Tiger's Eye Bracelet",
@@ -90,6 +93,7 @@ const PAIRS = {
   'rainbow-moonstone': ['chrysocolla', 'moonstone'],
   chrysocolla: ['rainbow-moonstone', 'amazonite']
 };
+const BASE_PAIRS = structuredClone(PAIRS);
 
 const LLMS = {
   'tigers-eye': 'courage and confidence',
@@ -159,7 +163,7 @@ function uniqueNames(list, primary) {
 }
 
 function catalogLink(source) {
-  return `<a class="nav-catalog" href="/downloads/Bracelet_Catalogue_GEB.pdf" download="Bracelet_Catalogue_GEB.pdf" target="_blank" rel="noopener" data-catalog-download data-source="${source}">Download Catalog (PDF)</a>`;
+  return `<a class="nav-catalog" href="${esc(catalogUrl)}" download="Bracelet_Catalogue_GEB.pdf" target="_blank" rel="noopener" data-catalog-download data-source="${source}">Download Catalog (PDF)</a>`;
 }
 
 function coupleCards() {
@@ -234,6 +238,7 @@ function jsonScript(obj) {
 }
 
 function srcset(rel, widths, full) {
+  if (/^https:\/\//.test(rel)) return `${rel} ${full}w`;
   const clean = String(rel).replace(/^\//, '');
   const dot = clean.lastIndexOf('.');
   const stem = clean.slice(0, dot);
@@ -246,9 +251,11 @@ function srcset(rel, widths, full) {
 function picture(img, alt, widths, w, h, eager) {
   const webp = img.image || img;
   const jpg = img.imageJpg || img;
+  const src = /^https:\/\//.test(jpg) ? jpg : `/${jpg}`;
+  if (/^https:\/\//.test(webp)) return `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   return `<picture>
   <source srcset="${esc(srcset(webp, widths, w))}" sizes="(max-width: 800px) 92vw, 520px" type="image/webp">
-  <img src="/${esc(jpg)}" srcset="${esc(srcset(jpg, widths, w))}" sizes="(max-width: 800px) 92vw, 520px" alt="${esc(alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+  <img src="${esc(src)}" srcset="${esc(srcset(jpg, widths, w))}" sizes="(max-width: 800px) 92vw, 520px" alt="${esc(alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
 </picture>`;
 }
 
@@ -532,7 +539,7 @@ function productPage(p) {
   if (n < 40 || n > 60) console.warn(`capsule ${p.id}: ${n} words`);
   const faqs = productFaqs(p);
   const aka = alsoKnown(p);
-  const pairs = PAIRS[p.id].map(id => byId[id]);
+  const pairs = (PAIRS[p.id] || []).map(id => byId[id]).filter(Boolean).slice(0, 2);
   const mine = visibleReviews(p);
   const altNames = uniqueNames([p.aka, p.aka_hi, p.aka_mr], H1[p.id]);
   const props = [
@@ -548,7 +555,7 @@ function productPage(p) {
     name: H1[p.id],
     alternateName: altNames,
     description: `Natural ${p.stone.toLowerCase()} bead bracelet, hand-strung in ${CFG.city}. Traditionally associated with ${p.association}.`,
-    image: [absUrl('/' + p.imageJpg)],
+    image: [/^https:\/\//.test(p.imageJpg) ? p.imageJpg : absUrl('/' + p.imageJpg)],
     url: absUrl(`/bracelets/${p.id}`),
     sku: 'GE-' + p.id.toUpperCase(),
     brand: { '@type': 'Brand', name: 'Gem Essence' },
@@ -596,7 +603,7 @@ function productPage(p) {
     title: TITLES[p.id],
     description: metaFor(p),
     path: `/bracelets/${p.id}`,
-    image: absUrl(`/images/og/${p.id}.jpg`),
+    image: /^https:\/\//.test(p.imageJpg) ? p.imageJpg : absUrl(`/images/og/${p.id}.jpg`),
     ogType: 'product',
     pageType: 'product',
     product: p,
@@ -606,7 +613,7 @@ function productPage(p) {
   <article class="product">
     <div>
       <div class="product-photo">${picture(p, p.alt, p.srcWidths, p.imageWidth, p.imageHeight, true)}</div>
-      ${extraShots.length ? `<div class="thumbs">${extraShots.map(g => `<img src="/${esc(g.imageJpg)}" alt="${esc(g.alt)}" width="${g.imageWidth}" height="${g.imageHeight}" loading="lazy" decoding="async">`).join('')}</div>` : ''}
+      ${extraShots.length ? `<div class="thumbs">${extraShots.map(g => `<img src="${esc(/^https:\/\//.test(g.imageJpg) ? g.imageJpg : '/' + g.imageJpg)}" alt="${esc(g.alt)}" width="${g.imageWidth}" height="${g.imageHeight}" loading="lazy" decoding="async">`).join('')}</div>` : ''}
     </div>
     <div>
       <p class="eyebrow">${esc(p.intention)}</p>
@@ -649,7 +656,7 @@ function productPage(p) {
   ${floatWa('float', p.id, `Hello Gem Essence! I would like to ask about the ${p.name}.`)}
   ${scriptsClose('')}
 `;
-  if (TITLES[p.id].length > 60) throw new Error('title too long ' + p.id + ' ' + TITLES[p.id].length);
+  if (TITLES[p.id].length > 60) console.warn('long title ' + p.id);
   return html;
 }
 
@@ -710,7 +717,7 @@ function collectionPage() {
   ${footer()}${scriptsClose('')}`;
 }
 
-const FAQ = siteFaq(CFG);
+let FAQ = siteFaq(CFG);
 
 function faqPage() {
   const graph = {
@@ -1098,6 +1105,61 @@ function write(rel, contents) {
   console.log('wrote', rel);
 }
 
+export function renderPublishedPage(route, content, slug) {
+  if (!content?.settings || !Array.isArray(content.products)) throw new Error('Published content is required');
+  CFG = {...BASE_CONFIG, ...content.settings};
+  catalogUrl = '/downloads/Bracelet_Catalogue_GEB.pdf';
+  products = content.products.map(p => ({
+    ...p, stone: p.stone || p.name.replace(/ Bracelet$/i, ''), details: p.details || '',
+    care: p.care || '', association: p.association || p.intention || '',
+    intention: p.intention || '', tags: p.tags || [], imageJpg: p.imageJpg || p.image,
+  }));
+  byId = Object.fromEntries(products.map(p => [p.id, p]));
+  for (const p of products) {
+    H1[p.id] = p.name;
+    TITLES[p.id] = `${p.name} · Gem Essence`;
+    PAIRS[p.id] = (BASE_PAIRS[p.id] || []).filter(id => byId[id]);
+    if (!PAIRS[p.id].length) PAIRS[p.id] = products.filter(other => other.id !== p.id).slice(0, 2).map(other => other.id);
+  }
+  COUPLES = content.coupleSets.map(set => [...set.productIds, set.description || '']);
+  FAQ = content.faqs.map(f => [f.question, f.answer]);
+  switch (route) {
+    case 'product': return byId[slug] ? productPage(byId[slug]) : null;
+    case 'collection': return collectionPage();
+    case 'faq': return faqPage();
+    case 'quiz': return quizPage();
+    case 'home': return homePage(content.settings);
+    case 'sitemap': return sitemap([
+      {loc: absUrl('/'), lastmod: today},
+      {loc: absUrl('/bracelets'), lastmod: today},
+      ...products.map(p => ({loc: absUrl(`/bracelets/${p.id}`), lastmod: today, image: p.image})),
+      {loc: absUrl('/faq'), lastmod: today},
+      {loc: absUrl('/find-your-crystal'), lastmod: today},
+      {loc: absUrl('/crystal-care-guide'), lastmod: today},
+      {loc: absUrl('/crystal-bracelets-chhatrapati-sambhajinagar'), lastmod: today},
+      {loc: absUrl('/privacy'), lastmod: today},
+    ]);
+    default: throw new Error(`Unknown page: ${route}`);
+  }
+}
+
+function homePage(settings) {
+  let html = readFileSync(path.join(root, 'templates/home.html'), 'utf8');
+  const replace = (pattern, markup) => { html = html.replace(pattern, markup); };
+  replace(/<h1 class="hero-title">[\s\S]*?<\/h1>/, `<h1 class="hero-title">${esc(settings.heroTitle || 'Gem Essence')}</h1>`);
+  replace(/<p class="hero-sub">[\s\S]*?<\/p>/, `<p class="hero-sub">${esc(settings.heroText || '')}</p>`);
+  replace(/<h2 class="about-title">[\s\S]*?<\/h2>/, `<h2 class="about-title">${esc(settings.aboutTitle || '')}</h2>`);
+  replace(/<div class="about-body">[\s\S]*?<\/div>/, `<div class="about-body"><p>${esc(settings.aboutText || '')}</p></div>`);
+  replace(/(<section class="section" id="couple-sets"[\s\S]*?<div class="couple-grid">)[\s\S]*?(<\/div>\s*<\/section>)/, `$1${coupleCards()}$2`);
+  html = html.replaceAll('/downloads/Bracelet_Catalogue_GEB.pdf', esc(catalogUrl));
+  html = html.replaceAll(BASE_CONFIG.phoneWa, esc(CFG.phoneWa || BASE_CONFIG.phoneWa));
+  html = html.replaceAll(BASE_CONFIG.phoneDisplay, esc(CFG.phoneDisplay || BASE_CONFIG.phoneDisplay));
+  html = html.replaceAll(BASE_CONFIG.email, esc(CFG.email || BASE_CONFIG.email));
+  html = html.replaceAll(BASE_CONFIG.instagram, esc(CFG.instagram || BASE_CONFIG.instagram));
+  html = html.replace(/\bTwenty\b/g, String(products.length)).replace(/\btwenty\b/g, String(products.length));
+  return html;
+}
+
 function escapeXml(s) {
   return s.replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
 }
@@ -1195,7 +1257,9 @@ async function main() {
   console.log('done', today);
 }
 
-main().catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch(err => {
+    console.error(err);
+    process.exit(1);
+  });
+}

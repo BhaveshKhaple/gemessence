@@ -12,3 +12,10 @@ run-seo.js
 chatbot.js
 .env*
 node_modules/
+# Dynamic storefront pages are rendered by api/storefront.js.
+index.html
+bracelets/*.html
+faq.html
+find-your-crystal.html
+sitemap.xml
+downloads/Bracelet_Catalogue_GEB.pdf
