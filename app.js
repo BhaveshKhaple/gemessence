@@ -17,7 +17,7 @@ const INTENTIONS = [
   { filter:'spiritual',  name:'Spirit',     sym:'✧', line:'Cleanse & align',        stone:'Selenite' }
 ];
 
-const IG = 'https://www.instagram.com/gemessencebracelet19/';
+const IG = () => (window.GE_CONFIG && window.GE_CONFIG.instagram) || 'https://www.instagram.com/gemessencebracelet19/';
 const CARD_SIZES = '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 340px';
 
 function srcset(path, widths, fullWidth) {
@@ -32,8 +32,7 @@ function srcset(path, widths, fullWidth) {
 /* ─── STATE & HELPERS ──────────────────────────────────────── */
 let cart = [];
 const $ = id => document.getElementById(id);
-const WA = '917249625559';
-const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+const waLink = msg => `https://wa.me/${(window.GE_CONFIG && window.GE_CONFIG.phoneWa) || '917249625559'}?text=${encodeURIComponent(msg)}`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function orderMessage(items) {
@@ -537,7 +536,7 @@ function openDetail(id, opener) {
         <p class="pd-care"><a href="/bracelets/${esc(p.id)}">Open the ${esc(p.stone)} page</a></p>
         <div class="pd-actions">
           <a class="btn-wa-order" data-source="modal" data-items="${esc(p.id)}" href="${waLink(orderMessage([p]))}" target="_blank" rel="noopener">Order on WhatsApp</a>
-          <a class="order-btn order-btn-ig" data-source="modal" data-items="${esc(p.id)}" href="${IG}" target="_blank" rel="noopener">DM on Instagram</a>
+          <a class="order-btn order-btn-ig" data-source="modal" data-items="${esc(p.id)}" href="${esc(IG())}" target="_blank" rel="noopener">DM on Instagram</a>
           <button class="card-cta" type="button" data-detail-add="${esc(p.id)}">Add to enquiry list</button>
         </div>
       </div>

@@ -1,6 +1,7 @@
 {
   "scripts": {
-    "build:pages": "node scripts/build-pages.mjs"
+    "build:pages": "node scripts/build-pages.mjs",
+    "test:storefront": "node --test api/storefront.test.cjs sanity-studio/lib/catalog.test.mjs sanity-studio/lib/published-content.test.mjs"
   },
   "dependencies": {
     "puppeteer": "^24.40.0"
