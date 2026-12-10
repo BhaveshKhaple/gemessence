@@ -1,4 +1,6 @@
-const endpoint = 'https://ni1oz9ks.api.sanity.io/v2025-02-19/data/query/preview'
+const dataset = process.argv[2] || 'preview'
+if (!['preview', 'production'].includes(dataset)) throw new Error('Expected preview or production dataset')
+const endpoint = `https://ni1oz9ks.api.sanity.io/v2025-02-19/data/query/${dataset}`
 for (const query of ['count(*[_type == "product"])', 'count(*[_type == "faq"])', 'count(*)']) {
   for (const fresh of [false, true]) {
     const url = new URL(endpoint)
