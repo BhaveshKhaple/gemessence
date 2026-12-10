@@ -18,7 +18,7 @@ test('published pages render, missing products redirect, and outages return retr
   const result = {
     products: [{id: 'sample', name: 'Sample Bracelet', stone: 'Sample', intention: 'Calm', details: '8mm beads', care: 'Wipe dry.', main: {url: 'https://cdn.sanity.io/images/ni1oz9ks/preview/sample.jpg', alt: 'Sample on white', dimensions: {width: 600, height: 600}}, photos: []}],
     coupleSets: [], faqs: [{question: 'How?', answer: 'On WhatsApp.'}],
-    settings: {heroTitle: 'A new headline', heroText: 'Intro', aboutTitle: 'Our story', aboutText: 'Story', phoneWa: '917249625559', phoneDisplay: '+91 7249625559', email: 'gemessencebracelet@gmail.com', instagram: 'https://www.instagram.com/gemessencebracelet19/'},
+    settings: {heroTitle: 'A new headline', heroText: 'Intro', aboutTitle: 'Our story', aboutText: 'Story', phoneWa: '917249625559', phoneDisplay: '+91 7249625559', email: 'gemessencebracelet@gmail.com', instagram: 'https://www.instagram.com/gemessencebracelet19/', catalogUrl: 'https://cdn.sanity.io/files/ni1oz9ks/preview/abcdef0123456789.pdf'},
   }
   try {
     global.fetch = async () => ({ok: true, json: async () => ({result})})
@@ -38,6 +38,11 @@ test('published pages render, missing products redirect, and outages return retr
     const listing = response()
     await handler({method: 'GET', query: {page: 'products'}}, listing)
     assert.match(listing.body, /Renamed Bracelet/)
+    const catalog = response()
+    await handler({method: 'GET', query: {page: 'catalog'}}, catalog)
+    assert.equal(catalog.statusCode, 307)
+    assert.equal(catalog.headers.Location, 'https://cdn.sanity.io/files/ni1oz9ks/preview/abcdef0123456789.pdf?dl=Bracelet_Catalogue_GEB.pdf')
+    assert.equal(catalog.body, '')
     result.products[0].archived = true
     const archived = response()
     await handler({method: 'GET', query: {page: 'product', slug: 'sample'}}, archived)

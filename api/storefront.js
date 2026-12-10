@@ -25,13 +25,11 @@ module.exports = async function storefront(request, response) {
       return response.status(200).send(JSON.stringify(content.products))
     }
     if (page === 'catalog') {
-      const url = content.settings.catalogUrl
-      if (!/^https:\/\/cdn\.sanity\.io\/files\/ni1oz9ks\//.test(url || '')) throw new Error('Catalog asset is missing')
-      const file = await fetch(url, {cache: 'no-store', signal: AbortSignal.timeout(8000)})
-      if (!file.ok) throw new Error(`Catalog asset request failed (${file.status})`)
-      response.setHeader('Content-Type', 'application/pdf')
-      response.setHeader('Content-Disposition', 'attachment; filename="Bracelet_Catalogue_GEB.pdf"')
-      return response.status(200).send(Buffer.from(await file.arrayBuffer()))
+      const url = new URL(content.settings.catalogUrl)
+      if (url.protocol !== 'https:' || url.hostname !== 'cdn.sanity.io' || !/^\/files\/ni1oz9ks\/[a-z0-9_-]+\/[a-f0-9]+\.pdf$/.test(url.pathname)) throw new Error('Catalog asset is missing')
+      url.searchParams.set('dl', 'Bracelet_Catalogue_GEB.pdf')
+      response.setHeader('Location', url.toString())
+      return response.status(307).end()
     }
     if (page === 'config') {
       response.setHeader('Content-Type', 'application/javascript; charset=utf-8')
