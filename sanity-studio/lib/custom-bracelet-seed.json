@@ -1,0 +1,134 @@
+[
+  {
+    "_id": "custom-bracelet-warm-momentum",
+    "sortOrder": 1,
+    "title": "Warm Momentum",
+    "stones": "Carnelian • Sunstone • Tiger’s Eye",
+    "beadPattern": "8 Carnelian • 8 Sunstone • 8 Tiger’s Eye",
+    "designNotes": "I paired three warm-toned stones for a lively, coordinated look. Carnelian and sunstone add brighter orange and peach; Tiger’s Eye grounds the palette with rich golden-brown bands.",
+    "symbolism": "In crystal traditions, Carnelian is linked with creativity and initiative; Sunstone with optimism and personal warmth; Tiger’s Eye with confidence and steady focus. This blend is often chosen as a symbolic reminder to begin and stay engaged.",
+    "imageFilename": "warm-momentum.webp",
+    "imageAlt": "Warm Momentum custom bracelet concept featuring Carnelian, Sunstone, Tiger’s Eye"
+  },
+  {
+    "_id": "custom-bracelet-grounded-confidence",
+    "sortOrder": 2,
+    "title": "Grounded Confidence",
+    "stones": "Tiger’s Eye • Pyrite • Hakik Sulemani (Black Agate)",
+    "beadPattern": "8 Tiger’s Eye • 4 Pyrite • 8 Tiger’s Eye • 4 Hakik Sulemani",
+    "designNotes": "Tiger’s Eye carries the main golden-brown colour. Pyrite creates bright metallic focal beads, while black Hakik Sulemani gives the design contrast and a darker visual anchor.",
+    "symbolism": "Traditionally, Tiger’s Eye is associated with confidence and focus; Pyrite with ambition and abundance symbolism; and black agate with grounding and protection. Together they create a bold, purposeful design.",
+    "imageFilename": "grounded-confidence.webp",
+    "imageAlt": "Grounded Confidence custom bracelet concept featuring Tiger’s Eye, Pyrite, Hakik Sulemani (Black Agate)"
+  },
+  {
+    "_id": "custom-bracelet-moonlit-clarity",
+    "sortOrder": 3,
+    "title": "Moonlit Clarity",
+    "stones": "Moonstone • Rainbow Moonstone • Clear Quartz",
+    "beadPattern": "8 Moonstone • 8 Rainbow Moonstone • 8 Clear Quartz",
+    "designNotes": "The pale Moonstone and transparent Clear Quartz contrast with the darker smoky-grey Rainbow Moonstone. Its blue flash adds a visible accent while keeping the three stones easy to distinguish.",
+    "symbolism": "Moonstone is often linked with intuition and new beginnings; Rainbow Moonstone with reflection and emotional balance; Clear Quartz with clarity. This combination is chosen symbolically for calm reflection and a fresh-start reminder.",
+    "imageFilename": "moonlit-clarity.webp",
+    "imageAlt": "Moonlit Clarity custom bracelet concept featuring Moonstone, Rainbow Moonstone, Clear Quartz"
+  },
+  {
+    "_id": "custom-bracelet-fresh-growth",
+    "sortOrder": 4,
+    "title": "Fresh Growth",
+    "stones": "Green Aventurine • Citrine • Clear Quartz",
+    "beadPattern": "8 Green Aventurine • 8 Citrine • 8 Clear Quartz",
+    "designNotes": "Green and honey-yellow make a bright nature-inspired palette. Clear Quartz separates the colours and gives the bracelet a lighter, crisp finish.",
+    "symbolism": "Green Aventurine is traditionally associated with opportunity and growth; Citrine with optimism and abundance; Clear Quartz with clarity. People may choose this mix as a reminder to stay open to opportunities and take practical steps.",
+    "imageFilename": "fresh-growth.webp",
+    "imageAlt": "Fresh Growth custom bracelet concept featuring Green Aventurine, Citrine, Clear Quartz"
+  },
+  {
+    "_id": "custom-bracelet-golden-focus",
+    "sortOrder": 5,
+    "title": "Golden Focus",
+    "stones": "Clear Quartz • Citrine • Pyrite",
+    "beadPattern": "8 Clear Quartz • 12 Citrine • 4 Pyrite",
+    "designNotes": "Citrine forms the warm centre of the palette. Clear Quartz balances the stronger yellow with transparent beads, and Pyrite adds a few metallic highlights without making the bracelet too busy.",
+    "symbolism": "Citrine is commonly linked with optimism and abundance symbolism; Pyrite with ambition and prosperity symbolism; Clear Quartz with clarity. This combination is often selected as a visual cue for focused goals and positive effort.",
+    "imageFilename": "golden-focus.webp",
+    "imageAlt": "Golden Focus custom bracelet concept featuring Clear Quartz, Citrine, Pyrite"
+  },
+  {
+    "_id": "custom-bracelet-creative-spark",
+    "sortOrder": 6,
+    "title": "Creative Spark",
+    "stones": "Carnelian • Citrine • Pyrite",
+    "beadPattern": "10 Carnelian • 10 Citrine • 4 Pyrite",
+    "designNotes": "Orange Carnelian and golden Citrine create a bright, energetic colour pairing. Four Pyrite beads act as small metallic accents and keep the design from looking like a two-colour loop.",
+    "symbolism": "Carnelian is traditionally linked with creativity and action; Citrine with optimism; Pyrite with ambition and abundance symbolism. The blend can serve as a personal reminder to turn ideas into consistent effort.",
+    "imageFilename": "creative-spark.webp",
+    "imageAlt": "Creative Spark custom bracelet concept featuring Carnelian, Citrine, Pyrite"
+  },
+  {
+    "_id": "custom-bracelet-sunrise-calm",
+    "sortOrder": 7,
+    "title": "Sunrise Calm",
+    "stones": "Moonstone • Rainbow Moonstone • Sunstone",
+    "beadPattern": "8 Moonstone • 8 Rainbow Moonstone • 8 Sunstone",
+    "designNotes": "Creamy Moonstone and peach Sunstone frame the smoky-grey Rainbow Moonstone. Its stronger blue flash creates a darker contrast while preserving the soft sunrise palette.",
+    "symbolism": "Moonstone is associated in crystal traditions with intuition and change; Rainbow Moonstone with reflection; Sunstone with optimism and confidence. This mix is often chosen to symbolize balancing reflection with an upbeat outlook.",
+    "imageFilename": "sunrise-calm.webp",
+    "imageAlt": "Sunrise Calm custom bracelet concept featuring Moonstone, Rainbow Moonstone, Sunstone"
+  },
+  {
+    "_id": "custom-bracelet-seven-stone-everyday-mix",
+    "sortOrder": 8,
+    "title": "Seven-Stone Everyday Mix",
+    "stones": "Tiger’s Eye • Citrine • Green Aventurine • Carnelian • Moonstone • Pyrite • Hakik Sulemani",
+    "beadPattern": "4 each: Tiger’s Eye, Citrine, Green Aventurine, Carnelian, Moonstone • 2 Pyrite • 2 Hakik Sulemani",
+    "designNotes": "This seven-stone design combines warm and cool colours with Pyrite and Hakik Sulemani. The smaller quantities of the dark and metallic beads keep the multicolour layout balanced.",
+    "symbolism": "The stones carry varied traditional associations: confidence, optimism, growth, creativity, intuition, ambition and grounding. Choose this one if you like a colourful bracelet that represents several personal intentions at once.",
+    "imageFilename": "seven-stone-everyday-mix.webp",
+    "imageAlt": "Seven-Stone Everyday Mix custom bracelet concept featuring Tiger’s Eye, Citrine, Green Aventurine, Carnelian, Moonstone, Pyrite, Hakik Sulemani"
+  },
+  {
+    "_id": "custom-bracelet-earth-and-evergreen",
+    "sortOrder": 9,
+    "title": "Earth & Evergreen",
+    "stones": "Green Aventurine • Tiger’s Eye • Hakik Sulemani (Black Agate)",
+    "beadPattern": "8 Green Aventurine • 8 Tiger’s Eye • 8 Hakik Sulemani",
+    "designNotes": "Green, gold-brown and black create a strong earthy palette. The repeated groups make the three colours easy to distinguish and give the bracelet a grounded, everyday look.",
+    "symbolism": "Green Aventurine is traditionally associated with growth and opportunity; Tiger’s Eye with confidence and focus; black agate with grounding and protection. This combination is often chosen to symbolize steady progress with a practical outlook.",
+    "imageFilename": "earth-and-evergreen.webp",
+    "imageAlt": "Earth & Evergreen custom bracelet concept featuring Green Aventurine, Tiger’s Eye, Hakik Sulemani (Black Agate)"
+  },
+  {
+    "_id": "custom-bracelet-clear-intentions",
+    "sortOrder": 10,
+    "title": "Clear Intentions",
+    "stones": "Clear Quartz • Carnelian • Moonstone",
+    "beadPattern": "8 Clear Quartz • 8 Carnelian • 8 Moonstone",
+    "designNotes": "The transparent, orange and milky-white beads create a clean three-colour rhythm. Carnelian adds a vivid focal colour between two softer stones.",
+    "symbolism": "Clear Quartz is linked with clarity; Carnelian with creativity and initiative; Moonstone with intuition and new beginnings. This blend can serve as a symbolic reminder to think clearly, take action and make room for reflection.",
+    "imageFilename": "clear-intentions.webp",
+    "imageAlt": "Clear Intentions custom bracelet concept featuring Clear Quartz, Carnelian, Moonstone"
+  },
+  {
+    "_id": "custom-bracelet-full-spectrum-statement",
+    "sortOrder": 11,
+    "title": "Full-Spectrum Statement",
+    "stones": "Hakik Sulemani • Amethyst • Citrine • Pyrite • Sunstone • Tiger’s Eye • Green Aventurine • Carnelian",
+    "beadPattern": "3 beads each of all 8 stones • repeat the colour groups around the 24-bead loop",
+    "designNotes": "Eight different colours and finishes make the bracelet vivid and varied. Purple Amethyst adds a cool contrast among the warm orange, yellow, green, gold and black beads.",
+    "symbolism": "The stones are traditionally associated with grounding, intuition, optimism, ambition, confidence, growth and creativity. This is a symbolic all-purpose mix for someone who wants several intentions represented in one colourful design.",
+    "imageFilename": "full-spectrum-statement.webp",
+    "imageAlt": "Full-Spectrum Statement custom bracelet concept featuring Hakik Sulemani, Amethyst, Citrine, Pyrite, Sunstone, Tiger’s Eye, Green Aventurine, Carnelian"
+  },
+  {
+    "_id": "custom-bracelet-full-spectrum-moonlight",
+    "sortOrder": 12,
+    "title": "Full-Spectrum Moonlight",
+    "stones": "Hakik Sulemani • Moonstone • Citrine • Pyrite • Sunstone • Tiger’s Eye • Green Aventurine • Carnelian",
+    "beadPattern": "3 beads each of all 8 stones • repeat the colour groups around the 24-bead loop",
+    "designNotes": "This design follows the Full-Spectrum Statement palette and uses milky Moonstone in place of Amethyst. The pale Moonstone makes a softer break between the dark banded beads and the warmer colours.",
+    "symbolism": "The stones are traditionally associated with grounding, intuition, optimism, ambition, confidence, growth and creativity. Moonstone adds symbolism of reflection and new beginnings in place of Amethyst’s intuition and quiet reflection.",
+    "imageFilename": "full-spectrum-moonlight.webp",
+    "imageAlt": "Full-Spectrum Moonlight custom bracelet concept featuring Hakik Sulemani, Moonstone, Citrine, Pyrite, Sunstone, Tiger’s Eye, Green Aventurine, Carnelian"
+  }
+]

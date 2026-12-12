@@ -178,7 +178,39 @@ function coupleCards() {
   }).join('');
 }
 
-function setsSection() {
+function customBraceletCards(designs) {
+  if (!designs.length) return '';
+  const cards = designs.map(({title, stones, beadPattern, designNotes, symbolism, image}) => {
+    let photo = image.url;
+    if (photo.startsWith('https://')) {
+      const cdnUrl = new URL(photo);
+      cdnUrl.searchParams.set('w', '720');
+      cdnUrl.searchParams.set('auto', 'format');
+      photo = cdnUrl.href;
+    }
+    const enquiry = wa(`Hello Gem Essence!\n\nI would like a quote for the ${title} custom bracelet.\nStones: ${stones}\nWrist size:\n\nThank you!`);
+    return `<article class="custom-design">
+      <img src="${esc(photo)}" alt="${esc(image.alt)}" width="${image.dimensions.width}" height="${image.dimensions.height}" loading="lazy" decoding="async">
+      <div class="custom-design-content">
+        <h3>${esc(title)}</h3>
+        <p>${esc(stones)}</p>
+        <details>
+          <summary>Bead pattern and design notes</summary>
+          <dl>
+            <dt>Suggested 24-bead pattern</dt><dd>${esc(beadPattern)}</dd>
+            <dt>Why these beads</dt><dd>${esc(designNotes)}</dd>
+            <dt>Traditional symbolism</dt><dd>${esc(symbolism)}</dd>
+          </dl>
+        </details>
+        <a class="btn-wa-order" href="${enquiry}" data-source="custom" target="_blank" rel="noopener" aria-label="Ask about ${esc(title)} on WhatsApp">Ask on WhatsApp</a>
+      </div>
+    </article>`;
+  }).join('');
+  return `<p class="custom-design-intro">Explore mixed-stone designs by Kush Naik for Gem Essence. The images illustrate each concept. Bead counts and natural stone patterns may vary when your bracelet is made. Stone meanings come from symbolic traditions.</p>
+    <div class="custom-design-grid">${cards}</div>`;
+}
+
+function setsSection(customBracelets) {
   const custom = wa(`Hello Gem Essence!\n\nI would like a custom bracelet.\n\nPreferred stone:\nWrist size:\nDesign idea:\n\nThank you!`);
   return `<section id="couple-sets">
     <h2>Couple sets</h2>
@@ -187,6 +219,7 @@ function setsSection() {
   </section>
   <section id="custom-bracelets">
     <h2>Custom bracelets</h2>
+    ${customBraceletCards(customBracelets)}
     <div class="couple-grid">
       <article class="couple-card">
         <h3>Message bracelets</h3>
@@ -660,7 +693,7 @@ function productPage(p) {
   return html;
 }
 
-function collectionPage() {
+function collectionPage(customBracelets = []) {
   const items = products.map((p, i) => ({
     '@type': 'ListItem',
     position: i + 1,
@@ -709,11 +742,12 @@ function collectionPage() {
   <h1>Natural crystal bracelets</h1>
   <p class="capsule">Gem Essence hand-strings ${products.length} natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}). Each one is a ${esc(CFG.braceletSize.toLowerCase())}. Order on WhatsApp at ${esc(CFG.phoneDisplay)}. UPI is accepted. We deliver across India.</p>
   <p>${catalogLink('collection')}</p>
+  <p><a href="#custom-bracelets">Explore custom bracelets</a></p>
   <div class="chips" role="group" aria-label="Filter by intention">
     ${FILTERS.map(([id, label], i) => `<button type="button" data-chip="${id}" aria-pressed="${i === 0 ? 'true' : 'false'}" class="${i === 0 ? 'active' : ''}">${label}</button>`).join('')}
   </div>
   <div class="grid-cards">${products.map(card).join('')}</div>
-  ${setsSection()}
+  ${setsSection(customBracelets)}
   ${footer()}${scriptsClose('')}`;
 }
 
@@ -1125,10 +1159,10 @@ export function renderPublishedPage(route, content, slug) {
   FAQ = content.faqs.map(f => [f.question, f.answer]);
   switch (route) {
     case 'product': return byId[slug] ? productPage(byId[slug]) : null;
-    case 'collection': return collectionPage();
+    case 'collection': return collectionPage(content.customBracelets ?? []);
     case 'faq': return faqPage();
     case 'quiz': return quizPage();
-    case 'home': return homePage(content.settings);
+    case 'home': return homePage(content.settings, content.customBracelets ?? []);
     case 'sitemap': return sitemap([
       {loc: absUrl('/'), lastmod: today},
       {loc: absUrl('/bracelets'), lastmod: today},
@@ -1143,20 +1177,21 @@ export function renderPublishedPage(route, content, slug) {
   }
 }
 
-function homePage(settings) {
+function homePage(settings, customBracelets) {
   let html = readFileSync(path.join(root, 'templates/home.html'), 'utf8');
-  const replace = (pattern, markup) => { html = html.replace(pattern, markup); };
+  const replace = (pattern, markup) => { html = html.replace(pattern, () => markup); };
   replace(/<h1 class="hero-title">[\s\S]*?<\/h1>/, `<h1 class="hero-title">${esc(settings.heroTitle || 'Gem Essence')}</h1>`);
   replace(/<p class="hero-sub">[\s\S]*?<\/p>/, `<p class="hero-sub">${esc(settings.heroText || '')}</p>`);
   replace(/<h2 class="about-title">[\s\S]*?<\/h2>/, `<h2 class="about-title">${esc(settings.aboutTitle || '')}</h2>`);
   replace(/<div class="about-body">[\s\S]*?<\/div>/, `<div class="about-body"><p>${esc(settings.aboutText || '')}</p></div>`);
-  replace(/(<section class="section" id="couple-sets"[\s\S]*?<div class="couple-grid">)[\s\S]*?(<\/div>\s*<\/section>)/, `$1${coupleCards()}$2`);
+  html = html.replace(/(<section class="section" id="couple-sets"[\s\S]*?<div class="couple-grid">)[\s\S]*?(<\/div>\s*<\/section>)/, (_, open, close) => `${open}${coupleCards()}${close}`);
   html = html.replaceAll('/downloads/Bracelet_Catalogue_GEB.pdf', esc(catalogUrl));
   html = html.replaceAll(BASE_CONFIG.phoneWa, esc(CFG.phoneWa || BASE_CONFIG.phoneWa));
   html = html.replaceAll(BASE_CONFIG.phoneDisplay, esc(CFG.phoneDisplay || BASE_CONFIG.phoneDisplay));
   html = html.replaceAll(BASE_CONFIG.email, esc(CFG.email || BASE_CONFIG.email));
   html = html.replaceAll(BASE_CONFIG.instagram, esc(CFG.instagram || BASE_CONFIG.instagram));
   html = html.replace(/\bTwenty\b/g, String(products.length)).replace(/\btwenty\b/g, String(products.length));
+  replace('<!-- Custom bracelet designs -->', customBraceletCards(customBracelets));
   return html;
 }
 
