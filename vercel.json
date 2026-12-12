@@ -4,7 +4,7 @@
   "cleanUrls": true,
   "functions": {
     "api/storefront.js": {
-      "includeFiles": "{templates/**,src/data/*.json,js/site-config.js}"
+      "includeFiles": "{templates/**,src/data/*.json,js/site-config.js,sanity-studio/lib/custom-bracelet-seed.json}"
     }
   },
   "routes": [

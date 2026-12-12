@@ -54,6 +54,23 @@ const faq = defineType({name: 'faq', title: 'Frequently asked questions', type: 
   defineField({name: 'sortOrder', type: 'number', title: 'Display order'}),
 ], preview: {select: {title: 'question'}}})
 
+const customBracelet = defineType({
+  name: 'customBracelet', title: 'Custom bracelet designs', type: 'document',
+  initialValue: {archived: false, sortOrder: 100},
+  orderings: [{title: 'Display order', name: 'displayOrder', by: [{field: 'sortOrder', direction: 'asc'}, {field: 'title', direction: 'asc'}]}],
+  fields: [
+    defineField({name: 'title', type: 'string', validation: r => r.required()}),
+    defineField({name: 'stones', type: 'string', description: 'List the stones in the order they should appear on the card.', validation: r => r.required()}),
+    defineField({name: 'beadPattern', type: 'string', title: 'Suggested 24-bead pattern', validation: r => r.required()}),
+    defineField({name: 'designNotes', type: 'text', title: 'Why these beads', rows: 3, validation: r => r.required()}),
+    defineField({name: 'symbolism', type: 'text', title: 'Traditional symbolism', rows: 3, validation: r => r.required()}),
+    defineField({name: 'image', type: 'productPhoto', title: 'Concept image', validation: r => r.required()}),
+    defineField({name: 'sortOrder', type: 'number', title: 'Display order', validation: r => r.integer().min(0)}),
+    defineField({name: 'archived', type: 'boolean', title: 'Archived (hidden from website)'}),
+  ],
+  preview: {select: {title: 'title', subtitle: 'stones', media: 'image'}},
+})
+
 const siteSettings = defineType({name: 'siteSettings', title: 'Website content and contact', type: 'document', fields: [
   defineField({name: 'title', type: 'string', title: 'Internal name', initialValue: 'Website settings'}),
   defineField({name: 'heroTitle', type: 'string', title: 'Homepage headline'}),
@@ -67,4 +84,4 @@ const siteSettings = defineType({name: 'siteSettings', title: 'Website content a
   defineField({name: 'catalog', type: 'file', title: 'Downloadable catalog PDF', options: {accept: 'application/pdf'}}),
 ]})
 
-export const schemaTypes = [photo, product, coupleSet, faq, siteSettings]
+export const schemaTypes = [photo, product, coupleSet, faq, customBracelet, siteSettings]
