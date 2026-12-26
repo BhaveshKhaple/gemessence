@@ -233,18 +233,20 @@ function setsSection(customBracelets) {
   <section id="custom-bracelets">
     <h2>Custom bracelets</h2>
     ${customBraceletCards(customBracelets)}
-    <div class="couple-grid">
-      <article class="couple-card">
+    <div class="custom-kinds">
+      <article class="custom-kind">
         <h3>Message bracelets</h3>
         <p>Ask about a word or message you would like to wear or gift.</p>
       </article>
-      <article class="couple-card">
+      <article class="custom-kind">
         <h3>Rashi bracelets</h3>
         <p>Ask about a design inspired by your rashi.</p>
       </article>
     </div>
-    <p>For a quote, share your preferred stone, wrist size and design idea.</p>
-    <p><a class="btn-wa-order" data-source="custom" href="${custom}" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+    <div class="custom-quote">
+      <p>For a quote, share your preferred stone, wrist size and design idea.</p>
+      <a class="btn-wa-order" data-source="custom" href="${custom}" target="_blank" rel="noopener">Message us on WhatsApp</a>
+    </div>
   </section>`;
 }
 
