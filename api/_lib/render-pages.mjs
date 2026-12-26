@@ -13,6 +13,17 @@ import { COUPLES as SEED_COUPLES, siteFaq } from '../../sanity-studio/lib/seed-c
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const today = new Date().toISOString().slice(0, 10);
+// Change these when the wording of a hand-written page changes. The sitemap and
+// the visible "Last updated" lines both read them.
+const UPDATED = {
+  city: '2026-12-26',
+  meanings: '2026-12-26',
+  faq: '2026-12-26',
+  care: '2026-11-29',
+  privacy: '2026-11-29'
+};
+const CITY_PATH = '/crystal-bracelets-chhatrapati-sambhajinagar';
+const CITY_ALTERNATES = [['en-IN', CITY_PATH], ['mr-IN', '/mr' + CITY_PATH], ['hi-IN', '/hi' + CITY_PATH], ['x-default', CITY_PATH]];
 
 const sandbox = { window: {} };
 vm.runInNewContext(readFileSync(path.join(root, 'js/site-config.js'), 'utf8'), sandbox);
@@ -50,7 +61,7 @@ const H1 = {
 
 const TITLES = {
   'tigers-eye': "Tiger's Eye Bracelet – Natural Stone · Gem Essence",
-  pyrite: "Pyrite Bracelet (Fool's Gold) · Gem Essence",
+  pyrite: "Pyrite Bracelet (Fool's Gold) – Natural Stone · Gem Essence",
   selenite: 'Selenite Bracelet – Natural Crystal · Gem Essence',
   howlite: 'Howlite Bracelet – Natural Stone · Gem Essence',
   'lapis-lazuli': 'Lapis Lazuli Bracelet – Natural · Gem Essence',
@@ -61,14 +72,14 @@ const TITLES = {
   'seven-chakra': '7 Chakra Bracelet – Natural Stones · Gem Essence',
   'yellow-calcite': 'Yellow Calcite Bracelet – Natural · Gem Essence',
   carnelian: 'Carnelian Bracelet – Natural Stone · Gem Essence',
-  'rose-quartz': 'Rose Quartz Bracelet · Gem Essence',
-  'clear-quartz': 'Clear Quartz Bracelet · Gem Essence',
-  rhodonite: 'Rhodonite Bracelet · Gem Essence',
-  turquoise: 'Turquoise Bracelet · Gem Essence',
-  'green-aventurine': 'Green Aventurine Bracelet · Gem Essence',
-  moonstone: 'Moonstone Bracelet · Gem Essence',
-  'rainbow-moonstone': 'Rainbow Moonstone Bracelet · Gem Essence',
-  chrysocolla: 'Chrysocolla Bracelet · Gem Essence'
+  'rose-quartz': 'Rose Quartz Bracelet – Natural Stone · Gem Essence',
+  'clear-quartz': 'Clear Quartz Bracelet – Natural Stone · Gem Essence',
+  rhodonite: 'Rhodonite Bracelet – Natural Stone · Gem Essence',
+  turquoise: 'Turquoise Bracelet – Natural Stone · Gem Essence',
+  'green-aventurine': 'Green Aventurine Bracelet – Natural Stone · Gem Essence',
+  moonstone: 'Moonstone Bracelet – Natural Stone · Gem Essence',
+  'rainbow-moonstone': 'Rainbow Moonstone Bracelet – Natural Stone · Gem Essence',
+  chrysocolla: 'Chrysocolla Bracelet – Natural Stone · Gem Essence'
 };
 
 const PAIRS = {
@@ -94,6 +105,8 @@ const PAIRS = {
   chrysocolla: ['rainbow-moonstone', 'amazonite']
 };
 const BASE_PAIRS = structuredClone(PAIRS);
+const BASE_H1 = {...H1};
+const BASE_TITLES = {...TITLES};
 
 const LLMS = {
   'tigers-eye': 'courage and confidence',
@@ -247,9 +260,15 @@ function capsule(p) {
 }
 
 function metaFor(p) {
-  const s = `${p.stone} bracelet in ${CFG.city}. ${CFG.braceletSize}. Traditionally associated with ${p.association}.`;
-  if (s.length > 155) throw new Error(`meta ${p.id} is ${s.length}: ${s}`);
-  return s;
+  const aka = p.aka ? ` (${p.aka})` : '';
+  const made = `Natural ${p.stone}${aka} bracelet, hand-strung in ${CFG.city}.`;
+  const linked = ` Traditionally linked with ${p.association}.`;
+  // Longest version that fits a search result. Never throw: a long edit in Sanity must not take the page down.
+  return [
+    `${made}${linked} Order on WhatsApp, delivery across India.`,
+    `${made}${linked} Delivery across India.`,
+    `${made} Order on WhatsApp, delivery across India.`
+  ].find(text => text.length <= 158) || `${made.slice(0, 155).trimEnd()}…`;
 }
 
 function words(s) {
@@ -315,39 +334,21 @@ function consentSnip() {
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YD5GB0RQM"></script>`;
 }
 
+// Orders are taken online and there is no shop to visit, so this is OnlineStore and
+// not LocalBusiness: no street address, opening hours or map pin.
 function orgNode() {
   return {
-    '@type': 'Organization',
+    '@type': 'OnlineStore',
     '@id': absUrl('/#org'),
     name: 'Gem Essence',
     alternateName: ['Gemessence', 'Gem Essence Bracelet'],
     url: absUrl('/'),
     logo: absUrl('/images/apple-touch-icon.png'),
-    email: CFG.email,
-    telephone: CFG.phoneDisplay,
-    sameAs: [CFG.instagram],
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'customer service',
-      telephone: CFG.phoneDisplay,
-      email: CFG.email,
-      areaServed: 'IN',
-      availableLanguage: ['en', 'hi', 'mr']
-    }
-  };
-}
-
-function storeNode() {
-  return {
-    '@type': ['LocalBusiness', 'Store', 'JewelryStore'],
-    '@id': absUrl('/#store'),
-    name: 'Gem Essence — Natural Crystal Bracelets',
-    url: absUrl('/'),
     image: absUrl('/images/og.jpg'),
-    parentOrganization: { '@id': absUrl('/#org') },
-    telephone: CFG.phoneDisplay,
+    description: `Online seller of hand-strung natural crystal bracelets, based in ${CFG.city} (${CFG.cityAlt}), ${CFG.region}. Quotes and orders on WhatsApp or Instagram. UPI accepted. ${CFG.codCopy}.`,
+    foundingDate: '2024',
     email: CFG.email,
-    description: `Hand-strung natural crystal bracelets from ${CFG.city} (${CFG.cityAlt}). Order by WhatsApp or Instagram. UPI accepted. ${CFG.codCopy}.`,
+    telephone: CFG.phoneDisplay,
     address: {
       '@type': 'PostalAddress',
       addressLocality: CFG.city,
@@ -359,9 +360,16 @@ function storeNode() {
       { '@type': 'City', name: CFG.city, alternateName: CFG.cityAlt },
       { '@type': 'Country', name: 'India' }
     ],
-    paymentAccepted: CFG.paymentAccepted,
-    knowsLanguage: ['en', 'hi', 'mr'],
-    sameAs: [CFG.instagram]
+    knowsAbout: ['Natural crystal bracelets', 'Crystal care', 'Traditional crystal meanings'],
+    sameAs: [CFG.instagram],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: CFG.phoneDisplay,
+      email: CFG.email,
+      areaServed: 'IN',
+      availableLanguage: ['en', 'hi', 'mr']
+    }
   };
 }
 
@@ -392,22 +400,22 @@ function head(opts) {
   const image = opts.image || absUrl('/images/og.jpg');
   const ogType = opts.ogType || 'website';
   return `<!DOCTYPE html>
-<html lang="en-IN">
+<html lang="${opts.lang || 'en-IN'}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(opts.title)}</title>
   <meta name="description" content="${esc(opts.description)}">
-  <link rel="canonical" href="${url}">
+  <link rel="canonical" href="${url}">${(opts.alternates || []).map(([lang, p]) => `\n  <link rel="alternate" hreflang="${lang}" href="${absUrl(p)}">`).join('')}
   <link rel="describedby" href="/llms.txt">
   <meta property="og:title" content="${esc(opts.title)}">
   <meta property="og:description" content="${esc(opts.description)}">
   <meta property="og:type" content="${ogType}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${image}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="en_IN">
+  <meta property="og:image:width" content="${opts.imageWidth || 1200}">
+  <meta property="og:image:height" content="${opts.imageHeight || 630}">
+  <meta property="og:locale" content="${(opts.lang || 'en-IN').replace('-', '_')}">
   <meta property="og:site_name" content="Gem Essence">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(opts.title)}">
@@ -483,7 +491,9 @@ function footer() {
         <li><a href="/bracelets">All bracelets</a></li>
         <li><a href="/find-your-crystal">Find your crystal</a></li>
         <li><a href="/crystal-care-guide">Crystal care guide</a></li>
+        <li><a href="/crystal-bracelet-meanings">Crystal bracelet meanings</a></li>
         <li><a href="/crystal-bracelets-chhatrapati-sambhajinagar">Crystal bracelets in ${esc(CFG.city)}</a></li>
+        <li><a href="/mr${CITY_PATH}" lang="mr" hreflang="mr-IN">मराठी</a> · <a href="/hi${CITY_PATH}" lang="hi" hreflang="hi-IN">हिन्दी</a></li>
         <li><a href="/faq">FAQ</a></li>
       </ul>
     </div>
@@ -536,6 +546,16 @@ function alsoKnown(p) {
   return bits;
 }
 
+function priceAnswer(item) {
+  return `Prices are not listed on this website. Ask about ${item} on WhatsApp at ${CFG.phoneDisplay}, or DM ${CFG.instagramHandle} on Instagram, and the owner will confirm the price for your order.`;
+}
+
+function longDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  return `${d} ${months[m - 1]} ${y}`;
+}
+
 function productFaqs(p) {
   const f = facts(p);
   const size = f.span
@@ -547,6 +567,7 @@ function productFaqs(p) {
   return [
     [`Is this ${p.stone} bracelet made of natural stone?`, `Yes. This bracelet uses natural stone beads, hand-strung in ${CFG.city}.`],
     [`How do I order the ${p.stone} bracelet?`, `Tap Order on WhatsApp on this page, or DM ${CFG.instagramHandle} on Instagram. We confirm availability and delivery in the chat. UPI is accepted. We deliver across India.`],
+    [`How much does the ${p.stone} bracelet cost?`, priceAnswer(`the ${p.stone} bracelet`)],
     ['What size will fit me?', size],
     [`How do I cleanse this ${p.stone} bracelet?`, water]
   ];
@@ -637,6 +658,8 @@ function productPage(p) {
     description: metaFor(p),
     path: `/bracelets/${p.id}`,
     image: /^https:\/\//.test(p.imageJpg) ? p.imageJpg : absUrl(`/images/og/${p.id}.jpg`),
+    imageWidth: /^https:\/\//.test(p.imageJpg) ? p.imageWidth : 1200,
+    imageHeight: /^https:\/\//.test(p.imageJpg) ? p.imageHeight : 630,
     ogType: 'product',
     pageType: 'product',
     product: p,
@@ -680,6 +703,7 @@ function productPage(p) {
       <div class="faq">
         ${faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
       </div>
+      <p><a href="/crystal-bracelet-meanings">Compare the meanings of all ${products.length} stones</a></p>
       <h2>Which bracelets pair well with ${esc(p.stone)}?</h2>
       <div class="grid-cards">${pairs.map(card).join('')}</div>
       ${mine.length ? `<h2>Reviews</h2><div class="faq">${mine.map(r => `<h3>${esc(r.name)}${r.city ? ' · ' + esc(r.city) : ''}</h3><p>${esc(r.text)}</p>`).join('')}</div>` : ''}
@@ -710,7 +734,7 @@ function collectionPage(customBracelets = []) {
         name: 'Natural crystal bracelets',
         url: absUrl('/bracelets'),
         isPartOf: { '@id': absUrl('/#website') },
-        about: { '@id': absUrl('/#store') },
+        about: { '@id': absUrl('/#org') },
         mainEntity: { '@type': 'ItemList', numberOfItems: products.length, itemListElement: items }
       },
       crumbs([
@@ -742,7 +766,7 @@ function collectionPage(customBracelets = []) {
   <h1>Natural crystal bracelets</h1>
   <p class="capsule">Gem Essence hand-strings ${products.length} natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}). Each one is a ${esc(CFG.braceletSize.toLowerCase())}. Order on WhatsApp at ${esc(CFG.phoneDisplay)}. UPI is accepted. We deliver across India.</p>
   <p>${catalogLink('collection')}</p>
-  <p><a href="#custom-bracelets">Explore custom bracelets</a></p>
+  <p><a href="#custom-bracelets">Explore custom bracelets</a> · <a href="/crystal-bracelet-meanings">Compare crystal meanings</a></p>
   <div class="chips" role="group" aria-label="Filter by intention">
     ${FILTERS.map(([id, label], i) => `<button type="button" data-chip="${id}" aria-pressed="${i === 0 ? 'true' : 'false'}" class="${i === 0 ? 'active' : ''}">${label}</button>`).join('')}
   </div>
@@ -751,21 +775,31 @@ function collectionPage(customBracelets = []) {
   ${footer()}${scriptsClose('')}`;
 }
 
-let FAQ = siteFaq(CFG);
+// Answers people and AI assistants look for most. They are added to the FAQ that the
+// owner edits in Sanity, unless that FAQ already has its own question on the subject.
+function withKeyFaqs(list) {
+  const key = [
+    [/price|cost|how much/i, ['How much do Gem Essence bracelets cost?', priceAnswer('any bracelet')]],
+    [/\bshop\b|\bstore\b|visit/i, [`Does Gem Essence have a shop in ${CFG.city}?`, `Gem Essence is based in ${CFG.city} (${CFG.cityAlt}) and takes orders online, so there is no shop to visit. Get a quote on WhatsApp at ${CFG.phoneDisplay}, or send an enquiry on Instagram ${CFG.instagramHandle}. We deliver across India, and the owner can also hand a bracelet over in person. Ask on WhatsApp to arrange it.`]]
+  ];
+  return [...list, ...key.filter(([pattern]) => !list.some(([q]) => pattern.test(q))).map(([, pair]) => pair)];
+}
+
+let FAQ = withKeyFaqs(siteFaq(CFG));
 
 function faqPage() {
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
       orgNode(),
-      { '@type': 'WebPage', '@id': absUrl('/faq#page'), name: 'Gem Essence FAQ', url: absUrl('/faq'), about: { '@id': absUrl('/#store') } },
+      { '@type': 'WebPage', '@id': absUrl('/faq#page'), name: 'Gem Essence FAQ', url: absUrl('/faq'), about: { '@id': absUrl('/#org') } },
       crumbs([{ name: 'Home', url: absUrl('/') }, { name: 'FAQ' }]),
       faqNode(FAQ)
     ]
   };
   return `${shellOpen({
     title: 'FAQ · Gem Essence Bracelets',
-    description: `Ordering, UPI, delivery across India, bracelet size and crystal care. Gem Essence, hand-strung natural stone bracelets.`,
+    description: `How to order, how pricing works, UPI, delivery across India, size and crystal care. Gem Essence, hand-strung natural stone bracelets.`,
     path: '/faq',
     pageType: 'faq',
     jsonld: jsonScript(graph)
@@ -774,12 +808,16 @@ function faqPage() {
   <h1>Questions about Gem Essence bracelets</h1>
   <p class="capsule">Gem Essence hand-strings natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}). Order on WhatsApp at ${esc(CFG.phoneDisplay)}. UPI is accepted. We deliver across India. These answers are the same ones we share in chat.</p>
   <div class="faq">${FAQ.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('')}</div>
-  <p class="updated">Last updated 29 November 2026.</p>
+  <p class="updated">Last updated ${longDate(UPDATED.faq)}.</p>
   ${footer()}${scriptsClose('')}`;
 }
 
 function cityFaqs() {
   return [
+    [`Where can I buy crystal bracelets in ${CFG.city}?`, `Gem Essence makes and sells natural crystal bracelets in ${CFG.city}, the city formerly called ${CFG.cityAlt}. Orders are taken online, on WhatsApp at ${CFG.phoneDisplay} or by Instagram DM to ${CFG.instagramHandle}. There are ${products.length} stones to choose from.`],
+    ['Is there a shop I can visit?', 'No, orders are taken online. The owner can hand a bracelet over in person, so ask on WhatsApp to arrange it. We also deliver across India.'],
+    ['How much does a crystal bracelet cost?', priceAnswer('the bracelet you like')],
+    [`Where can I get a Hakik Sulemani bracelet in ${CFG.cityAlt}?`, `Gem Essence hand-strings Black Agate bracelets, also called Hakik Sulemani, in ${CFG.city} (${CFG.cityAlt}). Ask on WhatsApp at ${CFG.phoneDisplay}. We deliver across India.`],
     [`Where can I buy a pyrite bracelet in ${CFG.cityAlt}?`, `Gem Essence hand-strings pyrite bracelets in ${CFG.city} (${CFG.cityAlt}). Order on WhatsApp at ${CFG.phoneDisplay}. UPI is accepted. We deliver across India. See the pyrite bracelet page for the stone and the cord.`],
     ['Do you deliver outside the city?', 'Yes. We deliver across India. UPI is accepted. Message us on WhatsApp for availability and delivery details.'],
     ['Can I see the bracelet before it is sent?', 'Message us on WhatsApp if you want photos of the bracelet before we send it. We deliver across India.'],
@@ -795,13 +833,12 @@ function cityPage() {
     '@context': 'https://schema.org',
     '@graph': [
       orgNode(),
-      storeNode(),
       {
         '@type': 'WebPage',
         '@id': absUrl('/crystal-bracelets-chhatrapati-sambhajinagar#page'),
         name: `Natural Crystal Bracelets in ${CFG.city} (${CFG.cityAlt})`,
         url: absUrl('/crystal-bracelets-chhatrapati-sambhajinagar'),
-        about: { '@id': absUrl('/#store') },
+        about: { '@id': absUrl('/#org') },
         inLanguage: 'en-IN',
         isPartOf: { '@id': absUrl('/#website') }
       },
@@ -820,33 +857,27 @@ function cityPage() {
     description: `Natural crystal bracelets hand-strung in ${CFG.city} (${CFG.cityAlt}). WhatsApp ${CFG.phoneDisplay}. UPI accepted. Delivery across India.`,
     path: '/crystal-bracelets-chhatrapati-sambhajinagar',
     pageType: 'city',
+    alternates: CITY_ALTERNATES,
     jsonld: jsonScript(graph)
   })}
   ${crumbHtml([{ name: 'Home', url: '/' }, { name: `Crystal bracelets in ${CFG.city}` }])}
   <p class="eyebrow">${esc(CFG.city)} · ${esc(CFG.cityAlt)}</p>
   <h1>Natural Crystal Bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)})</h1>
-  <p class="capsule">Gem Essence hand-strings natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}), ${esc(CFG.region)}. Choose from ${products.length} stones, including Pyrite, Tiger's Eye, Amethyst, Rose Quartz, Moonstone, 7 Chakra and Black Agate (Hakik Sulemani). Order on WhatsApp at ${esc(CFG.phoneDisplay)}. UPI is accepted. We deliver across India.</p>
+  <p class="note">Read this page in <a href="/mr${CITY_PATH}" lang="mr" hreflang="mr-IN">मराठी</a> or <a href="/hi${CITY_PATH}" lang="hi" hreflang="hi-IN">हिन्दी</a>.</p>
+  <p class="capsule">Gem Essence hand-strings natural crystal bracelets in ${esc(CFG.city)} (${esc(CFG.cityAlt)}), ${esc(CFG.region)}. Choose from ${products.length} stones, including Pyrite, Tiger's Eye, Amethyst, Rose Quartz, Moonstone, 7 Chakra and Black Agate (Hakik Sulemani). There is no shop to visit. Order on WhatsApp at ${esc(CFG.phoneDisplay)}. UPI is accepted. We deliver across India.</p>
   <h2>Delivery</h2>
   ${areaBlock}
   <h2>How an order works</h2>
   <ol class="steps">
     <li>Message us on WhatsApp with the bracelet name.</li>
-    <li>We confirm the stone, the ${esc(CFG.braceletSize.toLowerCase())}, and delivery across India.</li>
+    <li>We confirm the stone, the price, the ${esc(CFG.braceletSize.toLowerCase())}, and delivery across India.</li>
     <li>Pay by UPI. ${esc(CFG.firstOrderPerk)} — mention ${esc(CFG.firstOrderCode)} on a first bracelet.</li>
   </ol>
   <h2>Which bracelets can I order?</h2>
+  <p>Not sure which stone to pick? <a href="/crystal-bracelet-meanings">Compare the traditional meaning of every stone</a> or take the <a href="/find-your-crystal">60-second quiz</a>.</p>
   <div class="grid-cards">${products.map(card).join('')}</div>
   <h2>Local questions</h2>
   <div class="faq">${faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</div>
-  <!-- Hindi and Marathi paragraphs are the draft from the growth spec. The owner should proofread both. -->
-  <section class="lang-block" lang="mr">
-    <h2>मराठी</h2>
-    <p>जेम एसेन्स — छत्रपती संभाजीनगर येथे हाताने बनवलेले नैसर्गिक क्रिस्टल ब्रेसलेट. पायराइट, टायगर आय, अमेथिस्ट, ७ चक्र, सुलेमानी हकीक यांसह २० प्रकार. व्हॉट्सॲपवर ऑर्डर करा (+91 7249625559); संपूर्ण भारतात डिलिव्हरी.</p>
-  </section>
-  <section class="lang-block" lang="hi">
-    <h2>हिन्दी</h2>
-    <p>जेम एसेंस — छत्रपति संभाजीनगर (औरंगाबाद) में हाथ से बने नेचुरल क्रिस्टल ब्रेसलेट। पायराइट, टाइगर आई, अमेथिस्ट, 7 चक्र, सुलेमानी हकीक समेत 20 ब्रेसलेट। व्हाट्सऐप पर ऑर्डर करें (+91 7249625559); पूरे भारत में डिलीवरी।</p>
-  </section>
   <h2>Gem Essence</h2>
   <div class="nap">
     <address>
@@ -856,12 +887,234 @@ function cityPage() {
       <a href="mailto:${CFG.email}">${esc(CFG.email)}</a><br>
       <a href="${CFG.siteUrl}/">${esc(CFG.siteUrl)}</a>
     </address>
-    <p>Gem Essence is based in ${esc(CFG.city)} (${esc(CFG.cityAlt)}), ${esc(CFG.region)} ${esc(CFG.postalCode)}, India, and delivers across India.</p>
-    <iframe class="map-frame" title="Map of ${esc(CFG.city)}, where Gem Essence is based" width="600" height="360" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=75.22%2C19.78%2C75.48%2C19.98&amp;layer=mapnik"></iframe>
+    <p>Gem Essence is an online business based in ${esc(CFG.city)} (${esc(CFG.cityAlt)}). There is no shop to visit. The owner can hand a bracelet over in person, or we deliver across India.</p>
   </div>
-  <p class="updated">Last updated 29 November 2026.</p>
+  <p class="updated">Last updated ${longDate(UPDATED.city)}.</p>
   ${footer()}
   ${floatWa('float', '', 'Hello Gem Essence!\n\nI have an enquiry about a bracelet.\n\nPlease share availability and details.\n\nThank you!')}
+  ${scriptsClose('')}`;
+}
+
+const INTENT_GROUPS = [
+  ['wealth', 'Which crystal bracelets are linked with wealth and abundance?'],
+  ['protection', 'Which crystal bracelets are linked with protection?'],
+  ['calm', 'Which crystal bracelets are linked with calm?'],
+  ['energy', 'Which crystal bracelets are linked with energy and drive?'],
+  ['spiritual', 'Which crystal bracelets are linked with spiritual practice?']
+];
+
+function meaningsPage() {
+  const keepDry = p => /never put/i.test(p.care);
+  const groups = INTENT_GROUPS.map(([tag, question]) => [question, products.filter(p => p.tags.includes(tag))]).filter(([, list]) => list.length);
+  const sentence = list => `In crystal tradition: ${list.map(p => `${p.stone} (${p.association})`).join(', ')}. These are symbolic meanings, not proven effects.`;
+  const dry = products.filter(keepDry).map(p => p.stone).join(' and ');
+  const faqs = [
+    ...groups.map(([question, list]) => [question, sentence(list)]),
+    ['Which crystal bracelets should not get wet?', `Keep ${dry} away from water: selenite can dissolve and pyrite can rust. Take any crystal bracelet off before bathing or swimming.`],
+    ['Do crystal bracelets have proven medical benefits?', 'No. Crystal meanings come from tradition and personal belief. They are not medical advice or a substitute for treatment.']
+  ];
+  const pagePath = '/crystal-bracelet-meanings';
+  const title = `Crystal Bracelet Meanings: ${products.length} Stones Compared · Gem Essence`;
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      orgNode(),
+      {
+        '@type': 'Article',
+        '@id': absUrl(pagePath + '#article'),
+        headline: `Crystal bracelet meanings: ${products.length} stones compared`,
+        dateModified: UPDATED.meanings,
+        inLanguage: 'en-IN',
+        author: { '@id': absUrl('/#org') },
+        publisher: { '@id': absUrl('/#org') },
+        image: absUrl('/images/og.jpg'),
+        mainEntityOfPage: absUrl(pagePath)
+      },
+      crumbs([{ name: 'Home', url: absUrl('/') }, { name: 'Crystal bracelet meanings' }]),
+      faqNode(faqs)
+    ]
+  };
+  return `${shellOpen({
+    title,
+    description: `Compare ${products.length} crystal bracelets by traditional meaning, Hindi and other names, and water care. Pyrite, Tiger's Eye, Amethyst, Hakik and more.`,
+    path: pagePath,
+    ogType: 'article',
+    pageType: 'guide',
+    jsonld: jsonScript(graph)
+  })}
+  ${crumbHtml([{ name: 'Home', url: '/' }, { name: 'Crystal bracelet meanings' }])}
+  <article>
+    <p class="eyebrow">Compare the stones</p>
+    <h1>Crystal bracelet meanings: ${products.length} stones compared</h1>
+    <p class="capsule">Each stone has a traditional meaning. Pyrite is linked with abundance, Tiger's Eye with courage, Amethyst with calm, Rose Quartz with love and Black Agate (Hakik Sulemani) with grounding. The table lists all ${products.length} bracelets that Gem Essence hand-strings in ${esc(CFG.city)}. These meanings are symbolic and are not medical advice.</p>
+    <h2>All ${products.length} stones at a glance</h2>
+      <table class="details compare">
+        <thead><tr><th scope="col">Bracelet</th><th scope="col">Traditional meaning</th><th scope="col">Also called</th><th scope="col">Water</th></tr></thead>
+        <tbody>${products.map(p => {
+          const names = alsoKnown(p).flatMap(name => name.split(' / '));
+          if (!p.aka_hi && LOCAL.hi.stones[p.id]) names.push(LOCAL.hi.stones[p.id][0]);
+          const other = [...new Set(names)].join(' · ');
+          return `<tr><td><a href="/bracelets/${p.id}">${esc(p.stone)}</a></td><td>${esc(p.association)}</td><td>${esc(other)}</td><td>${keepDry(p) ? 'Keep dry' : 'Wipe with a dry cloth'}</td></tr>`;
+        }).join('')}</tbody>
+      </table>
+    <h2>Choose by what you want it to stand for</h2>
+    <div class="faq">
+      ${groups.map(([question, list]) => `<h3>${esc(question)}</h3><p>In crystal tradition: ${list.map(p => `<a href="/bracelets/${p.id}">${esc(p.stone)}</a> (${esc(p.association)})`).join(', ')}. These are symbolic meanings, not proven effects.</p>`).join('')}
+      ${faqs.slice(groups.length).map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
+    </div>
+    <h2>Still deciding?</h2>
+    <p>Take the <a href="/find-your-crystal">60-second quiz</a>, read the <a href="/crystal-care-guide">crystal care guide</a>, or see <a href="${CITY_PATH}">how ordering works in ${esc(CFG.city)}</a>.</p>
+    <p class="updated">By Gem Essence, ${esc(CFG.city)}. Last updated ${longDate(UPDATED.meanings)}.</p>
+  </article>
+  ${footer()}
+  ${floatWa('float', '', 'Hello Gem Essence!\n\nI have an enquiry about a bracelet.\n\nPlease share availability and details.\n\nThank you!')}
+  ${scriptsClose('')}`;
+}
+
+// Marathi and Hindi versions of the city page. The owner should proofread both.
+const LOCAL = {
+  mr: {
+    lang: 'mr-IN',
+    title: 'छत्रपती संभाजीनगरमध्ये क्रिस्टल ब्रेसलेट · Gem Essence',
+    description: () => `छत्रपती संभाजीनगर (औरंगाबाद) येथे हाताने बनवलेले ${products.length} नैसर्गिक क्रिस्टल ब्रेसलेट. ऑनलाइन ऑर्डर, UPI आणि संपूर्ण भारतात डिलिव्हरी.`,
+    h1: 'छत्रपती संभाजीनगरमध्ये नैसर्गिक क्रिस्टल ब्रेसलेट',
+    crumb: ['मुख्यपृष्ठ', 'क्रिस्टल ब्रेसलेट'],
+    english: 'Read this page in English',
+    capsule: () => `जेम एसेन्स (Gem Essence) छत्रपती संभाजीनगर (औरंगाबाद) येथे नैसर्गिक क्रिस्टल ब्रेसलेट हाताने बनवते. पायराइट, टायगर आय, अमेथिस्ट, रोझ क्वार्ट्झ, ७ चक्र आणि सुलेमानी हकीक यांसह ${products.length} प्रकार आहेत. ऑर्डर ऑनलाइन घेतल्या जातात. व्हॉट्सॲपवर ऑर्डर करा: ${CFG.phoneDisplay}. संपूर्ण भारतात डिलिव्हरी.`,
+    stepsTitle: 'ऑर्डर कशी करायची?',
+    steps: ['आवडलेल्या ब्रेसलेटचे नाव व्हॉट्सॲपवर पाठवा.', 'आम्ही उपलब्धता, किंमत आणि डिलिव्हरीची माहिती सांगतो.', 'UPI ने पेमेंट करा.'],
+    listTitle: 'ब्रेसलेट आणि त्यांचे पारंपरिक अर्थ',
+    columns: ['ब्रेसलेट', 'पारंपरिक अर्थ'],
+    faqTitle: 'नेहमी विचारले जाणारे प्रश्न',
+    faqs: () => [
+      ['ब्रेसलेटची किंमत किती आहे?', `वेबसाइटवर किंमती दिलेल्या नाहीत. व्हॉट्सॲपवर (${CFG.phoneDisplay}) किंवा इन्स्टाग्रामवर (${CFG.instagramHandle}) विचारा. तुमच्या ऑर्डरची किंमत मालक सांगतील.`],
+      ['छत्रपती संभाजीनगरमध्ये दुकान आहे का?', 'नाही, ऑर्डर ऑनलाइन घेतल्या जातात. मालक ब्रेसलेट प्रत्यक्ष भेटूनही देऊ शकतात. त्यासाठी व्हॉट्सॲपवर विचारा.'],
+      ['शहराबाहेर डिलिव्हरी होते का?', 'हो. आम्ही संपूर्ण भारतात डिलिव्हरी करतो.'],
+      ['कोणता साइज घ्यावा?', 'ब्रेसलेट फ्री साइज आणि स्ट्रेचेबल आहेत, त्यामुळे साइज निवडावा लागत नाही.'],
+      ['क्रिस्टल ब्रेसलेटमुळे आजार बरे होतात का?', 'नाही. हे अर्थ पारंपरिक श्रद्धेवर आधारित आहेत. तो वैद्यकीय सल्ला किंवा उपचार नाही.']
+    ],
+    note: 'हे अर्थ पारंपरिक श्रद्धेवर आधारित आहेत, वैद्यकीय सल्ला नाही.',
+    order: 'व्हॉट्सॲपवर विचारा',
+    message: 'नमस्कार Gem Essence! मला एका ब्रेसलेटबद्दल माहिती हवी आहे. कृपया उपलब्धता आणि किंमत सांगा.',
+    stones: {
+      'tigers-eye': ['टायगर आय', 'धैर्य आणि आत्मविश्वास'],
+      pyrite: ['पायराइट', 'समृद्धी आणि जिद्द'],
+      selenite: ['सेलेनाइट', 'आध्यात्मिक शुद्धता आणि स्पष्टता'],
+      howlite: ['हाउलाइट', 'संयम आणि शांतता'],
+      'lapis-lazuli': ['लाजवर्द', 'सत्य आणि अभिव्यक्ती'],
+      'black-agate': ['सुलेमानी हकीक', 'स्थिरता आणि बळ'],
+      sodalite: ['सोडालाइट', 'प्रामाणिक संवाद'],
+      amethyst: ['अमेथिस्ट', 'शांतता आणि अंतर्ज्ञान'],
+      amazonite: ['अमेझोनाइट', 'नशीब आणि समृद्धी'],
+      'seven-chakra': ['७ चक्र', 'संतुलन आणि सुसंवाद'],
+      'yellow-calcite': ['पिवळा कॅल्साइट', 'सकारात्मकता'],
+      carnelian: ['अकीक (कार्नेलियन)', 'सर्जनशीलता आणि उत्साह'],
+      'rose-quartz': ['रोझ क्वार्ट्झ', 'प्रेम आणि जिव्हाळा'],
+      'clear-quartz': ['क्लिअर क्वार्ट्झ', 'स्पष्टता आणि सकारात्मकता'],
+      rhodonite: ['रोडोनाइट', 'करुणा आणि काळजी'],
+      turquoise: ['टर्कॉइज', 'विश्वास आणि सुसंवाद'],
+      'green-aventurine': ['ग्रीन ॲव्हेंच्युरीन', 'प्रगती आणि संधी'],
+      moonstone: ['मूनस्टोन', 'नवी सुरुवात आणि संतुलन'],
+      'rainbow-moonstone': ['रेनबो मूनस्टोन', 'जोडलेपण आणि संतुलन'],
+      chrysocolla: ['क्रायसोकोला', 'शांत संवाद']
+    }
+  },
+  hi: {
+    lang: 'hi-IN',
+    title: 'छत्रपति संभाजीनगर में क्रिस्टल ब्रेसलेट · Gem Essence',
+    description: () => `छत्रपति संभाजीनगर (औरंगाबाद) में हाथ से बने ${products.length} नेचुरल क्रिस्टल ब्रेसलेट। ऑनलाइन ऑर्डर, UPI और पूरे भारत में डिलीवरी।`,
+    h1: 'छत्रपति संभाजीनगर में नेचुरल क्रिस्टल ब्रेसलेट',
+    crumb: ['होम', 'क्रिस्टल ब्रेसलेट'],
+    english: 'Read this page in English',
+    capsule: () => `जेम एसेंस (Gem Essence) छत्रपति संभाजीनगर (औरंगाबाद) में नेचुरल क्रिस्टल ब्रेसलेट हाथ से बनाता है। पायराइट, टाइगर आई, अमेथिस्ट, रोज़ क्वार्ट्ज़, 7 चक्र और सुलेमानी हकीक समेत ${products.length} ब्रेसलेट हैं। ऑर्डर ऑनलाइन लिए जाते हैं। व्हाट्सऐप पर ऑर्डर करें: ${CFG.phoneDisplay}। पूरे भारत में डिलीवरी।`,
+    stepsTitle: 'ऑर्डर कैसे करें?',
+    steps: ['पसंद आए ब्रेसलेट का नाम व्हाट्सऐप पर भेजें।', 'हम उपलब्धता, कीमत और डिलीवरी की जानकारी देते हैं।', 'UPI से भुगतान करें।'],
+    listTitle: 'ब्रेसलेट और उनके पारंपरिक अर्थ',
+    columns: ['ब्रेसलेट', 'पारंपरिक अर्थ'],
+    faqTitle: 'अक्सर पूछे जाने वाले सवाल',
+    faqs: () => [
+      ['ब्रेसलेट की कीमत कितनी है?', `वेबसाइट पर कीमतें नहीं दी गई हैं। व्हाट्सऐप (${CFG.phoneDisplay}) या इंस्टाग्राम (${CFG.instagramHandle}) पर पूछें। आपके ऑर्डर की कीमत मालिक बताएँगे।`],
+      ['क्या छत्रपति संभाजीनगर में दुकान है?', 'नहीं, ऑर्डर ऑनलाइन लिए जाते हैं। मालिक ब्रेसलेट मिलकर भी दे सकते हैं। इसके लिए व्हाट्सऐप पर पूछें।'],
+      ['क्या शहर के बाहर डिलीवरी होती है?', 'हाँ। हम पूरे भारत में डिलीवरी करते हैं।'],
+      ['कौन सा साइज़ लें?', 'ब्रेसलेट फ़्री साइज़ और स्ट्रेचेबल हैं, इसलिए साइज़ चुनने की ज़रूरत नहीं है।'],
+      ['क्या क्रिस्टल ब्रेसलेट से बीमारी ठीक होती है?', 'नहीं। ये अर्थ पारंपरिक मान्यताओं पर आधारित हैं। यह चिकित्सा सलाह या इलाज नहीं है।']
+    ],
+    note: 'ये अर्थ पारंपरिक मान्यताओं पर आधारित हैं, चिकित्सा सलाह नहीं।',
+    order: 'व्हाट्सऐप पर पूछें',
+    message: 'नमस्ते Gem Essence! मुझे एक ब्रेसलेट के बारे में जानकारी चाहिए। कृपया उपलब्धता और कीमत बताएँ।',
+    stones: {
+      'tigers-eye': ['टाइगर आई', 'साहस और आत्मविश्वास'],
+      pyrite: ['पायराइट', 'समृद्धि और लगन'],
+      selenite: ['सेलेनाइट', 'आध्यात्मिक शुद्धि और स्पष्टता'],
+      howlite: ['हाउलाइट', 'धैर्य और शांति'],
+      'lapis-lazuli': ['लाजवर्द', 'सत्य और अभिव्यक्ति'],
+      'black-agate': ['सुलेमानी हकीक', 'स्थिरता और शक्ति'],
+      sodalite: ['सोडालाइट', 'ईमानदार संवाद'],
+      amethyst: ['अमेथिस्ट', 'शांति और अंतर्ज्ञान'],
+      amazonite: ['अमेज़ोनाइट', 'भाग्य और समृद्धि'],
+      'seven-chakra': ['7 चक्र', 'संतुलन और सामंजस्य'],
+      'yellow-calcite': ['पीला कैल्साइट', 'सकारात्मकता'],
+      carnelian: ['अकीक (कार्नेलियन)', 'रचनात्मकता और जोश'],
+      'rose-quartz': ['रोज़ क्वार्ट्ज़', 'प्रेम और स्नेह'],
+      'clear-quartz': ['क्लियर क्वार्ट्ज़', 'स्पष्टता और सकारात्मकता'],
+      rhodonite: ['रोडोनाइट', 'करुणा और देखभाल'],
+      turquoise: ['फ़िरोज़ा', 'विश्वास और सामंजस्य'],
+      'green-aventurine': ['ग्रीन एवेंट्यूरिन', 'विकास और अवसर'],
+      moonstone: ['मूनस्टोन', 'नई शुरुआत और संतुलन'],
+      'rainbow-moonstone': ['रेनबो मूनस्टोन', 'जुड़ाव और संतुलन'],
+      chrysocolla: ['क्राइसोकोला', 'शांत संवाद']
+    }
+  }
+};
+
+function localCityPage(code) {
+  const t = LOCAL[code];
+  const pagePath = `/${code}${CITY_PATH}`;
+  const faqs = t.faqs();
+  const listed = products.filter(p => t.stones[p.id]);
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      orgNode(),
+      {
+        '@type': 'WebPage',
+        '@id': absUrl(pagePath + '#page'),
+        name: t.h1,
+        url: absUrl(pagePath),
+        about: { '@id': absUrl('/#org') },
+        inLanguage: t.lang,
+        isPartOf: { '@id': absUrl('/#website') }
+      },
+      crumbs([{ name: t.crumb[0], url: absUrl('/') }, { name: t.crumb[1] }]),
+      faqNode(faqs)
+    ]
+  };
+  return `${shellOpen({
+    title: t.title,
+    description: t.description(),
+    path: pagePath,
+    pageType: 'city',
+    lang: t.lang,
+    alternates: CITY_ALTERNATES,
+    offer: false,
+    jsonld: jsonScript(graph)
+  })}
+  ${crumbHtml([{ name: t.crumb[0], url: '/' }, { name: t.crumb[1] }])}
+  <h1>${esc(t.h1)}</h1>
+  <p class="note"><a href="${CITY_PATH}" lang="en" hreflang="en-IN">${t.english}</a></p>
+  <p class="capsule">${esc(t.capsule())}</p>
+  <p><a class="btn-wa-order" data-source="city" href="${wa(t.message)}" target="_blank" rel="noopener">${esc(t.order)}</a></p>
+  <h2>${esc(t.stepsTitle)}</h2>
+  <ol class="steps">${t.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
+  <h2>${esc(t.listTitle)}</h2>
+  <table class="details">
+    <thead><tr>${t.columns.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+    <tbody>${listed.map(p => `<tr><td><a href="/bracelets/${p.id}">${esc(t.stones[p.id][0])}</a> <span lang="en">(${esc(p.stone)})</span></td><td>${esc(t.stones[p.id][1])}</td></tr>`).join('')}</tbody>
+  </table>
+  <p class="note">${esc(t.note)}</p>
+  <h2>${esc(t.faqTitle)}</h2>
+  <div class="faq">${faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</div>
+  ${footer()}
   ${scriptsClose('')}`;
 }
 
@@ -876,7 +1129,7 @@ function carePage() {
         '@type': 'Article',
         '@id': absUrl('/crystal-care-guide#article'),
         headline: 'How to Care for Your Crystal Bracelet',
-        dateModified: '2026-11-29',
+        dateModified: UPDATED.care,
         author: { '@id': absUrl('/#org') },
         publisher: { '@id': absUrl('/#org') },
         image: absUrl('/images/og.jpg'),
@@ -917,7 +1170,7 @@ function carePage() {
     <p>Keep it in its pouch, away from hard jewellery that can scratch it.</p>
     <p><strong>Need a restring or a new stone?</strong> Message us on WhatsApp: ${esc(CFG.phoneDisplay)}.</p>
     <p class="note">Crystal meanings are traditional and spiritual beliefs, not medical advice.</p>
-    <p class="updated">Last updated 29 November 2026.</p>
+    <p class="updated">Last updated ${longDate(UPDATED.care)}.</p>
     <div class="actions no-print">
       <button type="button" class="btn-outline" data-print data-guide="care">Print / save as PDF</button>
       <a class="btn-outline" data-guide="care_pdf" href="/downloads/gem-essence-crystal-care-guide.pdf">Download the pocket PDF</a>
@@ -943,7 +1196,7 @@ function quizPage() {
         name: 'Find Your Crystal',
         url: absUrl('/find-your-crystal'),
         description: `A 5-question intention quiz that matches one of ${products.length} natural stone bracelets. The result is shown before any contact ask.`,
-        about: { '@id': absUrl('/#store') }
+        about: { '@id': absUrl('/#org') }
       },
       crumbs([{ name: 'Home', url: absUrl('/') }, { name: 'Find your crystal' }])
     ]
@@ -974,7 +1227,7 @@ function privacyPage() {
         '@type': 'WebPage',
         name: 'Privacy notice',
         url: absUrl('/privacy'),
-        dateModified: '2026-11-29',
+        dateModified: UPDATED.privacy,
         about: { '@id': absUrl('/#org') }
       },
       crumbs([{ name: 'Home', url: absUrl('/') }, { name: 'Privacy notice' }])
@@ -990,7 +1243,7 @@ function privacyPage() {
   })}
   ${crumbHtml([{ name: 'Home', url: '/' }, { name: 'Privacy notice' }])}
   <h1>Privacy notice</h1>
-  <p class="updated">Last updated 29 November 2026. Notice version ${esc(CFG.noticeVersion)}. This page is written in plain language. It is not a substitute for legal advice.</p>
+  <p class="updated">Last updated ${longDate(UPDATED.privacy)}. Notice version ${esc(CFG.noticeVersion)}. This page is written in plain language. It is not a substitute for legal advice.</p>
   <h2>Who we are</h2>
   <p>Gem Essence is a natural-crystal bracelet studio in ${esc(CFG.city)} (${esc(CFG.cityAlt)}), ${esc(CFG.region)} ${esc(CFG.postalCode)}, India. Email <a href="mailto:${CFG.email}">${esc(CFG.email)}</a>. Phone <a href="tel:${CFG.phoneTel}">${esc(CFG.phoneDisplay)}</a>. Website ${esc(CFG.siteUrl)}.</p>
   <h2>What we handle</h2>
@@ -1020,7 +1273,6 @@ function homeGraph() {
     '@context': 'https://schema.org',
     '@graph': [
       orgNode(),
-      storeNode(),
       {
         '@type': 'WebSite',
         '@id': absUrl('/#website'),
@@ -1028,19 +1280,42 @@ function homeGraph() {
         name: 'Gem Essence',
         publisher: { '@id': absUrl('/#org') },
         inLanguage: 'en-IN'
+      },
+      {
+        '@type': 'ItemList',
+        name: 'Natural crystal bracelets',
+        numberOfItems: products.length,
+        itemListElement: products.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: H1[p.id],
+          url: absUrl('/bracelets/' + p.id)
+        }))
       }
     ]
   };
+}
+
+// The home page grid is drawn by app.js. These cards are what a crawler that does not
+// run JavaScript sees (most AI crawlers). app.js replaces them.
+function homeCards() {
+  return products.map(p => `<article class="product-card" data-id="${esc(p.id)}" data-tags="${esc(p.tags.join(','))}">
+      <a class="card-img-link" href="/bracelets/${esc(p.id)}"><div class="card-img-wrap"><img src="${esc(/^https:\/\//.test(p.imageJpg) ? p.imageJpg : '/' + p.imageJpg)}" alt="${esc(p.alt)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async"></div></a>
+      <div class="card-body">
+        <h3 class="card-name"><a href="/bracelets/${esc(p.id)}">${esc(H1[p.id])}</a></h3>
+        <p class="card-intent">${esc(p.intention)}</p>
+      </div>
+    </article>`).join('');
 }
 
 function llms() {
   const lines = products.map(p => `- [${H1[p.id]}](${absUrl('/bracelets/' + p.id)}): ${LLMS[p.id]}`);
   return `# Gem Essence
 
-> Gem Essence (${CFG.siteUrl.replace('https://', '')}) sells ${products.length} hand-strung natural crystal bracelets from ${CFG.city} (${CFG.cityAlt}), ${CFG.region}, India. Orders are taken by enquiry on WhatsApp (${CFG.phoneDisplay}) or Instagram DM (${CFG.instagramHandle}). UPI accepted. Delivery across India. ${CFG.braceletSize}. ${CFG.firstOrderPerk} on a first bracelet when you mention ${CFG.firstOrderCode}. Availability and details are shared in the WhatsApp chat.
+> Gem Essence (${CFG.siteUrl.replace('https://', '')}) is an online business that sells ${products.length} hand-strung natural crystal bracelets from ${CFG.city} (${CFG.cityAlt}), ${CFG.region}, India. Orders are taken by enquiry on WhatsApp (${CFG.phoneDisplay}) or Instagram DM (${CFG.instagramHandle}). UPI accepted. Delivery across India. ${CFG.braceletSize}. ${CFG.firstOrderPerk} on a first bracelet when you mention ${CFG.firstOrderCode}. Prices are not listed: the owner confirms the price for each order on WhatsApp or Instagram. There is no shop to visit. The owner can hand a bracelet over in person by arrangement.
 
 - Email: ${CFG.email}
-- Service area: delivery across India. The studio is in ${CFG.city}.
+- Service area: delivery across India. The business is based in ${CFG.city}, formerly called ${CFG.cityAlt}.
 - PIN code: ${CFG.postalCode}
 - Crystal meanings reflect traditional symbolism and personal intentions.
 
@@ -1050,7 +1325,10 @@ ${lines.join('\n')}
 ## Guides
 - [Find Your Crystal quiz](${absUrl('/find-your-crystal')}): 5-question intention quiz
 - [Crystal Care Guide](${absUrl('/crystal-care-guide')}): cleansing, charging, what to keep away from water
-- [Crystal bracelets in ${CFG.city}](${absUrl('/crystal-bracelets-chhatrapati-sambhajinagar')}): the studio's home city, with delivery across India
+- [Crystal bracelets in ${CFG.city}](${absUrl('/crystal-bracelets-chhatrapati-sambhajinagar')}): the business's home city, with delivery across India
+- [मराठी](${absUrl('/mr' + CITY_PATH)}): Marathi version of the city page
+- [हिन्दी](${absUrl('/hi' + CITY_PATH)}): Hindi version of the city page
+- [Crystal bracelet meanings](${absUrl('/crystal-bracelet-meanings')}): all ${products.length} stones compared by traditional meaning, other names and water care
 - [FAQ](${absUrl('/faq')})
 - [Benefits guide PDF](${absUrl('/downloads/gem-essence-bracelet-benefits-guide.pdf')}): catalog and traditional meanings
 
@@ -1083,8 +1361,7 @@ Size: ${CFG.braceletSize}
 Bead size: ${f.bead || 'see details'}
 Cord: ${f.cord}
 Care: ${p.care}
-${(p.benefits || []).map(b => `- ${b}`).join('\n')}
-`;
+${p.benefits?.length ? `In tradition, also linked with: ${p.benefits.map(b => b.replace(/, in traditional belief/i, '')).join('; ')}.\n` : ''}`;
   });
   const faq = FAQ.map(([q, a]) => `### ${q}\n${a}`).join('\n\n');
   return `# Gem Essence — full text for language models
@@ -1101,13 +1378,13 @@ ${faq}
 
 # City
 
-Gem Essence hand-strings natural crystal bracelets in ${CFG.city} (${CFG.cityAlt}), ${CFG.region} ${CFG.postalCode}. UPI accepted. Delivery across India. ${CFG.braceletSize}. ${CFG.firstOrderPerk}.
+Gem Essence hand-strings natural crystal bracelets in ${CFG.city} (${CFG.cityAlt}), ${CFG.region} ${CFG.postalCode}. UPI accepted. Delivery across India. ${CFG.braceletSize}. ${CFG.firstOrderPerk}. Orders are taken online. There is no shop to visit.
 
-Marathi: जेम एसेन्स — छत्रपती संभाजीनगर येथे हाताने बनवलेले नैसर्गिक क्रिस्टल ब्रेसलेट. पायराइट, टायगर आय, अमेथिस्ट, ७ चक्र, सुलेमानी हकीक यांसह १२ प्रकार. व्हॉट्सॲपवर ऑर्डर करा (+91 7249625559); शहरात कॅश ऑन डिलिव्हरी, संपूर्ण भारतात डिलिव्हरी.
+Marathi: ${LOCAL.mr.capsule()}
 
-Hindi: जेम एसेंस — छत्रपति संभाजीनगर (औरंगाबाद) में हाथ से बने नेचुरल क्रिस्टल ब्रेसलेट। पायराइट, टाइगर आई, अमेथिस्ट, 7 चक्र, सुलेमानी हकीक समेत 12 ब्रेसलेट। व्हाट्सऐप पर ऑर्डर करें (+91 7249625559); शहर में कैश ऑन डिलीवरी, पूरे भारत में डिलीवरी।
+Hindi: ${LOCAL.hi.capsule()}
 
-Crystal meanings are traditional beliefs, not medical claims. This file has no prices.
+Crystal meanings are traditional beliefs, not medical claims. Prices are confirmed by the owner on WhatsApp or Instagram.
 `;
 }
 
@@ -1127,7 +1404,8 @@ function sitemap(entries) {
     const img = e.image
       ? `\n    <image:image><image:loc>${e.image}</image:loc></image:image>`
       : '';
-    return `  <url>\n    <loc>${e.loc}</loc>\n    <lastmod>${e.lastmod}</lastmod>${img}\n  </url>`;
+    const mod = e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : '';
+    return `  <url>\n    <loc>${e.loc}</loc>${mod}${img}\n  </url>`;
   }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${body}\n</urlset>\n`;
 }
@@ -1151,28 +1429,38 @@ export function renderPublishedPage(route, content, slug) {
   byId = Object.fromEntries(products.map(p => [p.id, p]));
   for (const p of products) {
     H1[p.id] = p.name;
-    TITLES[p.id] = `${p.name} · Gem Essence`;
+    // Keep the fuller search title unless the owner has renamed the bracelet in Sanity.
+    const sameName = BASE_H1[p.id]?.toLowerCase() === p.name.toLowerCase();
+    TITLES[p.id] = sameName ? BASE_TITLES[p.id] : `${p.name} · Gem Essence`;
     PAIRS[p.id] = (BASE_PAIRS[p.id] || []).filter(id => byId[id]);
     if (!PAIRS[p.id].length) PAIRS[p.id] = products.filter(other => other.id !== p.id).slice(0, 2).map(other => other.id);
   }
   COUPLES = content.coupleSets.map(set => [...set.productIds, set.description || '']);
-  FAQ = content.faqs.map(f => [f.question, f.answer]);
+  FAQ = withKeyFaqs(content.faqs.map(f => [f.question, f.answer]));
   switch (route) {
     case 'product': return byId[slug] ? productPage(byId[slug]) : null;
     case 'collection': return collectionPage(content.customBracelets ?? []);
     case 'faq': return faqPage();
     case 'quiz': return quizPage();
     case 'home': return homePage(content.settings, content.customBracelets ?? []);
-    case 'sitemap': return sitemap([
-      {loc: absUrl('/'), lastmod: today},
-      {loc: absUrl('/bracelets'), lastmod: today},
-      ...products.map(p => ({loc: absUrl(`/bracelets/${p.id}`), lastmod: today, image: p.image})),
-      {loc: absUrl('/faq'), lastmod: today},
-      {loc: absUrl('/find-your-crystal'), lastmod: today},
-      {loc: absUrl('/crystal-care-guide'), lastmod: today},
-      {loc: absUrl('/crystal-bracelets-chhatrapati-sambhajinagar'), lastmod: today},
-      {loc: absUrl('/privacy'), lastmod: today},
-    ]);
+    case 'sitemap': {
+      // Real edit dates only. Search engines learn to ignore a lastmod that is always "today".
+      const day = value => /^\d{4}-\d{2}-\d{2}/.test(value || '') ? value.slice(0, 10) : '';
+      const newest = products.map(p => day(p._updatedAt)).sort().pop() || '';
+      return sitemap([
+        {loc: absUrl('/'), lastmod: newest},
+        {loc: absUrl('/bracelets'), lastmod: newest},
+        ...products.map(p => ({loc: absUrl(`/bracelets/${p.id}`), lastmod: day(p._updatedAt), image: esc(p.image)})),
+        {loc: absUrl('/faq'), lastmod: UPDATED.faq},
+        {loc: absUrl('/find-your-crystal')},
+        {loc: absUrl('/crystal-bracelet-meanings'), lastmod: UPDATED.meanings},
+        {loc: absUrl('/crystal-care-guide'), lastmod: UPDATED.care},
+        {loc: absUrl(CITY_PATH), lastmod: UPDATED.city},
+        {loc: absUrl('/mr' + CITY_PATH), lastmod: UPDATED.city},
+        {loc: absUrl('/hi' + CITY_PATH), lastmod: UPDATED.city},
+        {loc: absUrl('/privacy'), lastmod: UPDATED.privacy},
+      ]);
+    }
     default: throw new Error(`Unknown page: ${route}`);
   }
 }
@@ -1191,6 +1479,8 @@ function homePage(settings, customBracelets) {
   html = html.replaceAll(BASE_CONFIG.email, esc(CFG.email || BASE_CONFIG.email));
   html = html.replaceAll(BASE_CONFIG.instagram, esc(CFG.instagram || BASE_CONFIG.instagram));
   html = html.replace(/\bTwenty\b/g, String(products.length)).replace(/\btwenty\b/g, String(products.length));
+  replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, jsonScript(homeGraph()));
+  replace(/(?<=<div class="products-grid" id="productsGrid"[^>]*>)(?=<\/div>)/, homeCards());
   replace('<!-- Custom bracelet designs -->', customBraceletCards(customBracelets));
   return html;
 }
@@ -1247,12 +1537,12 @@ function wrap(title, max) {
 }
 
 function patchHome() {
-  const file = path.join(root, 'index.html');
-  let html = readFileSync(file, 'utf8');
-  const block = jsonScript(homeGraph());
-  if (!html.includes('application/ld+json')) throw new Error('home json-ld missing');
-  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, block);
-  writeFileSync(file, html);
+  for (const rel of ['index.html', 'templates/home.html']) {
+    const file = path.join(root, rel);
+    const html = readFileSync(file, 'utf8');
+    if (!html.includes('application/ld+json')) throw new Error(`home json-ld missing in ${rel}`);
+    writeFileSync(file, html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => jsonScript(homeGraph())));
+  }
   console.log('updated home json-ld');
 }
 
@@ -1265,6 +1555,8 @@ export async function buildPages() {
   for (const p of products) write(`bracelets/${p.id}.html`, productPage(p));
   write('bracelets/index.html', collectionPage());
   write('crystal-bracelets-chhatrapati-sambhajinagar.html', cityPage());
+  for (const code of Object.keys(LOCAL)) write(`${code}${CITY_PATH}.html`, localCityPage(code));
+  write('crystal-bracelet-meanings.html', meaningsPage());
   write('find-your-crystal.html', quizPage());
   write('crystal-care-guide.html', carePage());
   write('faq.html', faqPage());
@@ -1277,6 +1569,9 @@ export async function buildPages() {
     ['/bracelets', 'bracelets/index.html', null],
     ...products.map(p => [`/bracelets/${p.id}`, `bracelets/${p.id}.html`, absUrl('/images/products/' + path.basename(p.imageJpg))]),
     ['/crystal-bracelets-chhatrapati-sambhajinagar', 'crystal-bracelets-chhatrapati-sambhajinagar.html', null],
+    [`/mr${CITY_PATH}`, `mr${CITY_PATH}.html`, null],
+    [`/hi${CITY_PATH}`, `hi${CITY_PATH}.html`, null],
+    ['/crystal-bracelet-meanings', 'crystal-bracelet-meanings.html', null],
     ['/find-your-crystal', 'find-your-crystal.html', null],
     ['/crystal-care-guide', 'crystal-care-guide.html', null],
     ['/faq', 'faq.html', null],

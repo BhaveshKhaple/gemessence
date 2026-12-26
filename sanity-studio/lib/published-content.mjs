@@ -5,7 +5,7 @@ const customBraceletSeed = JSON.parse(readFileSync(new URL('./custom-bracelet-se
 
 export const CONTENT_QUERY = `{
   "products": *[_type == "product"] | order(sortOrder asc, name asc) {
-    _id, name, stone, aka, aka_hi, aka_mr, intention, tags, quizIntentions,
+    _id, _updatedAt, name, stone, aka, aka_hi, aka_mr, intention, tags, quizIntentions,
     description, benefits, details, keywords, association, care, meaning, wear, gift,
     archived, "id": slug.current,
     "main": mainImage{alt, "url": asset->url, "dimensions": asset->metadata.dimensions},

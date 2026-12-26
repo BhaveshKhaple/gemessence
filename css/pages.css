@@ -243,3 +243,16 @@ address { font-style: normal; line-height: 1.7; }
   .care-box, .faq, .lang-block { break-inside: avoid; }
   .guide { max-width: 720px; }
 }
+
+/* Stone comparison table. On phones each stone becomes a short block, so nothing is cut off. */
+.compare th { width: auto; }
+@media (max-width: 640px) {
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compare tr { display: grid; grid-template-columns: 38% 1fr; padding: .55rem 0; border-bottom: 1px solid rgba(240, 234, 216, .08); }
+  .compare td { border: 0; padding: .1rem .4rem; }
+  .compare td:nth-child(n+3) { grid-column: 2; color: var(--muted); font-size: .9rem; }
+}
+
+/* Letter spacing breaks the joined line of Devanagari text, and capitals sizing makes it tiny. */
+main:lang(mr) :is(h1, h2, h3, p, li, th, td, a), main:lang(hi) :is(h1, h2, h3, p, li, th, td, a) { letter-spacing: normal; }
+:lang(mr) .btn-wa-order, :lang(hi) .btn-wa-order, :lang(mr) .details thead th, :lang(hi) .details thead th { font-size: .95rem; }
