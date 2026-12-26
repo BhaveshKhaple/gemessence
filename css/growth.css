@@ -218,14 +218,14 @@
 
 .custom-quote { margin-top: 1.75rem; text-align: center; }
 .custom-quote p { margin: 0 auto 1rem; }
-.custom-quote .btn-wa-order { display: inline-flex; min-width: 17rem; padding-inline: 2rem; }
+.custom-quote .btn-wa-order { display: inline-flex; min-width: min(100%, 17rem); padding-inline: 2rem; }
 
 /* Inner pages set their headings and text on the left edge. */
 .wrap .custom-design-intro { margin-inline: 0; }
 .wrap .custom-quote { text-align: left; }
 
 @media (max-width: 640px) {
-  .custom-quote .btn-wa-order { width: 100%; min-width: 0; }
+  .custom-quote .btn-wa-order { width: 100%; }
 }
 
 @media print {
